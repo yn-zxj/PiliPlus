@@ -19,9 +19,13 @@ const Set<PointerDeviceKind> desktopDragDevices = {
 /// strips (mirroring Assetly's `AssetlyScrollBehavior`), while skipping text
 /// editors, full-screen page swipers, and image viewers.
 class PiliScrollBehavior extends MaterialScrollBehavior {
-  const PiliScrollBehavior({this.enableDesktopDrag = false});
+  const PiliScrollBehavior({
+    this.enableDesktopDrag = false,
+    this.enableEdgeFade = true,
+  });
 
   final bool enableDesktopDrag;
+  final bool enableEdgeFade;
 
   bool _shouldSkipFade(BuildContext context, ScrollableDetails details) {
     if (context.findAncestorWidgetOfExactType<EditableText>() != null) {
@@ -44,12 +48,13 @@ class PiliScrollBehavior extends MaterialScrollBehavior {
     Widget child,
     ScrollableDetails details,
   ) {
-    return _shouldSkipFade(context, details)
-        ? child
-        : ScrollEdgeFade(
-            axis: axisDirectionToAxis(details.direction),
-            child: child,
-          );
+    if (!enableEdgeFade || _shouldSkipFade(context, details)) {
+      return child;
+    }
+    return ScrollEdgeFade(
+      axis: axisDirectionToAxis(details.direction),
+      child: child,
+    );
   }
 
   @override
@@ -117,11 +122,12 @@ class ScrollEdgeFade extends StatelessWidget {
 }
 
 class CustomScrollBehavior extends PiliScrollBehavior {
-  const CustomScrollBehavior() : super(enableDesktopDrag: true);
+  const CustomScrollBehavior({super.enableEdgeFade})
+    : super(enableDesktopDrag: true);
 }
 
 class NoOverscrollIndicator extends CustomScrollBehavior {
-  const NoOverscrollIndicator();
+  const NoOverscrollIndicator() : super(enableEdgeFade: false);
 
   @override
   Widget buildOverscrollIndicator(

@@ -155,5 +155,28 @@ void main() {
         expect(find.text('Page A'), findsOneWidget);
       },
     );
+
+    testWidgets(
+      'NoOverscrollIndicator disables ScrollEdgeFade for nested media headers',
+      (tester) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            scrollBehavior: const PiliScrollBehavior(),
+            home: Scaffold(
+              body: ScrollConfiguration(
+                behavior: const NoOverscrollIndicator(),
+                child: ListView(
+                  children: const [Text('Video Player Header')],
+                ),
+              ),
+            ),
+          ),
+        );
+
+        await tester.pumpAndSettle();
+        expect(find.byType(ScrollEdgeFade), findsNothing);
+        expect(find.text('Video Player Header'), findsOneWidget);
+      },
+    );
   });
 }
