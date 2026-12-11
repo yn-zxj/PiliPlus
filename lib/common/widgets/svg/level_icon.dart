@@ -3,7 +3,6 @@ import 'dart:ui';
 
 import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class UserLevel extends LeafRenderObjectWidget {
   const UserLevel(
@@ -134,12 +133,12 @@ extension type LevelCanvas(Canvas _) implements Canvas {
       (ParagraphBuilder(
           ParagraphStyle(
             fontSize: 460,
-            fontFamily: LucideIcons.zap.fontFamily,
+            fontFamily: Icons.bolt_rounded.fontFamily,
             height: 1,
             fontWeight: FontWeight.w900,
             textDirection: TextDirection.ltr,
           ),
-        )..addText(.fromCharCode(LucideIcons.zap.codePoint))).build()
+        )..addText(.fromCharCode(Icons.bolt_rounded.codePoint))).build()
         ..layout(const ParagraphConstraints(width: double.infinity));
   void drawBolt() => drawParagraph(_boltIcon, const Offset(840, 5));
 
