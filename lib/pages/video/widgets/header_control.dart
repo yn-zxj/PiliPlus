@@ -4,7 +4,9 @@ import 'dart:io' show Platform;
 import 'dart:typed_data' show Uint8List;
 
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
+import 'package:PiliPlus/common/theme/app_design_tokens.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
+import 'package:PiliPlus/common/widgets/elastic_press.dart';
 import 'package:PiliPlus/common/widgets/dialog/report.dart';
 import 'package:PiliPlus/common/widgets/dialog/simple_dialog_option.dart';
 import 'package:PiliPlus/common/widgets/marquee.dart';
@@ -31,7 +33,7 @@ import 'package:PiliPlus/pages/video/introduction/local/controller.dart';
 import 'package:PiliPlus/pages/video/introduction/pgc/controller.dart';
 import 'package:PiliPlus/pages/video/introduction/ugc/controller.dart';
 import 'package:PiliPlus/pages/video/introduction/ugc/widgets/action_item.dart';
-import 'package:PiliPlus/pages/video/introduction/ugc/widgets/menu_row.dart';
+import 'package:PiliPlus/utils/feed_back.dart';
 import 'package:PiliPlus/pages/video/widgets/header_mixin.dart';
 import 'package:PiliPlus/plugin/pl_player/controller.dart';
 import 'package:PiliPlus/plugin/pl_player/models/data_source.dart';
@@ -357,21 +359,180 @@ class HeaderControlState extends State<HeaderControl>
     }
   }
 
+  Widget _buildQuickToggleTile({
+    required BuildContext context,
+    required IconData icon,
+    required String label,
+    required VoidCallback onTap,
+    bool selected = false,
+  }) {
+    final theme = Theme.of(context);
+    final surface = context.surfaceColors;
+    final accent = theme.colorScheme.primary;
+    final fg = selected ? accent : theme.colorScheme.onSurface;
+    return ElasticPress(
+      maxGrowth: 4,
+      child: Material(
+        color: selected
+            ? accent.withValues(alpha: surface.isDark ? .20 : .12)
+            : surface.muted,
+        shape: AppShape.all(
+          AppCorner.lg,
+          border: selected ? accent.withValues(alpha: .35) : surface.border,
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: () {
+            feedBack();
+            onTap();
+          },
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              spacing: 6,
+              children: [
+                Icon(
+                  icon,
+                  size: 19,
+                  color: selected ? accent : surface.mutedForeground,
+                ),
+                Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 11.5,
+                    fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
+                    color: fg,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   /// 设置面板
   void showSettingSheet() {
     showBottomSheet(
       (context, setState) {
-        final theme = Theme.of(context);
+        final surface = context.surfaceColors;
+        final canAudioOnly =
+            (isFileSource &&
+                !(plPlayerController.dataSource as FileSource).isMp4) ||
+            (!isFileSource && videoDetailCtr.audioUrl?.isNotEmpty == true);
+        final quickToggles = <Widget>[
+          if (PlatformUtils.isDesktop) ...[
+            _buildQuickToggleTile(
+              context: context,
+              icon: LucideIcons.rotateCcw,
+              label: '向左旋转',
+              onTap: () => videoDetailCtr.rotate = videoDetailCtr.calcRotate(-90),
+            ),
+            _buildQuickToggleTile(
+              context: context,
+              icon: LucideIcons.rotateCw,
+              label: '向右旋转',
+              onTap: () => videoDetailCtr.rotate = videoDetailCtr.calcRotate(90),
+            ),
+          ],
+          Obx(
+            () => _buildQuickToggleTile(
+              context: context,
+              icon: LucideIcons.flipHorizontal2,
+              label: '左右翻转',
+              onTap: plPlayerController.flipX.toggle,
+              selected: plPlayerController.flipX.value,
+            ),
+          ),
+          Obx(
+            () => _buildQuickToggleTile(
+              context: context,
+              icon: CustomIcons.flip_rotate_90,
+              label: '上下翻转',
+              onTap: plPlayerController.flipY.toggle,
+              selected: plPlayerController.flipY.value,
+            ),
+          ),
+          if (canAudioOnly)
+            Obx(
+              () {
+                final onlyPlayAudio = plPlayerController.onlyPlayAudio.value;
+                return _buildQuickToggleTile(
+                  context: context,
+                  icon: LucideIcons.headphones,
+                  label: '听视频',
+                  onTap: () {
+                    plPlayerController.onlyPlayAudio.value = !onlyPlayAudio;
+                    final player = plPlayerController.videoPlayerController!;
+                    if (onlyPlayAudio &&
+                        player.state.tracks.video.length <= 2) {
+                      videoDetailCtr.playerInit();
+                    } else {
+                      player.setProperty(
+                        'file-local-options/vid',
+                        onlyPlayAudio ? 'auto' : 'no',
+                      );
+                    }
+                  },
+                  selected: onlyPlayAudio,
+                );
+              },
+            ),
+          if (PlatformUtils.isMobile)
+            Obx(
+              () => _buildQuickToggleTile(
+                context: context,
+                icon: LucideIcons.circlePlay,
+                label: '后台播放',
+                onTap: plPlayerController.setContinuePlayInBackground,
+                selected: plPlayerController.continuePlayInBackground.value,
+              ),
+            ),
+        ];
 
         return Padding(
           padding: const EdgeInsets.all(12),
           child: Material(
-            clipBehavior: Clip.hardEdge,
-            color: theme.colorScheme.surface,
-            borderRadius: const BorderRadius.all(Radius.circular(12)),
+            clipBehavior: Clip.antiAlias,
+            color: surface.card,
+            shape: AppShape.all(AppCorner.xl, border: surface.border),
             child: ListView(
               padding: const EdgeInsets.symmetric(vertical: 14),
               children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(14, 2, 14, 12),
+                  child: LayoutBuilder(
+                    builder: (context, constraints) {
+                      const gap = 8.0;
+                      final count = quickToggles.length;
+                      final cols = constraints.maxWidth >= 300
+                          ? (count <= 4 ? count : 3)
+                          : (count <= 2 ? count : 2);
+                      final tileWidth =
+                          (constraints.maxWidth - gap * (cols - 1)) / cols;
+                      return Wrap(
+                        spacing: gap,
+                        runSpacing: gap,
+                        children: [
+                          for (final tile in quickToggles)
+                            SizedBox(width: tileWidth, child: tile),
+                        ],
+                      );
+                    },
+                  ),
+                ),
+                Divider(
+                  height: 1,
+                  indent: 14,
+                  endIndent: 14,
+                  color: surface.border.withValues(alpha: .8),
+                ),
+                const SizedBox(height: 4),
                 ListTile(
                   dense: true,
                   onTap: () {
@@ -470,7 +631,6 @@ class HeaderControlState extends State<HeaderControl>
                     size: 20,
                   ),
                   title: const Text('超分辨率', style: titleStyle),
-                  titleStyle: theme.textTheme.bodyLarge,
                   value: () {
                     final value = plPlayerController.superResolutionType.value;
                     return (value, value.label);
@@ -492,9 +652,10 @@ class HeaderControlState extends State<HeaderControl>
                       builder: (context) => ListTile(
                         dense: true,
                         leading: const Icon(LucideIcons.volume2, size: 20),
-                        title: const Text('播放器音量'),
+                        title: const Text('播放器音量', style: titleStyle),
                         subtitle: Text(
                           '当前: ${Pref.playerVolume.toStringAsFixed(0)}%',
+                          style: subTitleStyle,
                         ),
                         onTap: () => showPlayerVolumeDialog(
                           context,
@@ -528,88 +689,6 @@ class HeaderControlState extends State<HeaderControl>
                       }
                     },
                   ),
-                SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: Row(
-                    spacing: 10,
-                    children: [
-                      if (PlatformUtils.isDesktop) ...[
-                        ActionIconItem(
-                          tooltip: '向左旋转',
-                          onTap: () => videoDetailCtr.rotate = videoDetailCtr
-                              .calcRotate(-90),
-                          iconData: LucideIcons.rotateCcw,
-                        ),
-                        ActionIconItem(
-                          tooltip: '向右旋转',
-                          onTap: () => videoDetailCtr.rotate = videoDetailCtr
-                              .calcRotate(90),
-                          iconData: LucideIcons.rotateCw,
-                        ),
-                      ],
-                      Obx(
-                        () => ActionRowLineItem(
-                          text: " 左右翻转 ",
-                          iconData: LucideIcons.flipHorizontal2,
-                          onTap: plPlayerController.flipX.toggle,
-                          selectStatus: plPlayerController.flipX.value,
-                        ),
-                      ),
-                      Obx(
-                        () => ActionRowLineItem(
-                          text: " 上下翻转 ",
-                          iconData: CustomIcons.flip_rotate_90,
-                          onTap: plPlayerController.flipY.toggle,
-                          selectStatus: plPlayerController.flipY.value,
-                        ),
-                      ),
-                      if ((isFileSource &&
-                              !(plPlayerController.dataSource as FileSource)
-                                  .isMp4) ||
-                          (!isFileSource &&
-                              videoDetailCtr.audioUrl?.isNotEmpty == true))
-                        Obx(
-                          () {
-                            final onlyPlayAudio =
-                                plPlayerController.onlyPlayAudio.value;
-                            return ActionRowLineItem(
-                              iconData: LucideIcons.headphones,
-                              onTap: () {
-                                plPlayerController.onlyPlayAudio.value =
-                                    !onlyPlayAudio;
-                                final player =
-                                    plPlayerController.videoPlayerController!;
-                                if (onlyPlayAudio &&
-                                    player.state.tracks.video.length <= 2) {
-                                  videoDetailCtr.playerInit();
-                                } else {
-                                  player.setProperty(
-                                    'file-local-options/vid',
-                                    onlyPlayAudio ? 'auto' : 'no',
-                                  );
-                                }
-                              },
-                              text: " 听视频 ",
-                              selectStatus: onlyPlayAudio,
-                            );
-                          },
-                        ),
-                      if (PlatformUtils.isMobile)
-                        Obx(
-                          () => ActionRowLineItem(
-                            iconData: LucideIcons.circlePlay,
-                            onTap:
-                                plPlayerController.setContinuePlayInBackground,
-                            text: " 后台播放 ",
-                            selectStatus: plPlayerController
-                                .continuePlayInBackground
-                                .value,
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
                 if (!isFileSource) ...[
                   ListTile(
                     dense: true,
@@ -656,7 +735,6 @@ class HeaderControlState extends State<HeaderControl>
                   dense: true,
                   leading: const Icon(LucideIcons.repeat, size: 20),
                   title: const Text('播放顺序', style: titleStyle),
-                  titleStyle: theme.textTheme.bodyLarge,
                   value: () {
                     final value = plPlayerController.playRepeat;
                     return (value, value.label);

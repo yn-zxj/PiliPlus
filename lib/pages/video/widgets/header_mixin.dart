@@ -217,11 +217,11 @@ mixin HeaderMixin<T extends StatefulWidget> on State<T> {
                       ),
                     ],
                     const Text('按类型屏蔽'),
-                    SingleChildScrollView(
-                      scrollDirection: .horizontal,
+                    Padding(
                       padding: const .symmetric(vertical: 10),
-                      child: Row(
-                        spacing: 10,
+                      child: Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
                         children: blockTypesList.map(
                           (e) {
                             final blocked = DanmakuOptions.blockTypes.contains(
@@ -237,11 +237,11 @@ mixin HeaderMixin<T extends StatefulWidget> on State<T> {
                       ),
                     ),
                     const Text('其他'),
-                    SingleChildScrollView(
-                      scrollDirection: .horizontal,
+                    Padding(
                       padding: const .symmetric(vertical: 10),
-                      child: Row(
-                        spacing: 10,
+                      child: Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
                         children: [
                           ActionRowLineItem(
                             selectStatus: DanmakuOptions.danmakuMassiveMode,

@@ -87,12 +87,16 @@ class _PopupListTileState<T> extends State<PopupListTile<T>> {
     Widget title = KeyedSubtree(key: _key, child: widget.title);
     Widget? subtitle;
     Widget? trailing;
+    final descColor = widget.enabled
+        ? (widget.descPosType == DescPosType.subtitle
+              ? (theme.listTileTheme.subtitleTextStyle?.color ??
+                    theme.colorScheme.outline)
+              : theme.colorScheme.secondary)
+        : theme.disabledColor;
     final desc = Text(
       descStr,
       style: (widget.descStyle ?? theme.textTheme.labelMedium!).copyWith(
-        color: widget.enabled
-            ? theme.colorScheme.secondary
-            : theme.disabledColor,
+        color: descColor,
       ),
     );
     switch (widget.descPosType) {
@@ -114,7 +118,10 @@ class _PopupListTileState<T> extends State<PopupListTile<T>> {
       onTapUp: (details) => _showButtonMenu(details, value),
       leading: widget.leading,
       title: title,
-      titleTextStyle: widget.titleStyle ?? theme.textTheme.titleMedium,
+      titleTextStyle:
+          widget.titleStyle ??
+          theme.listTileTheme.titleTextStyle ??
+          theme.textTheme.titleMedium,
       subtitle: subtitle,
       trailing: trailing,
     );
