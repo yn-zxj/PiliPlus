@@ -1099,7 +1099,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                     tooltip: '返回',
                     icon: const Icon(
                       LucideIcons.arrowLeft,
-                      size: 15,
+                      size: 18,
                       color: Colors.white,
                       shadows: [
                         Shadow(
@@ -1118,7 +1118,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                     tooltip: '返回主页',
                     icon: const Icon(
                       LucideIcons.house,
-                      size: 15,
+                      size: 18,
                       color: Colors.white,
                       shadows: [
                         Shadow(

@@ -423,7 +423,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
         tooltip: '上一集',
         icon: const Icon(
           LucideIcons.skipBack,
-          size: 22,
+          size: 18,
           color: Colors.white,
         ),
         onTap: () {
@@ -440,7 +440,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
         tooltip: '下一集',
         icon: const Icon(
           LucideIcons.skipForward,
-          size: 22,
+          size: 18,
           color: Colors.white,
         ),
         onTap: () {
@@ -476,7 +476,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                 disable: !show,
                 child: const Icon(
                   LucideIcons.trendingUp,
-                  size: 22,
+                  size: 18,
                   color: Colors.white,
                 ),
               ),
@@ -538,7 +538,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                 disable: !videoDetailController.showVP.value,
                 child: const Icon(
                   CustomIcons.view_headline_rotate_90,
-                  size: 22,
+                  size: 19,
                   color: Colors.white,
                 ),
               ),
@@ -563,7 +563,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
         tooltip: '选集',
         icon: const Icon(
           LucideIcons.list,
-          size: 22,
+          size: 18,
           color: Colors.white,
         ),
         onTap: () {
@@ -715,12 +715,12 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                 child: val == 0
                     ? const Icon(
                         LucideIcons.captionsOff,
-                        size: 22,
+                        size: 18,
                         color: Colors.white,
                       )
                     : const Icon(
-                        LucideIcons.captionsOff,
-                        size: 22,
+                        LucideIcons.captions,
+                        size: 18,
                         color: Colors.white,
                       ),
               ),
@@ -847,8 +847,8 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
         height: 30,
         tooltip: isFullScreen ? '退出全屏' : '全屏',
         icon: isFullScreen
-            ? const Icon(LucideIcons.minimize, size: 24, color: Colors.white)
-            : const Icon(LucideIcons.maximize, size: 24, color: Colors.white),
+            ? const Icon(LucideIcons.minimize, size: 18, color: Colors.white)
+            : const Icon(LucideIcons.maximize, size: 18, color: Colors.white),
         onTap: () =>
             plPlayerController.triggerFullScreen(status: !isFullScreen),
         onSecondaryTap: () => plPlayerController.triggerFullScreen(
@@ -1799,12 +1799,12 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                             icon: controlsLock
                                 ? const Icon(
                                     LucideIcons.lock,
-                                    size: 15,
+                                    size: 18,
                                     color: Colors.white,
                                   )
                                 : const Icon(
                                     LucideIcons.lockOpen,
-                                    size: 15,
+                                    size: 18,
                                     color: Colors.white,
                                   ),
                             onTap: () =>
@@ -1839,7 +1839,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                           tooltip: '截图',
                           icon: const Icon(
                             LucideIcons.camera,
-                            size: 20,
+                            size: 18,
                             color: Colors.white,
                           ),
                           onLongPress:

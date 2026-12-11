@@ -209,12 +209,12 @@ class _BottomControlState extends State<BottomControl> with HeaderMixin {
                 icon: isFullScreen
                     ? const Icon(
                         LucideIcons.minimize,
-                        size: 24,
+                        size: 18,
                         color: Colors.white,
                       )
                     : const Icon(
                         LucideIcons.maximize,
-                        size: 24,
+                        size: 18,
                         color: Colors.white,
                       ),
                 onTap: () =>

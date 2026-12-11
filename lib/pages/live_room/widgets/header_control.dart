@@ -117,7 +117,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
             ComBtn(
               height: btnHeight,
               tooltip: '返回',
-              icon: const Icon(LucideIcons.arrowLeft, size: 15),
+              icon: const Icon(LucideIcons.arrowLeft, size: 18),
               onTap: () {
                 if (plPlayerController.isDesktopPip) {
                   plPlayerController.exitDesktopPip();
@@ -190,7 +190,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
               icon: plPlayerController.onlyPlayAudio.value
                   ? const Icon(
                       size: 18,
-                      LucideIcons.disc3,
+                      LucideIcons.disc3500,
                       color: Colors.white,
                     )
                   : const Icon(

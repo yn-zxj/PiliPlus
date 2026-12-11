@@ -1769,7 +1769,7 @@ class HeaderControlState extends State<HeaderControl>
                     style: btnStyle,
                     icon: const Icon(
                       LucideIcons.arrowLeft,
-                      size: 15,
+                      size: 18,
                       color: Colors.white,
                     ),
                     onPressed: () =>
@@ -1786,7 +1786,7 @@ class HeaderControlState extends State<HeaderControl>
                       style: btnStyle,
                       icon: const Icon(
                         LucideIcons.house,
-                        size: 15,
+                        size: 18,
                         color: Colors.white,
                       ),
                       onPressed: plPlayerController.onCloseAll,
@@ -1813,12 +1813,12 @@ class HeaderControlState extends State<HeaderControl>
                             plPlayerController.setAlwaysOnTop(!isAlwaysOnTop),
                         icon: isAlwaysOnTop
                             ? const Icon(
-                                size: 19,
+                                size: 18,
                                 LucideIcons.pin500,
                                 color: Colors.white,
                               )
                             : const Icon(
-                                size: 19,
+                                size: 18,
                                 LucideIcons.pin,
                                 color: Colors.white,
                               ),
@@ -1837,7 +1837,7 @@ class HeaderControlState extends State<HeaderControl>
                           onPressed: videoDetailCtr.toAudioPage,
                           icon: const Icon(
                             LucideIcons.headphones,
-                            size: 19,
+                            size: 18,
                             color: Colors.white,
                           ),
                         ),
@@ -1851,7 +1851,7 @@ class HeaderControlState extends State<HeaderControl>
                         onPressed: videoDetailCtr.onCast,
                         icon: const Icon(
                           LucideIcons.cast,
-                          size: 19,
+                          size: 18,
                           color: Colors.white,
                         ),
                       ),
@@ -1867,7 +1867,7 @@ class HeaderControlState extends State<HeaderControl>
                         onPressed: () => videoDetailCtr.onBlock(context),
                         icon: const Icon(
                           CustomIcons.shield_play_arrow,
-                          size: 20,
+                          size: 19,
                           color: Colors.white,
                         ),
                       ),
@@ -1885,7 +1885,7 @@ class HeaderControlState extends State<HeaderControl>
                               onPressed: videoDetailCtr.showSBDetail,
                               icon: const Icon(
                                 LucideIcons.megaphoneOff,
-                                size: 19,
+                                size: 18,
                                 color: Colors.white,
                               ),
                             ),
@@ -1902,7 +1902,7 @@ class HeaderControlState extends State<HeaderControl>
                       onPressed: videoDetailCtr.showShootDanmakuSheet,
                       icon: const Icon(
                         LucideIcons.messageCircle,
-                        size: 19,
+                        size: 18,
                         color: Colors.white,
                       ),
                     ),
@@ -1929,12 +1929,12 @@ class HeaderControlState extends State<HeaderControl>
                           },
                           icon: enableShowDanmaku
                               ? const Icon(
-                                  size: 20,
+                                  size: 19,
                                   CustomIcons.dm_on,
                                   color: Colors.white,
                                 )
                               : const Icon(
-                                  size: 20,
+                                  size: 19,
                                   CustomIcons.dm_off,
                                   color: Colors.white,
                                 ),
@@ -1951,7 +1951,7 @@ class HeaderControlState extends State<HeaderControl>
                     style: btnStyle,
                     onPressed: showSetDanmaku,
                     icon: const Icon(
-                      size: 20,
+                      size: 19,
                       CustomIcons.dm_settings,
                       color: Colors.white,
                     ),
@@ -1975,7 +1975,7 @@ class HeaderControlState extends State<HeaderControl>
                       },
                       icon: const Icon(
                         LucideIcons.pictureInPicture2,
-                        size: 19,
+                        size: 18,
                         color: Colors.white,
                       ),
                     ),
@@ -1989,7 +1989,7 @@ class HeaderControlState extends State<HeaderControl>
                     onPressed: showSettingSheet,
                     icon: const Icon(
                       LucideIcons.ellipsisVertical,
-                      size: 19,
+                      size: 18,
                       color: Colors.white,
                     ),
                   ),
