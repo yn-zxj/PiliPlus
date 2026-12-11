@@ -7,6 +7,8 @@ import 'package:PiliPlus/common/widgets/flutter/pop_scope.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/main_layout.dart';
 import 'package:PiliPlus/common/widgets/route_aware_mixin.dart';
+import 'package:PiliPlus/common/widgets/scroll_behavior.dart'
+    show NoOverscrollIndicator;
 import 'package:PiliPlus/models/common/nav_bar_config.dart';
 import 'package:PiliPlus/pages/home/view.dart';
 import 'package:PiliPlus/pages/main/controller.dart';
@@ -18,6 +20,7 @@ import 'package:PiliPlus/utils/extension/theme_ext.dart';
 import 'package:PiliPlus/utils/mobile_observer.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:PiliPlus/utils/storage.dart';
+import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
@@ -238,58 +241,46 @@ class _MainAppState extends PopScopeState<MainApp>
 
   Widget _sideBar() {
     if (_mainController.navigationBars.length > 1) {
-      if (MediaQuery.isTabletOf(context) && _mainController.optTabletNav) {
-        return Padding(
-          padding: const .only(top: 12),
-          child: Obx(
-            () => DrawerTheme(
-              data: DrawerThemeData(
-                width: _mainController.hideSideBarLabel ? 76 : 132,
-              ),
-              child: NavigationDrawer(
-                /// apply `lib/scripts/navigation_drawer.patch`
-                flex: 5,
-                backgroundColor: Colors.transparent,
-                onDestinationSelected: _mainController.setIndex,
-                selectedIndex: _mainController.selectedIndex.value,
-                header: Expanded(flex: 4, child: userAndSearchVertical()),
-                tilePadding: const .symmetric(vertical: 5, horizontal: 12),
-                indicatorShape: _mainController.hideSideBarLabel
-                    ? AppShape.all(AppCorner.sm)
-                    : AppShape.all(AppCorner.md),
-                children: _mainController.navigationBars
-                    .map(
-                      (e) => NavigationDrawerDestination(
-                        label: _mainController.hideSideBarLabel
-                            ? Semantics(
-                                label: e.label,
-                                child: const SizedBox.shrink(),
-                              )
-                            : Text(e.label),
-                        icon: _buildIcon(type: e),
-                        selectedIcon: _buildIcon(
-                          type: e,
-                          selected: true,
-                        ),
-                      ),
-                    )
-                    .toList(),
-              ),
-            ),
-          ),
-        );
-      }
+      final surface = context.surfaceColors;
       return Obx(
         () => NavigationRail(
-          groupAlignment: 0.5,
-          labelType: _mainController.hideSideBarLabel ? .none : .selected,
-          leading: userAndSearchVertical(),
+          minWidth: 72,
+          groupAlignment: -0.15,
+          labelType: _mainController.hideSideBarLabel ? .none : .all,
+          useIndicator: true,
+          indicatorShape: AppShape.all(AppCorner.md),
+          indicatorColor: _colorScheme.primary.withValues(
+            alpha: surface.isDark ? .20 : .12,
+          ),
+          selectedIconTheme: IconThemeData(
+            color: _colorScheme.primary,
+            size: 21,
+          ),
+          unselectedIconTheme: IconThemeData(
+            color: surface.mutedForeground,
+            size: 21,
+          ),
+          selectedLabelTextStyle: TextStyle(
+            fontSize: 11.5,
+            fontWeight: FontWeight.w700,
+            color: _colorScheme.primary,
+          ),
+          unselectedLabelTextStyle: TextStyle(
+            fontSize: 11.5,
+            fontWeight: FontWeight.w500,
+            color: surface.mutedForeground,
+          ),
+          leading: Padding(
+            padding: const EdgeInsets.only(top: 10, bottom: 16),
+            child: userAndSearchVertical(),
+          ),
           backgroundColor: Colors.transparent,
           onDestinationSelected: _mainController.setIndex,
           selectedIndex: _mainController.selectedIndex.value,
           destinations: _mainController.navigationBars
               .map(
                 (e) => NavigationRailDestination(
+                  padding: const EdgeInsets.symmetric(vertical: 4),
                   label: Text(e.label),
                   icon: _buildIcon(type: e),
                   selectedIcon: _buildIcon(type: e, selected: true),
@@ -300,7 +291,7 @@ class _MainAppState extends PopScopeState<MainApp>
       );
     }
     return Container(
-      width: 76,
+      width: 72,
       margin: const .only(top: 12),
       child: userAndSearchVertical(),
     );
@@ -347,10 +338,13 @@ class _MainAppState extends PopScopeState<MainApp>
       }
       padding = _padding.copyWith(bottom: 0);
     } else {
+      final macTopInset = Platform.isMacOS && !Pref.showWindowTitleBar
+          ? 38.0
+          : 10.0;
       sideBar = Padding(
         padding: EdgeInsets.fromLTRB(
           10 + _padding.left,
-          10 + _padding.top,
+          macTopInset + _padding.top,
           4,
           10 + _padding.bottom,
         ),
@@ -364,13 +358,16 @@ class _MainAppState extends PopScopeState<MainApp>
           ),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(AppCorner.xl),
-            child: MediaQuery.removePadding(
-              context: context,
-              removeTop: true,
-              removeBottom: true,
-              removeLeft: true,
-              removeRight: true,
-              child: _sideBar(),
+            child: ScrollConfiguration(
+              behavior: const NoOverscrollIndicator(),
+              child: MediaQuery.removePadding(
+                context: context,
+                removeTop: true,
+                removeBottom: true,
+                removeLeft: true,
+                removeRight: true,
+                child: _sideBar(),
+              ),
             ),
           ),
         ),

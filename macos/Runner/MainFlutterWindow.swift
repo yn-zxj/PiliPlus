@@ -7,10 +7,13 @@ class MainFlutterWindow: NSWindow {
     self.isOpaque = true
     self.backgroundColor = .windowBackgroundColor
 
-    // 正常显示标题栏时禁用透明效果
-    if self.titleVisibility == .visible {
+    if self.styleMask.contains(.fullSizeContentView) {
+      // 隐藏标题栏文字，保持透明融合单行外观与窗口可拖动
+      self.titleVisibility = .hidden
+      self.titlebarAppearsTransparent = true
+    } else if self.titleVisibility == .visible {
+      // 正常显示标题栏时禁用透明效果
       self.titlebarAppearsTransparent = false
-      self.styleMask.remove(.fullSizeContentView)
     }
   }
 

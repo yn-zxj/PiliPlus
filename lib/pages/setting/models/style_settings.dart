@@ -52,11 +52,11 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 List<SettingsModel> get styleSettings => [
   if (PlatformUtils.isDesktop) ...[
-    const SwitchModel(
+    SwitchModel(
       title: '显示窗口标题栏',
-      leading: Icon(LucideIcons.appWindow),
+      leading: const Icon(LucideIcons.appWindow),
       setKey: SettingBoxKey.showWindowTitleBar,
-      defaultVal: true,
+      defaultVal: !Platform.isMacOS,
       needReboot: true,
     ),
     const SwitchModel(
