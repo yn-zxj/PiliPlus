@@ -13,7 +13,7 @@ import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:PiliPlus/utils/utils.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 class _VideoCustomAction {
@@ -42,9 +42,9 @@ class VideoPopupMenu extends StatelessWidget {
     return PopupMenuButton(
       padding: EdgeInsets.zero,
       icon: Icon(
-        Icons.more_vert_outlined,
+        LucideIcons.ellipsisVertical,
         color: Theme.of(context).colorScheme.outline,
-        size: iconSize,
+        size: iconSize != null ? iconSize! - 1 : 16,
       ),
       position: PopupMenuPosition.under,
       itemBuilder: (context) =>
@@ -58,13 +58,13 @@ class VideoPopupMenu extends StatelessWidget {
                   if (Accounts.main.isLogin)
                     _VideoCustomAction(
                       '稍后再看',
-                      const Icon(MdiIcons.clockTimeEightOutline, size: 16),
+                      const Icon(LucideIcons.clock, size: 16),
                       () => UserHttp.toViewLater(bvid: videoItem.bvid),
                     ),
                   if (videoItem.cid != null && Pref.enableAi)
                     _VideoCustomAction(
                       'AI总结',
-                      const Icon(CustomIcons.ai_circle, size: 16),
+                      const Icon(LucideIcons.sparkles, size: 16),
                       () async {
                         final res = await UgcIntroController.getAiConclusion(
                           videoItem.bvid!,
@@ -93,12 +93,12 @@ class VideoPopupMenu extends StatelessWidget {
                 if (videoItem is! SpaceArchiveItem) ...[
                   _VideoCustomAction(
                     '访问：${videoItem.owner.name}',
-                    const Icon(MdiIcons.accountCircleOutline, size: 16),
+                    const Icon(LucideIcons.userRound, size: 16),
                     () => Get.toNamed('/member?mid=${videoItem.owner.mid}'),
                   ),
                   _VideoCustomAction(
                     '不感兴趣',
-                    const Icon(MdiIcons.thumbDownOutline, size: 16),
+                    const Icon(LucideIcons.thumbsDown, size: 16),
                     () {
                       final rcmd = Accounts.get(.recommend);
                       if (rcmd.accessKey == null || rcmd.accessKey == "") {
@@ -263,7 +263,7 @@ class VideoPopupMenu extends StatelessWidget {
                   ),
                   _VideoCustomAction(
                     '拉黑：${videoItem.owner.name}',
-                    const Icon(MdiIcons.cancel, size: 16),
+                    const Icon(LucideIcons.ban, size: 16),
                     () => showDialog(
                       context: context,
                       builder: (context) {
@@ -316,8 +316,8 @@ class VideoPopupMenu extends StatelessWidget {
                 _VideoCustomAction(
                   "${MineController.anonymity.value ? '退出' : '进入'}无痕模式",
                   MineController.anonymity.value
-                      ? const Icon(MdiIcons.incognitoOff, size: 16)
-                      : const Icon(MdiIcons.incognito, size: 16),
+                      ? const Icon(LucideIcons.eye, size: 16)
+                      : const Icon(LucideIcons.eyeOff, size: 16),
                   MineController.onChangeAnonymity,
                 ),
               ]

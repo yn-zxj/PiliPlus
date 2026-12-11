@@ -1,4 +1,6 @@
+import 'package:PiliPlus/common/theme/app_design_tokens.dart';
 import 'package:PiliPlus/common/widgets/custom_arc.dart';
+import 'package:PiliPlus/common/widgets/elastic_press.dart';
 import 'package:PiliPlus/utils/extension/theme_ext.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:material_ui/material_ui.dart';
@@ -64,24 +66,27 @@ class ActionItem extends StatelessWidget {
       child = SizedBox.square(dimension: 28, child: child);
     }
 
-    child = Material(
-      type: .transparency,
-      child: InkWell(
-        borderRadius: const .all(.circular(6)),
-        onTap: _isThumbsUp ? null : onTap,
-        onLongPress: _isThumbsUp ? null : onLongPress,
-        onSecondaryTap: PlatformUtils.isMobile || _isThumbsUp
-            ? null
-            : onLongPress,
-        onTapDown: _isThumbsUp ? (_) => onStartTriple!() : null,
-        onTapUp: _isThumbsUp ? (_) => onCancelTriple!(true) : null,
-        onTapCancel: _isThumbsUp ? onCancelTriple : null,
-        child: expand
-            ? Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [child, _buildText(theme)],
-              )
-            : child,
+    child = ElasticPress(
+      maxGrowth: 5,
+      child: Material(
+        type: .transparency,
+        child: InkWell(
+          borderRadius: const BorderRadius.all(Radius.circular(AppCorner.sm)),
+          onTap: _isThumbsUp ? null : onTap,
+          onLongPress: _isThumbsUp ? null : onLongPress,
+          onSecondaryTap: PlatformUtils.isMobile || _isThumbsUp
+              ? null
+              : onLongPress,
+          onTapDown: _isThumbsUp ? (_) => onStartTriple!() : null,
+          onTapUp: _isThumbsUp ? (_) => onCancelTriple!(true) : null,
+          onTapCancel: _isThumbsUp ? onCancelTriple : null,
+          child: expand
+              ? Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [child, _buildText(theme)],
+                )
+              : child,
+        ),
       ),
     );
     return expand ? Expanded(child: child) : child;
@@ -97,6 +102,8 @@ class ActionItem extends StatelessWidget {
             ? theme.colorScheme.primary
             : theme.colorScheme.outline,
         fontSize: theme.textTheme.labelSmall!.fontSize,
+        fontWeight: selectStatus ? FontWeight.w700 : FontWeight.w500,
+        fontFeatures: const [FontFeature.tabularFigures()],
       ),
     );
     if (hasText) {

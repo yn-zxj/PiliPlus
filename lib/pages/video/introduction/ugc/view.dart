@@ -1,9 +1,10 @@
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/constants.dart';
 import 'package:PiliPlus/common/style.dart';
+import 'package:PiliPlus/common/theme/app_design_tokens.dart';
 import 'package:PiliPlus/common/widgets/animated_height.dart';
-import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
+import 'package:PiliPlus/common/widgets/elastic_press.dart';
 import 'package:PiliPlus/common/widgets/expandable.dart';
 import 'package:PiliPlus/common/widgets/gesture/tap_gesture_recognizer.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -44,9 +45,8 @@ import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:PiliPlus/utils/request_utils.dart';
 import 'package:PiliPlus/utils/utils.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 class UgcIntroPanel extends StatefulWidget {
@@ -158,7 +158,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
                         ? const SizedBox.shrink()
                         : Center(
                             child: TextButton.icon(
-                              icon: const Icon(Icons.refresh),
+                              icon: const Icon(LucideIcons.refreshCw),
                               onPressed: () {
                                 introController
                                   ..status.value = true
@@ -223,7 +223,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
               padding: const .only(right: 2),
               child: Icon(
                 size: 13,
-                Icons.error_outline,
+                LucideIcons.circleAlert,
                 color: colorScheme.outline,
               ),
             ),
@@ -361,12 +361,12 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
                       alignment: Alignment.center,
                       children: [
                         Icon(
-                          Icons.shield_outlined,
+                          LucideIcons.shield,
                           size: 16,
                           color: colorScheme.onSecondaryContainer,
                         ),
                         Icon(
-                          Icons.play_arrow_rounded,
+                          LucideIcons.play,
                           size: 12,
                           color: colorScheme.onSecondaryContainer,
                         ),
@@ -435,31 +435,42 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
   }
 
   Widget followButton(BuildContext context) {
+    final surface = context.surfaceColors;
     return Obx(
       () {
         int attr = introController.followStatus.value.attribute ?? 0;
-        return TextButton(
-          onPressed: () => introController.actionRelationMod(context),
-          style: TextButton.styleFrom(
-            tapTargetSize: .shrinkWrap,
-            visualDensity: const VisualDensity(vertical: -2.8),
-            foregroundColor: attr != 0
-                ? colorScheme.outline
-                : colorScheme.onSecondaryContainer,
-            backgroundColor: attr != 0
-                ? colorScheme.onInverseSurface
-                : colorScheme.secondaryContainer,
-          ),
-          child: Text(
-            switch (attr) {
-              1 => '悄悄关注',
-              2 => '已关注',
-              4 || 6 => '已互关',
-              128 => '已拉黑',
-              -10 => '特别关注',
-              _ => ' 关注 ',
-            },
-            style: const TextStyle(fontSize: 13),
+        final isFollowed = attr != 0;
+        return ElasticPress(
+          maxGrowth: 4,
+          child: TextButton(
+            onPressed: () => introController.actionRelationMod(context),
+            style: TextButton.styleFrom(
+              tapTargetSize: .shrinkWrap,
+              minimumSize: const Size(64, 34),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 0),
+              shape: AppShape.pill,
+              side: isFollowed ? BorderSide(color: surface.border) : null,
+              foregroundColor: isFollowed
+                  ? surface.mutedForeground
+                  : colorScheme.onPrimary,
+              backgroundColor: isFollowed
+                  ? surface.muted
+                  : colorScheme.primary,
+            ),
+            child: Text(
+              switch (attr) {
+                1 => '悄悄关注',
+                2 => '已关注',
+                4 || 6 => '已互关',
+                128 => '已拉黑',
+                -10 => '特别关注',
+                _ => '关注',
+              },
+              style: const TextStyle(
+                fontSize: 12.5,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
           ),
         );
       },
@@ -472,16 +483,22 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
     UgcIntroController introController,
     VideoStat? stat,
   ) {
-    return SizedBox(
-      height: 48,
+    final surface = context.surfaceColors;
+    return Container(
+      height: 58,
+      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+      decoration: ShapeDecoration(
+        color: surface.card,
+        shape: AppShape.all(AppCorner.lg, border: surface.border),
+      ),
       child: Row(
-        crossAxisAlignment: .start,
+        crossAxisAlignment: .center,
         children: [
           Obx(
             () => ActionItem(
               animation: introController.tripleAnimation,
-              icon: const Icon(FontAwesomeIcons.thumbsUp),
-              selectIcon: const Icon(FontAwesomeIcons.solidThumbsUp),
+              icon: const Icon(LucideIcons.thumbsUp),
+              selectIcon: const Icon(LucideIcons.thumbsUp500),
               selectStatus: introController.hasLike.value,
               semanticsLabel: '点赞',
               text: !isLoading ? NumUtils.numFormat(stat!.like) : null,
@@ -491,8 +508,8 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
           ),
           Obx(
             () => ActionItem(
-              icon: const Icon(FontAwesomeIcons.thumbsDown),
-              selectIcon: const Icon(FontAwesomeIcons.solidThumbsDown),
+              icon: const Icon(LucideIcons.thumbsDown),
+              selectIcon: const Icon(LucideIcons.thumbsDown500),
               onTap: () => introController.handleAction(
                 introController.actionDislikeVideo,
               ),
@@ -504,8 +521,8 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
           Obx(
             () => ActionItem(
               animation: introController.tripleAnimation,
-              icon: const Icon(FontAwesomeIcons.b),
-              selectIcon: const Icon(FontAwesomeIcons.b),
+              icon: const Icon(LucideIcons.coins),
+              selectIcon: const Icon(LucideIcons.coins500),
               onTap: introController.actionCoinVideo,
               selectStatus: introController.hasCoin,
               semanticsLabel: '投币',
@@ -515,8 +532,8 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
           Obx(
             () => ActionItem(
               animation: introController.tripleAnimation,
-              icon: const Icon(FontAwesomeIcons.star),
-              selectIcon: const Icon(FontAwesomeIcons.solidStar),
+              icon: const Icon(LucideIcons.star),
+              selectIcon: const Icon(LucideIcons.star500),
               onTap: () => introController.showFavBottomSheet(context),
               onLongPress: () => introController.showFavBottomSheet(
                 context,
@@ -528,15 +545,15 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
             ),
           ),
           ActionItem(
-            icon: const Icon(CustomIcons.download),
+            icon: const Icon(LucideIcons.download),
             onTap: () => videoDetailCtr.onDownload(context),
             text: '缓存',
             semanticsLabel: '缓存',
           ),
           Obx(
             () => ActionItem(
-              icon: const Icon(FontAwesomeIcons.clock),
-              selectIcon: const Icon(FontAwesomeIcons.solidClock),
+              icon: const Icon(LucideIcons.clock),
+              selectIcon: const Icon(LucideIcons.clock500),
               onTap: () =>
                   introController.handleAction(introController.viewLater),
               selectStatus: introController.hasLater.value,
@@ -545,7 +562,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
             ),
           ),
           ActionItem(
-            icon: const Icon(FontAwesomeIcons.shareFromSquare),
+            icon: const Icon(LucideIcons.share2),
             onTap: () => introController.actionShareVideo(context),
             selectStatus: false,
             semanticsLabel: '分享',
@@ -817,12 +834,12 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
                     ),
                     child: item.official?.type == 0
                         ? const Icon(
-                            Icons.offline_bolt,
+                            LucideIcons.badgeCheck,
                             color: BiliColors.yellow,
                             size: 14,
                           )
                         : const Icon(
-                            Icons.offline_bolt,
+                            LucideIcons.badgeCheck,
                             color: Colors.lightBlueAccent,
                             size: 14,
                           ),
@@ -851,7 +868,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
                           child: Padding(
                             padding: const .all(2),
                             child: Icon(
-                              MdiIcons.plus,
+                              LucideIcons.plus,
                               size: 16,
                               color: colorScheme.onSecondaryContainer,
                             ),
@@ -967,7 +984,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
         ),
         if (MineController.anonymity.value)
           Icon(
-            MdiIcons.incognito,
+            LucideIcons.eyeOff,
             size: 15,
             color: colorScheme.outline,
             semanticLabel: '无痕',

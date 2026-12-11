@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/theme/app_design_tokens.dart';
+import 'package:PiliPlus/common/widgets/elastic_press.dart';
 import 'package:PiliPlus/common/widgets/scroll_physics.dart' show tabBarView;
 import 'package:PiliPlus/http/loading_state.dart';
 import 'package:PiliPlus/models/common/dynamic/dynamics_type.dart';
@@ -11,6 +13,7 @@ import 'package:PiliPlus/pages/dynamics_tab/view.dart';
 import 'package:PiliPlus/pages/main/controller.dart';
 import 'package:PiliPlus/utils/extension/get_ext.dart';
 import 'package:get/get.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart' hide DraggableScrollableSheet;
 
 class DynamicsPage extends StatefulWidget {
@@ -30,23 +33,35 @@ class _DynamicsPageState extends CommonPageState<DynamicsPage>
   bool get wantKeepAlive => true;
 
   Widget _createDynamicBtn(ColorScheme colorScheme, {bool isRight = true}) =>
-      Container(
-        width: 34,
-        height: 34,
-        margin: isRight ? const .only(right: 16) : const .only(left: 16),
-        child: IconButton(
-          tooltip: '发布动态',
-          style: ButtonStyle(
-            padding: const WidgetStatePropertyAll(EdgeInsets.zero),
-            backgroundColor: WidgetStatePropertyAll(
-              colorScheme.secondaryContainer,
+      Padding(
+        padding: isRight ? const .only(right: 10) : const .only(left: 10),
+        child: ElasticPress(
+          maxGrowth: 5,
+          child: SizedBox(
+            width: 44,
+            height: 44,
+            child: Center(
+              child: SizedBox(
+                width: 36,
+                height: 36,
+                child: IconButton(
+                  tooltip: '发布动态',
+                  style: ButtonStyle(
+                    padding: const WidgetStatePropertyAll(EdgeInsets.zero),
+                    minimumSize: const WidgetStatePropertyAll(Size(44, 44)),
+                    backgroundColor: WidgetStatePropertyAll(
+                      colorScheme.secondaryContainer,
+                    ),
+                  ),
+                  onPressed: () => CreateDynPanel.onCreateDyn(context),
+                  icon: Icon(
+                    LucideIcons.plus,
+                    size: 18,
+                    color: colorScheme.onSecondaryContainer,
+                  ),
+                ),
+              ),
             ),
-          ),
-          onPressed: () => CreateDynPanel.onCreateDyn(context),
-          icon: Icon(
-            Icons.add,
-            size: 18,
-            color: colorScheme.onSecondaryContainer,
           ),
         ),
       );
@@ -85,7 +100,7 @@ class _DynamicsPageState extends CommonPageState<DynamicsPage>
       ),
       Error() => Center(
         child: IconButton(
-          icon: const Icon(Icons.refresh),
+          icon: const Icon(LucideIcons.refreshCw, size: 20),
           onPressed: _dynamicsController.onReload,
         ),
       ),
@@ -175,27 +190,54 @@ class _DynamicsPageState extends CommonPageState<DynamicsPage>
           children: [
             ?leading,
             Expanded(
-              child: TabBar(
-                dividerHeight: 0,
-                isScrollable: true,
-                tabAlignment: .start,
-                dividerColor: Colors.transparent,
-                labelColor: colorScheme.primary,
-                indicatorColor: colorScheme.primary,
-                controller: _dynamicsController.tabController,
-                unselectedLabelColor: colorScheme.onSurface,
-                labelStyle:
-                    TabBarTheme.of(context).labelStyle
-                        ?.copyWith(fontSize: 13) ??
-                    const TextStyle(fontSize: 13),
-                tabs: DynamicsTabType.values
-                    .map((e) => Tab(text: e.label))
-                    .toList(),
-                onTap: (index) {
-                  if (!_dynamicsController.tabController.indexIsChanging) {
-                    _dynamicsController.animateToTop();
-                  }
-                },
+              child: SizedBox(
+                height: 36,
+                child: TabBar(
+                  dividerHeight: 0,
+                  isScrollable: true,
+                  tabAlignment: .start,
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  labelPadding: const EdgeInsets.symmetric(horizontal: 3),
+                  dividerColor: Colors.transparent,
+                  indicatorSize: TabBarIndicatorSize.tab,
+                  indicator: ShapeDecoration(
+                    color: colorScheme.primary.withValues(
+                      alpha: context.surfaceColors.isDark ? .20 : .12,
+                    ),
+                    shape: AppShape.pill,
+                  ),
+                  labelColor: colorScheme.primary,
+                  controller: _dynamicsController.tabController,
+                  unselectedLabelColor: context.surfaceColors.mutedForeground,
+                  splashBorderRadius: const BorderRadius.all(
+                    Radius.circular(AppCorner.full),
+                  ),
+                  labelStyle:
+                      TabBarTheme.of(context).labelStyle
+                          ?.copyWith(fontSize: 13.5) ??
+                      const TextStyle(
+                        fontSize: 13.5,
+                        fontWeight: FontWeight.w700,
+                      ),
+                  tabs: DynamicsTabType.values
+                      .map(
+                        (e) => Tab(
+                          height: 34,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                            ),
+                            child: Text(e.label),
+                          ),
+                        ),
+                      )
+                      .toList(),
+                  onTap: (index) {
+                    if (!_dynamicsController.tabController.indexIsChanging) {
+                      _dynamicsController.animateToTop();
+                    }
+                  },
+                ),
               ),
             ),
             actions,

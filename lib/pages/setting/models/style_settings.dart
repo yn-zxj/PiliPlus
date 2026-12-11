@@ -46,22 +46,22 @@ import 'package:PiliPlus/utils/theme_utils.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart' hide StatefulBuilder;
 import 'package:path/path.dart' as path;
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 List<SettingsModel> get styleSettings => [
   if (PlatformUtils.isDesktop) ...[
     const SwitchModel(
       title: '显示窗口标题栏',
-      leading: Icon(Icons.window),
+      leading: Icon(LucideIcons.appWindow),
       setKey: SettingBoxKey.showWindowTitleBar,
       defaultVal: true,
       needReboot: true,
     ),
     const SwitchModel(
       title: '显示托盘图标',
-      leading: Icon(Icons.donut_large_rounded),
+      leading: Icon(LucideIcons.chartPie),
       setKey: SettingBoxKey.showTrayIcon,
       defaultVal: true,
       needReboot: true,
@@ -71,7 +71,7 @@ List<SettingsModel> get styleSettings => [
   SwitchModel(
     title: '横屏适配',
     subtitle: '启用横屏布局与逻辑，平板、折叠屏等可开启；建议全屏方向设为【不改变当前方向】',
-    leading: const Icon(Icons.phonelink_outlined),
+    leading: const Icon(LucideIcons.monitorSmartphone),
     setKey: SettingBoxKey.horizontalScreen,
     defaultVal: Pref.horizontalScreen,
     onChanged: _onHorizontalScreenChanged,
@@ -79,7 +79,7 @@ List<SettingsModel> get styleSettings => [
   const SwitchModel(
     title: '改用侧边栏',
     subtitle: '开启后底栏与顶栏被替换，且相关设置失效',
-    leading: Icon(Icons.chrome_reader_mode_outlined),
+    leading: Icon(LucideIcons.bookOpen),
     setKey: SettingBoxKey.useSideBar,
     defaultVal: false,
     needReboot: true,
@@ -87,7 +87,7 @@ List<SettingsModel> get styleSettings => [
   const SwitchModel(
     title: '隐藏侧边栏文字',
     subtitle: '仅显示图标，减少侧边栏占用宽度',
-    leading: Icon(Icons.label_off_outlined),
+    leading: Icon(LucideIcons.tag),
     setKey: SettingBoxKey.hideSideBarLabel,
     defaultVal: false,
     needReboot: true,
@@ -95,18 +95,18 @@ List<SettingsModel> get styleSettings => [
   NormalModel(
     title: 'App字体设置',
     subtitle: '点击设置',
-    leading: const Icon(Icons.text_fields),
+    leading: const Icon(LucideIcons.type),
     onTap: (context, setState) => Get.toNamed('/fontSetting'),
   ),
   NormalModel(
     title: '界面缩放',
     getSubtitle: () => '当前缩放比例：${Pref.uiScale.toStringAsFixed(2)}',
-    leading: const Icon(Icons.zoom_in_outlined),
+    leading: const Icon(LucideIcons.zoomIn),
     onTap: _showUiScaleDialog,
   ),
   const SwitchModel(
     title: '首页切换页面动画',
-    leading: Icon(Icons.home_outlined),
+    leading: Icon(LucideIcons.house),
     setKey: SettingBoxKey.mainTabBarView,
     defaultVal: false,
     needReboot: true,
@@ -114,20 +114,20 @@ List<SettingsModel> get styleSettings => [
   if (PlatformUtils.isDesktop)
     const SwitchModel(
       title: '首页显示刷新按钮',
-      leading: Icon(Icons.refresh),
+      leading: Icon(LucideIcons.refreshCw),
       setKey: SettingBoxKey.showRefreshFAB,
       defaultVal: true,
       needReboot: true,
     ),
   NormalModel(
     title: '页面过渡动画',
-    leading: const Icon(Icons.animation),
+    leading: const Icon(LucideIcons.layers),
     getSubtitle: () => '当前：${Pref.pageTransition.name}',
     onTap: _showTransitionDialog,
   ),
   const SwitchModel(
     title: '优化平板导航栏',
-    leading: Icon(Icons.auto_fix_high),
+    leading: Icon(LucideIcons.wandSparkles),
     setKey: SettingBoxKey.optTabletNav,
     defaultVal: true,
     needReboot: true,
@@ -135,41 +135,41 @@ List<SettingsModel> get styleSettings => [
   const SwitchModel(
     title: 'MD3样式底栏',
     subtitle: 'Material You设计规范底栏，关闭可变窄',
-    leading: Icon(Icons.design_services_outlined),
+    leading: Icon(LucideIcons.paintbrush),
     setKey: SettingBoxKey.enableMYBar,
     defaultVal: true,
     needReboot: true,
   ),
   const SwitchModel(
     title: '悬浮底栏',
-    leading: Icon(MdiIcons.soundbar),
+    leading: Icon(LucideIcons.dock),
     setKey: SettingBoxKey.floatingNavBar,
-    defaultVal: false,
+    defaultVal: true,
     needReboot: true,
   ),
   SwitchModel(
     title: '显示粉丝勋章',
-    leading: const Icon(MdiIcons.medalOutline),
+    leading: const Icon(LucideIcons.award),
     setKey: SettingBoxKey.showMedal,
     defaultVal: true,
     onChanged: (value) => GlobalData().showMedal = value,
   ),
   SwitchModel(
     title: '展示头像/评论/动态装饰',
-    leading: const Icon(MdiIcons.stickerCircleOutline),
+    leading: const Icon(LucideIcons.sticker),
     setKey: SettingBoxKey.showDecorate,
     defaultVal: true,
     onChanged: (value) => PendantAvatar.showDecorate = value,
   ),
   SwitchModel(
     title: '点击表情显示 Tooltip',
-    leading: const Icon(Icons.emoji_emotions_outlined),
+    leading: const Icon(LucideIcons.smile),
     setKey: SettingBoxKey.enableEmoteTooltip,
     defaultVal: false,
     onChanged: (value) => enableEmoteTooltip = value,
   ),
   NormalModel(
-    leading: const Icon(Icons.calendar_view_week_outlined),
+    leading: const Icon(LucideIcons.columns3),
     title: '列表宽度（dp）限制',
     getSubtitle: () =>
         '当前: 主页${Pref.recommendCardWidth.toInt()}dp 其他${Pref.smallCardWidth.toInt()}dp，屏幕宽度:${MediaQuery.widthOf(Get.context!).toPrecision(2)}dp。宽度越小列数越多。',
@@ -177,27 +177,27 @@ List<SettingsModel> get styleSettings => [
   ),
   const SwitchModel(
     title: '播放页移除安全边距',
-    leading: Icon(Icons.fit_screen_outlined),
+    leading: Icon(LucideIcons.scan),
     setKey: SettingBoxKey.removeSafeArea,
     defaultVal: false,
   ),
   const SwitchModel(
     title: '视频播放页使用深色主题',
-    leading: Icon(Icons.dark_mode_outlined),
+    leading: Icon(LucideIcons.moon),
     setKey: SettingBoxKey.darkVideoPage,
     defaultVal: false,
   ),
   SwitchModel(
     title: '动态页启用瀑布流',
     subtitle: '关闭会显示为单列',
-    leading: const Icon(Icons.view_array_outlined),
+    leading: const Icon(LucideIcons.columns2),
     setKey: SettingBoxKey.dynamicsWaterfallFlow,
     defaultVal: Pref.horizontalScreen,
     needReboot: true,
   ),
   PopupModel(
     title: '动态页UP主显示位置',
-    leading: const Icon(Icons.person_outlined),
+    leading: const Icon(LucideIcons.userRound),
     value: () => Pref.upPanelPosition,
     items: UpPanelPosition.values,
     onSelected: (value, setState) {
@@ -209,28 +209,28 @@ List<SettingsModel> get styleSettings => [
   ),
   const SwitchModel(
     title: '动态页显示所有已关注UP主',
-    leading: Icon(Icons.people_alt_outlined),
+    leading: Icon(LucideIcons.usersRound),
     setKey: SettingBoxKey.dynamicsShowAllFollowedUp,
     defaultVal: false,
     needReboot: true,
   ),
   const SwitchModel(
     title: '动态页展开正在直播UP列表',
-    leading: Icon(Icons.live_tv),
+    leading: Icon(LucideIcons.tv),
     setKey: SettingBoxKey.expandDynLivePanel,
     defaultVal: false,
     needReboot: true,
   ),
   PopupModel(
     title: '动态未读标记',
-    leading: const Icon(Icons.motion_photos_on_outlined),
+    leading: const Icon(LucideIcons.compass),
     value: () => Pref.dynamicBadgeType,
     items: DynamicBadgeMode.values,
     onSelected: _setDynBadge,
   ),
   PopupModel(
     title: '消息未读标记',
-    leading: const Icon(MdiIcons.bellBadgeOutline),
+    leading: const Icon(LucideIcons.bellDot),
     value: () => Pref.msgBadgeMode,
     items: DynamicBadgeMode.values,
     onSelected: _setMsgBadge,
@@ -238,13 +238,13 @@ List<SettingsModel> get styleSettings => [
   NormalModel(
     onTap: _showMsgUnReadDialog,
     title: '消息未读类型',
-    leading: const Icon(MdiIcons.bellCogOutline),
+    leading: const Icon(LucideIcons.bell),
     getSubtitle: () =>
         '当前消息类型：${Pref.msgUnReadTypeV2.map((item) => item.title).join('、')}',
   ),
   PopupModel(
     title: '顶/底栏收起类型',
-    leading: const Icon(MdiIcons.arrowExpandVertical),
+    leading: const Icon(LucideIcons.moveVertical),
     value: () => Pref.barHideType,
     items: BarHideType.values,
     onSelected: (value, setState) {
@@ -256,13 +256,13 @@ List<SettingsModel> get styleSettings => [
   ),
   NormalModel(
     title: '用户页默认展示TAB',
-    leading: const Icon(Icons.tab),
+    leading: const Icon(LucideIcons.appWindow),
     getSubtitle: () => '当前优先展示「${Pref.memberTab.title}」',
     onTap: _showMemberTabDialog,
   ),
   SwitchModel(
     title: '显示UP主页小店TAB',
-    leading: const Icon(Icons.shop_outlined),
+    leading: const Icon(LucideIcons.store),
     setKey: SettingBoxKey.showMemberShop,
     defaultVal: false,
     onChanged: (value) => MemberTabType.showMemberShop = value,
@@ -270,7 +270,7 @@ List<SettingsModel> get styleSettings => [
   SwitchModel(
     title: '首页顶栏收起',
     subtitle: '首页列表滑动时，收起顶栏',
-    leading: const Icon(Icons.vertical_align_top_outlined),
+    leading: const Icon(LucideIcons.arrowUpToLine),
     setKey: SettingBoxKey.hideTopBar,
     defaultVal: PlatformUtils.isMobile,
     needReboot: true,
@@ -278,7 +278,7 @@ List<SettingsModel> get styleSettings => [
   SwitchModel(
     title: '首页底栏收起',
     subtitle: '首页列表滑动时，收起底栏',
-    leading: const Icon(Icons.vertical_align_bottom_outlined),
+    leading: const Icon(LucideIcons.arrowDownToLine),
     setKey: SettingBoxKey.hideBottomBar,
     defaultVal: PlatformUtils.isMobile,
     needReboot: true,
@@ -296,7 +296,7 @@ List<SettingsModel> get styleSettings => [
     ),
     title: '图片质量',
     subtitle: '选择合适的图片清晰度，上限100%',
-    leading: const Icon(Icons.image_outlined),
+    leading: const Icon(LucideIcons.image),
     getTrailing: (theme) => Text(
       '${Pref.picQuality}%',
       style: theme.textTheme.titleSmall,
@@ -314,7 +314,7 @@ List<SettingsModel> get styleSettings => [
     ),
     title: '查看大图质量',
     subtitle: '选择合适的图片清晰度，上限100%',
-    leading: const Icon(Icons.image_outlined),
+    leading: const Icon(LucideIcons.image),
     getTrailing: (theme) => Text(
       '${Pref.previewQ}%',
       style: theme.textTheme.titleSmall,
@@ -324,7 +324,7 @@ List<SettingsModel> get styleSettings => [
     onTap: _showReduceColorDialog,
     title: '深色下图片颜色叠加',
     subtitle: '显示颜色=图片原色x所选颜色，大图查看不受影响',
-    leading: const Icon(Icons.format_color_fill_outlined),
+    leading: const Icon(LucideIcons.paintBucket),
     getTrailing: (theme) => Container(
       width: 20,
       height: 20,
@@ -335,7 +335,7 @@ List<SettingsModel> get styleSettings => [
     ),
   ),
   NormalModel(
-    leading: const Icon(Icons.opacity_outlined),
+    leading: const Icon(LucideIcons.droplet),
     title: '气泡提示不透明度',
     subtitle: '自定义气泡提示(Toast)不透明度',
     getTrailing: (theme) => Text(
@@ -345,14 +345,14 @@ List<SettingsModel> get styleSettings => [
     onTap: _showToastDialog,
   ),
   PopupModel(
-    leading: const Icon(Icons.flashlight_on_outlined),
+    leading: const Icon(LucideIcons.flashlight),
     title: '主题模式',
     value: () => Pref.themeType,
     items: ThemeType.values,
     onSelected: _setThemeType,
   ),
   SwitchModel(
-    leading: const Icon(Icons.invert_colors),
+    leading: const Icon(LucideIcons.contrast),
     title: '纯黑主题',
     setKey: SettingBoxKey.isPureBlackTheme,
     defaultVal: false,
@@ -364,7 +364,7 @@ List<SettingsModel> get styleSettings => [
   ),
   NormalModel(
     onTap: (context, setState) => Get.toNamed('/colorSetting'),
-    leading: const Icon(Icons.color_lens_outlined),
+    leading: const Icon(LucideIcons.palette),
     title: '应用主题',
     getSubtitle: () => '当前主题：${Pref.dynamicColor ? '动态取色' : '指定颜色'}',
     getTrailing: _themeTrailing,
@@ -372,12 +372,12 @@ List<SettingsModel> get styleSettings => [
   NormalModel(
     onTap: _showMineTabsDialog,
     title: '我的页卡片',
-    leading: const Icon(Icons.person_outline),
+    leading: const Icon(LucideIcons.userRound),
     getSubtitle: () =>
         '当前显示：${Pref.mineTabs.map((item) => item.label).join('、')}',
   ),
   PopupModel(
-    leading: const Icon(Icons.home_outlined),
+    leading: const Icon(LucideIcons.house),
     title: '默认启动页',
     value: () => Pref.defaultHomePage,
     items: NavigationBarType.values,
@@ -390,7 +390,7 @@ List<SettingsModel> get styleSettings => [
   ),
   const NormalModel(
     title: '滑动动画弹簧参数',
-    leading: Icon(Icons.chrome_reader_mode_outlined),
+    leading: Icon(LucideIcons.bookOpen),
     onTap: _showSpringDialog,
   ),
   NormalModel(
@@ -404,7 +404,7 @@ List<SettingsModel> get styleSettings => [
     ),
     title: '首页标签页',
     subtitle: '删除或调换首页标签页',
-    leading: const Icon(Icons.toc_outlined),
+    leading: const Icon(LucideIcons.listTree),
   ),
   NormalModel(
     onTap: (context, setState) => Get.toNamed(
@@ -417,12 +417,12 @@ List<SettingsModel> get styleSettings => [
     ),
     title: 'Navbar编辑',
     subtitle: '删除或调换Navbar',
-    leading: const Icon(Icons.toc_outlined),
+    leading: const Icon(LucideIcons.listTree),
   ),
   SwitchModel(
     title: '返回时直接退出',
     subtitle: '开启后在主页任意tab按返回键都直接退出，关闭则先回到Navbar的第一个tab',
-    leading: const Icon(Icons.exit_to_app_outlined),
+    leading: const Icon(LucideIcons.logOut),
     setKey: SettingBoxKey.directExitOnBack,
     defaultVal: false,
     onChanged: (value) => Get.find<MainController>().directExitOnBack = value,
@@ -431,7 +431,7 @@ List<SettingsModel> get styleSettings => [
     NormalModel(
       onTap: (context, setState) => Get.toNamed('/displayModeSetting'),
       title: '屏幕帧率',
-      leading: const Icon(Icons.autofps_select_outlined),
+      leading: const Icon(LucideIcons.gauge),
     ),
 ];
 
@@ -875,7 +875,7 @@ NormalModel _useSSDModel() {
 
   return NormalModel(
     title: '使用SSD（Server-Side Decoration）',
-    leading: const Icon(Icons.web_asset),
+    leading: const Icon(LucideIcons.appWindow),
     onTap: onChanged,
     getTrailing: (theme) => Builder(
       builder: (context) => Transform.scale(
@@ -893,7 +893,7 @@ NormalModel _useSSDModel() {
 
 Widget _themeTrailing(ThemeData theme) {
   if (Pref.dynamicColor) {
-    return Icon(Icons.color_lens_rounded, color: theme.colorScheme.primary);
+    return Icon(LucideIcons.palette, color: theme.colorScheme.primary);
   }
   final customColor = Pref.customColor;
   final color =

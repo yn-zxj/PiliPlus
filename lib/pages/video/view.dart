@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/style.dart';
+import 'package:PiliPlus/common/theme/app_design_tokens.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/flutter/pop_scope.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -72,10 +73,10 @@ import 'package:PiliPlus/utils/theme_utils.dart';
 import 'package:extended_nested_scroll_view/extended_nested_scroll_view.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, clampDouble;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:screen_brightness_platform_interface/screen_brightness_platform_interface.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class VideoDetailPageV extends StatefulWidget {
   const VideoDetailPageV({super.key});
@@ -616,13 +617,13 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
     final IconData icon;
     final String playStat;
     if (videoDetailController.playedTime == null) {
-      icon = Icons.play_arrow_rounded;
+      icon = LucideIcons.play;
       playStat = '立即';
     } else if (plPlayerController!.isCompleted) {
       icon = CustomIcons.replay_rounded;
       playStat = '重新';
     } else {
-      icon = Icons.play_arrow_rounded;
+      icon = LucideIcons.play;
       playStat = '继续';
     }
     final playBtn = Row(
@@ -657,7 +658,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                       child: IconButton(
                         tooltip: '返回',
                         icon: Icon(
-                          FontAwesomeIcons.arrowLeft,
+                          LucideIcons.arrowLeft,
                           size: 15,
                           color: colorScheme.onSurface,
                         ),
@@ -670,7 +671,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                       child: IconButton(
                         tooltip: '返回主页',
                         icon: Icon(
-                          FontAwesomeIcons.house,
+                          LucideIcons.house,
                           size: 15,
                           color: colorScheme.onSurface,
                         ),
@@ -699,7 +700,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                                       as HeaderControlState?)
                                   ?.showSettingSheet(),
                           icon: Icon(
-                            Icons.more_vert_outlined,
+                            LucideIcons.ellipsisVertical,
                             size: 19,
                             color: colorScheme.onSurface,
                           ),
@@ -1097,7 +1098,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                   child: IconButton(
                     tooltip: '返回',
                     icon: const Icon(
-                      FontAwesomeIcons.arrowLeft,
+                      LucideIcons.arrowLeft,
                       size: 15,
                       color: Colors.white,
                       shadows: [
@@ -1116,7 +1117,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                   child: IconButton(
                     tooltip: '返回主页',
                     icon: const Icon(
-                      FontAwesomeIcons.house,
+                      LucideIcons.house,
                       size: 15,
                       color: Colors.white,
                       shadows: [
@@ -1157,7 +1158,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
   Widget _moreBtn(Color color, {List<Shadow>? shadows}) => PopupMenuButton(
     icon: Icon(
       size: 22,
-      Icons.more_vert,
+      LucideIcons.ellipsisVertical,
       color: color,
       shadows: shadows,
     ),
@@ -1318,17 +1319,27 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
 
     Widget tabBar() {
       final flag = !needIndicator || tabs.length == 1;
+      final surface = context.surfaceColors;
       return TabBar(
-        padding: .zero,
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
         dividerHeight: 0,
-        labelPadding: .zero,
+        labelPadding: const EdgeInsets.symmetric(horizontal: 4),
         dividerColor: Colors.transparent,
         controller: videoDetailController.tabCtr,
-        indicator: flag ? const BoxDecoration() : null,
-        labelColor: flag ? colorScheme.onSurface : null,
+        indicatorSize: TabBarIndicatorSize.tab,
+        indicator: flag
+            ? const BoxDecoration()
+            : ShapeDecoration(
+                color: colorScheme.primary.withValues(
+                  alpha: surface.isDark ? .20 : .12,
+                ),
+                shape: AppShape.pill,
+              ),
+        labelColor: flag ? colorScheme.onSurface : colorScheme.primary,
+        unselectedLabelColor: surface.mutedForeground,
         labelStyle:
-            TabBarTheme.of(context).labelStyle?.copyWith(fontSize: 13) ??
-            const TextStyle(fontSize: 13),
+            TabBarTheme.of(context).labelStyle?.copyWith(fontSize: 13.5) ??
+            const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700),
         onTap: (value) {
           void animToTop() {
             if (onTap != null) {
@@ -1356,16 +1367,27 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
             return Obx(() {
               final count = _videoReplyController.count.value;
               return Tab(
-                child: Text(
-                  '评论${count == -1 ? '' : ' ${NumUtils.numFormat(count)}'}',
-                  softWrap: false,
-                  overflow: .visible,
+                height: 32,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  child: Text(
+                    '评论${count == -1 ? '' : ' ${NumUtils.numFormat(count)}'}',
+                    softWrap: false,
+                    overflow: .visible,
+                    style: const TextStyle(
+                      fontFeatures: [FontFeature.tabularFigures()],
+                    ),
+                  ),
                 ),
               );
             });
           } else {
             return Tab(
-              child: Text(text, softWrap: false, overflow: .visible),
+              height: 32,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                child: Text(text, softWrap: false, overflow: .visible),
+              ),
             );
           }
         }).toList(),
@@ -1713,7 +1735,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                 child: Row(
                   spacing: 10,
                   children: [
-                    const Icon(Icons.playlist_play, size: 24),
+                    const Icon(LucideIcons.listVideo, size: 24),
                     Expanded(
                       child: Text(
                         videoDetailController.watchLaterTitle,
@@ -1724,7 +1746,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                         ),
                       ),
                     ),
-                    const Icon(Icons.keyboard_arrow_up_rounded, size: 26),
+                    const Icon(LucideIcons.chevronUp, size: 26),
                   ],
                 ),
               ),

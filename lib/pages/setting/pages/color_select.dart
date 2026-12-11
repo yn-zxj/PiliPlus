@@ -27,6 +27,7 @@ import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class ColorSelectPage extends StatefulWidget {
   const ColorSelectPage({super.key});
@@ -107,7 +108,7 @@ class _ColorSelectPageState extends State<ColorSelectPage> {
                 Get.changeThemeMode(ThemeUtils.themeMode = result.toThemeMode);
               }
             },
-            leading: const Icon(Icons.flashlight_on_outlined),
+            leading: const Icon(LucideIcons.flashlight),
             title: Text('主题模式', style: titleStyle),
             subtitle: Obx(
               () => Text(
@@ -119,7 +120,7 @@ class _ColorSelectPageState extends State<ColorSelectPage> {
           Obx(
             () => PopupListTile<FlexSchemeVariant>(
               enabled: !ctr.dynamicColor.value,
-              leading: const Icon(Icons.palette_outlined),
+              leading: const Icon(LucideIcons.palette),
               title: const Text('调色板风格'),
               value: () =>
                   (_dynamicSchemeVariant, _dynamicSchemeVariant.variantName),
@@ -188,7 +189,7 @@ class _ColorSelectPageState extends State<ColorSelectPage> {
                     builder: (context) => AlertDialog(
                       clipBehavior: .hardEdge,
                       contentPadding: const .symmetric(vertical: 16),
-                      title: const Text('Color Picker'),
+                      title: const Text('自定义主题色'),
                       content: SlideColorPicker(
                         color: color,
                         onChanged: (Color? color) {
@@ -311,7 +312,7 @@ class _Preview extends StatelessWidget {
                       children: [
                         const SizedBox(width: 14),
                         Icon(
-                          Icons.search_outlined,
+                          LucideIcons.search,
                           color: colorScheme.onSecondaryContainer,
                         ),
                         const SizedBox(width: 10),
@@ -323,7 +324,7 @@ class _Preview extends StatelessWidget {
               const SizedBox(width: 4),
               IconButton(
                 onPressed: () {},
-                icon: const Icon(Icons.notifications_none),
+                icon: const Icon(LucideIcons.bell),
               ),
               const SizedBox(width: 8),
               IconButton(
@@ -333,7 +334,7 @@ class _Preview extends StatelessWidget {
                 ),
                 onPressed: () {},
                 icon: Icon(
-                  Icons.person_rounded,
+                  LucideIcons.userRound,
                   size: 22,
                   color: colorScheme.primary,
                 ),

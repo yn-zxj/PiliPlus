@@ -1,5 +1,7 @@
 import 'package:PiliPlus/common/constants.dart';
 import 'package:PiliPlus/common/dial_prefix.dart';
+import 'package:PiliPlus/common/theme/app_design_tokens.dart';
+import 'package:PiliPlus/common/widgets/elastic_press.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/loading_widget.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
@@ -20,6 +22,7 @@ import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pretty_qr_code/pretty_qr_code.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -69,7 +72,7 @@ class _LoginPageState extends State<LoginPage> {
           children: [
             TextButton.icon(
               onPressed: _loginPageCtr.refreshQRCode,
-              icon: const Icon(Icons.refresh),
+              icon: const Icon(LucideIcons.refreshCw),
               label: const Text('刷新二维码'),
             ),
             TextButton.icon(
@@ -87,7 +90,7 @@ class _LoginPageState extends State<LoginPage> {
                     "${Constants.appName}_loginQRCode_${_loginPageCtr.codeInfo.value.data.authCode.hashCode.toUnsigned(32).toRadixString(16)}";
                 ImageUtils.saveByteImg(bytes: pngBytes, fileName: picName);
               },
-              icon: const Icon(Icons.save),
+              icon: const Icon(LucideIcons.save),
               label: const Text('保存至相册'),
             ),
             if (kDebugMode || PlatformUtils.isMobile)
@@ -96,7 +99,7 @@ class _LoginPageState extends State<LoginPage> {
                   'bilibili://browser?url=${Uri.encodeComponent(_loginPageCtr.codeInfo.value.data.url)}',
                   mode: LaunchMode.externalNonBrowserApplication,
                 ),
-                icon: const Icon(Icons.open_in_browser_outlined),
+                icon: const Icon(LucideIcons.externalLink),
                 label: const Text('其他应用打开'),
               ),
           ],
@@ -110,16 +113,25 @@ class _LoginPageState extends State<LoginPage> {
                 width: 200,
                 child: m3eLoading,
               ),
-              Success(:final response) => Container(
-                width: 200,
-                height: 200,
+              Success(:final response) => Material(
                 color: Colors.white,
-                padding: const EdgeInsets.all(8),
-                child: PrettyQrView.data(
-                  data: response.url,
-                  decoration: const PrettyQrDecoration(
-                    shape: PrettyQrSquaresSymbol(
-                      color: Colors.black87,
+                shape: AppShape.all(
+                  AppCorner.xl,
+                  border: context.surfaceColors.border,
+                ),
+                clipBehavior: Clip.antiAlias,
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: SizedBox(
+                    width: 188,
+                    height: 188,
+                    child: PrettyQrView.data(
+                      data: response.url,
+                      decoration: const PrettyQrDecoration(
+                        shape: PrettyQrSquaresSymbol(
+                          color: Colors.black87,
+                        ),
+                      ),
                     ),
                   ),
                 ),
@@ -176,345 +188,454 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   Widget loginByCookie() {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        const SizedBox(height: 20),
-        const Text('使用Cookie登录'),
-        const SizedBox(height: 10),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Text(
-            '使用App端Api实现的功能将不可用',
+    final surface = context.surfaceColors;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 18, 16, 0),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            '使用 Cookie 登录',
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleMedium,
+          ),
+          const SizedBox(height: 6),
+          Text(
+            '使用 App 端 Api 实现的功能将不可用',
+            textAlign: TextAlign.center,
             style: theme.textTheme.labelMedium!.copyWith(
               color: theme.colorScheme.primary,
             ),
           ),
-        ),
-        const SizedBox(height: 10),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-          child: TextField(
-            minLines: 1,
-            maxLines: 10,
-            controller: _loginPageCtr.cookieTextController,
-            inputFormatters: [FilteringTextInputFormatter.deny(RegExp(r"\s"))],
-            decoration: InputDecoration(
-              prefixIcon: const Icon(Icons.cookie_outlined),
-              border: const UnderlineInputBorder(),
-              labelText: 'Cookie',
-              suffixIcon: IconButton(
-                onPressed: _loginPageCtr.cookieTextController.clear,
-                icon: const Icon(Icons.clear),
+          const SizedBox(height: 16),
+          Material(
+            color: surface.card,
+            shape: AppShape.all(AppCorner.xl, border: surface.border),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  TextField(
+                    minLines: 2,
+                    maxLines: 10,
+                    controller: _loginPageCtr.cookieTextController,
+                    inputFormatters: [
+                      FilteringTextInputFormatter.deny(RegExp(r"\s")),
+                    ],
+                    decoration: InputDecoration(
+                      prefixIcon: const Icon(LucideIcons.cookie, size: 18),
+                      labelText: 'Cookie',
+                      suffixIcon: IconButton(
+                        onPressed: _loginPageCtr.cookieTextController.clear,
+                        icon: const Icon(LucideIcons.x, size: 18),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  ElasticPress(
+                    maxGrowth: 4,
+                    child: FilledButton.icon(
+                      style: FilledButton.styleFrom(
+                        minimumSize: const Size.fromHeight(48),
+                      ),
+                      onPressed: _loginPageCtr.loginByCookie,
+                      icon: const Icon(LucideIcons.logIn, size: 18),
+                      label: const Text('登录'),
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
-        ),
-        OutlinedButton.icon(
-          onPressed: _loginPageCtr.loginByCookie,
-          icon: const Icon(Icons.login),
-          label: const Text('登录'),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
   Widget loginByPassword() {
-    return Column(
-      children: [
-        const SizedBox(height: 20),
-        const Text('使用账号密码登录'),
-        const SizedBox(height: 20),
-        Padding(
-          padding: const .symmetric(horizontal: 20),
-          child: AutofillGroup(
-            child: Column(
-              spacing: 10,
-              children: [
-                TextField(
-                  controller: _loginPageCtr.usernameTextController,
-                  autofillHints: const [
-                    AutofillHints.telephoneNumber,
-                    AutofillHints.email,
-                  ],
-                  inputFormatters: [
-                    FilteringTextInputFormatter.deny(RegExp(r"\s")),
-                  ],
-                  decoration: InputDecoration(
-                    prefixIcon: const Icon(Icons.account_box),
-                    border: const UnderlineInputBorder(),
-                    labelText: '账号',
-                    hintText: '邮箱/手机号',
-                    suffixIcon: IconButton(
-                      onPressed: _loginPageCtr.usernameTextController.clear,
-                      icon: const Icon(Icons.clear),
-                    ),
-                  ),
-                ),
-                TextField(
-                  obscureText: !showPassword,
-                  keyboardType: TextInputType.visiblePassword,
-                  inputFormatters: [
-                    FilteringTextInputFormatter.deny(RegExp(r"\s")),
-                  ],
-                  controller: _loginPageCtr.passwordTextController,
-                  autofillHints: const [AutofillHints.password],
-                  decoration: InputDecoration(
-                    prefixIcon: const Icon(Icons.password),
-                    border: const UnderlineInputBorder(),
-                    labelText: '密码',
-                    suffixIcon: IconButton(
-                      onPressed: _loginPageCtr.passwordTextController.clear,
-                      icon: const Icon(Icons.clear),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-        Row(
-          children: [
-            const SizedBox(width: 10),
-            Checkbox(
-              value: showPassword,
-              onChanged: (value) => setState(() => showPassword = value!),
-            ),
-            const Text('显示密码'),
-            const Spacer(),
-            TextButton(
-              onPressed: () {
-                //https://passport.bilibili.com/h5-app/passport/login/findPassword
-                //https://passport.bilibili.com/passport/findPassword
-                showDialog(
-                  context: context,
-                  builder: (context) => SimpleDialog(
-                    clipBehavior: Clip.hardEdge,
-                    title: const Text('忘记密码？'),
-                    contentPadding: const .only(top: 2, bottom: 16),
-                    children: [
-                      const Padding(
-                        padding: .fromLTRB(25, 0, 25, 10),
-                        child: Text("试试扫码、手机号登录，或选择"),
-                      ),
-                      ListTile(
-                        title: const Text(
-                          '找回密码（手机版）',
-                        ),
-                        leading: const Icon(Icons.smartphone_outlined),
-                        subtitle: const Text(
-                          'https://passport.bilibili.com/h5-app/passport/login/findPassword',
-                        ),
-                        dense: false,
-                        onTap: () => Get
-                          ..back()
-                          ..toNamed(
-                            '/webview',
-                            parameters: {
-                              'url': 'https://passport.bilibili.com/h5-app/passport/login/findPassword',
-                              'type': 'url',
-                              'pageTitle': '忘记密码',
-                            },
-                          ),
-                      ),
-                      ListTile(
-                        title: const Text('找回密码（电脑版）'),
-                        leading: const Icon(Icons.desktop_windows_outlined),
-                        subtitle: const Text(
-                          'https://passport.bilibili.com/pc/passport/findPassword',
-                        ),
-                        dense: false,
-                        onTap: () => Get
-                          ..back()
-                          ..toNamed(
-                            '/webview',
-                            parameters: {
-                              'url': 'https://passport.bilibili.com/pc/passport/findPassword',
-                              'type': 'url',
-                              'pageTitle': '忘记密码',
-                              'uaType': 'pc',
-                            },
-                          ),
-                      ),
-                    ],
-                  ),
-                );
-              },
-              child: const Text('忘记密码'),
-            ),
-            const SizedBox(width: 20),
-          ],
-        ),
-        OutlinedButton.icon(
-          onPressed: _loginPageCtr.loginByPassword,
-          icon: const Icon(Icons.login),
-          label: const Text('登录'),
-        ),
-        const SizedBox(height: 20),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Text(
-            '根据 bilibili 官方登录接口规范，密码将在本地加盐、加密后传输。\n'
-            '盐与公钥均由官方提供；以 RSA/ECB/PKCS1Padding 方式加密。\n'
-            '账号密码仅用于该登录接口，不予保存；本地仅存储登录凭证。\n'
-            '请务必在 ${Constants.appName} 开源仓库等可信渠道下载安装。',
+    final surface = context.surfaceColors;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 18, 16, 0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            '使用账号密码登录',
             textAlign: TextAlign.center,
-            style: theme.textTheme.labelSmall!.copyWith(
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
+            style: theme.textTheme.titleMedium,
+          ),
+          const SizedBox(height: 16),
+          Material(
+            color: surface.card,
+            shape: AppShape.all(AppCorner.xl, border: surface.border),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
+              child: AutofillGroup(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    TextField(
+                      controller: _loginPageCtr.usernameTextController,
+                      autofillHints: const [
+                        AutofillHints.telephoneNumber,
+                        AutofillHints.email,
+                      ],
+                      inputFormatters: [
+                        FilteringTextInputFormatter.deny(RegExp(r"\s")),
+                      ],
+                      decoration: InputDecoration(
+                        prefixIcon: const Icon(
+                          LucideIcons.squareUserRound,
+                          size: 18,
+                        ),
+                        labelText: '账号',
+                        hintText: '邮箱/手机号',
+                        suffixIcon: IconButton(
+                          onPressed: _loginPageCtr.usernameTextController.clear,
+                          icon: const Icon(LucideIcons.x, size: 18),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    TextField(
+                      obscureText: !showPassword,
+                      keyboardType: TextInputType.visiblePassword,
+                      inputFormatters: [
+                        FilteringTextInputFormatter.deny(RegExp(r"\s")),
+                      ],
+                      controller: _loginPageCtr.passwordTextController,
+                      autofillHints: const [AutofillHints.password],
+                      decoration: InputDecoration(
+                        prefixIcon: const Icon(LucideIcons.keyRound, size: 18),
+                        labelText: '密码',
+                        suffixIcon: IconButton(
+                          onPressed: _loginPageCtr.passwordTextController.clear,
+                          icon: const Icon(LucideIcons.x, size: 18),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Row(
+                      children: [
+                        Checkbox(
+                          value: showPassword,
+                          onChanged: (value) =>
+                              setState(() => showPassword = value!),
+                        ),
+                        const Text('显示密码'),
+                        const Spacer(),
+                        TextButton(
+                          onPressed: () {
+                            //https://passport.bilibili.com/h5-app/passport/login/findPassword
+                            //https://passport.bilibili.com/passport/findPassword
+                            showDialog(
+                              context: context,
+                              builder: (context) => SimpleDialog(
+                                clipBehavior: Clip.hardEdge,
+                                title: const Text('忘记密码？'),
+                                contentPadding: const .only(
+                                  top: 2,
+                                  bottom: 16,
+                                ),
+                                children: [
+                                  const Padding(
+                                    padding: .fromLTRB(25, 0, 25, 10),
+                                    child: Text("试试扫码、手机号登录，或选择"),
+                                  ),
+                                  ListTile(
+                                    title: const Text('找回密码（手机版）'),
+                                    leading: const Icon(LucideIcons.smartphone),
+                                    subtitle: const Text(
+                                      'https://passport.bilibili.com/h5-app/passport/login/findPassword',
+                                    ),
+                                    dense: false,
+                                    onTap: () => Get
+                                      ..back()
+                                      ..toNamed(
+                                        '/webview',
+                                        parameters: {
+                                          'url':
+                                              'https://passport.bilibili.com/h5-app/passport/login/findPassword',
+                                          'type': 'url',
+                                          'pageTitle': '忘记密码',
+                                        },
+                                      ),
+                                  ),
+                                  ListTile(
+                                    title: const Text('找回密码（电脑版）'),
+                                    leading: const Icon(LucideIcons.monitor),
+                                    subtitle: const Text(
+                                      'https://passport.bilibili.com/pc/passport/findPassword',
+                                    ),
+                                    dense: false,
+                                    onTap: () => Get
+                                      ..back()
+                                      ..toNamed(
+                                        '/webview',
+                                        parameters: {
+                                          'url':
+                                              'https://passport.bilibili.com/pc/passport/findPassword',
+                                          'type': 'url',
+                                          'pageTitle': '忘记密码',
+                                          'uaType': 'pc',
+                                        },
+                                      ),
+                                  ),
+                                ],
+                              ),
+                            );
+                          },
+                          child: const Text('忘记密码'),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                    ElasticPress(
+                      maxGrowth: 4,
+                      child: FilledButton.icon(
+                        style: FilledButton.styleFrom(
+                          minimumSize: const Size.fromHeight(48),
+                        ),
+                        onPressed: _loginPageCtr.loginByPassword,
+                        icon: const Icon(LucideIcons.logIn, size: 18),
+                        label: const Text('登录'),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ),
           ),
-        ),
-      ],
+          const SizedBox(height: 18),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            child: Text(
+              '根据 bilibili 官方登录接口规范，密码将在本地加盐、加密后传输。\n'
+              '盐与公钥均由官方提供；以 RSA/ECB/PKCS1Padding 方式加密。\n'
+              '账号密码仅用于该登录接口，不予保存；本地仅存储登录凭证。\n'
+              '请务必在 ${Constants.appName} 开源仓库等可信渠道下载安装。',
+              textAlign: TextAlign.center,
+              style: theme.textTheme.labelSmall!.copyWith(
+                height: 1.55,
+                color: surface.mutedForeground,
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
   Widget loginBySmS() {
-    return Column(
-      children: [
-        const SizedBox(height: 20),
-        const Text('使用手机短信验证码登录'),
-        const SizedBox(height: 10),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-          child: DecoratedBox(
-            decoration: UnderlineTabIndicator(
-              borderSide: BorderSide(
-                color: theme.colorScheme.outline.withValues(alpha: 0.4),
-              ),
-            ),
-            child: Row(
-              children: [
-                const SizedBox(width: 12),
-                Builder(
-                  builder: (context) {
-                    return PopupMenuButton(
-                      padding: EdgeInsets.zero,
-                      tooltip:
-                          '选择国际冠码，'
-                          '当前为${_loginPageCtr.selectedCountryCodeId.cname}，'
-                          '+${_loginPageCtr.selectedCountryCodeId.countryId}',
-                      onSelected: (item) {
-                        _loginPageCtr.selectedCountryCodeId = item;
-                        (context as Element).markNeedsBuild();
-                      },
-                      initialValue: _loginPageCtr.selectedCountryCodeId,
-                      itemBuilder: (_) => Login.dialPrefix.map((item) {
-                        return PopupMenuItem(
-                          value: item,
-                          child: Row(
-                            children: [
-                              Text(item.cname),
-                              const Spacer(),
-                              Text("+${item.countryId}"),
+    final surface = context.surfaceColors;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 18, 16, 0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            '使用手机短信验证码登录',
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleMedium,
+          ),
+          const SizedBox(height: 16),
+          Material(
+            color: surface.card,
+            shape: AppShape.all(AppCorner.xl, border: surface.border),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Builder(
+                          builder: (context) {
+                            return PopupMenuButton(
+                              padding: EdgeInsets.zero,
+                              tooltip:
+                                  '选择国际冠码，'
+                                  '当前为${_loginPageCtr.selectedCountryCodeId.cname}，'
+                                  '+${_loginPageCtr.selectedCountryCodeId.countryId}',
+                              onSelected: (item) {
+                                _loginPageCtr.selectedCountryCodeId = item;
+                                (context as Element).markNeedsBuild();
+                              },
+                              initialValue: _loginPageCtr.selectedCountryCodeId,
+                              itemBuilder: (_) => Login.dialPrefix.map((item) {
+                                return PopupMenuItem(
+                                  value: item,
+                                  child: Row(
+                                    children: [
+                                      Text(item.cname),
+                                      const Spacer(),
+                                      Text(
+                                        "+${item.countryId}",
+                                        style: const TextStyle(
+                                          fontFeatures: [
+                                            FontFeature.tabularFigures(),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                );
+                              }).toList(),
+                              child: Container(
+                                constraints: const BoxConstraints(
+                                  minHeight: 52,
+                                ),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 12,
+                                ),
+                                decoration: ShapeDecoration(
+                                  color: surface.muted,
+                                  shape: AppShape.all(
+                                    AppCorner.md,
+                                    border: surface.border,
+                                  ),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(
+                                      LucideIcons.smartphone,
+                                      size: 16,
+                                      color: surface.mutedForeground,
+                                    ),
+                                    const SizedBox(width: 6),
+                                    Text(
+                                      "+${_loginPageCtr.selectedCountryCodeId.countryId}",
+                                      style: TextStyle(
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w600,
+                                        color: theme.colorScheme.onSurface,
+                                        fontFeatures: const [
+                                          FontFeature.tabularFigures(),
+                                        ],
+                                      ),
+                                    ),
+                                    const SizedBox(width: 4),
+                                    Icon(
+                                      LucideIcons.chevronDown,
+                                      size: 14,
+                                      color: surface.mutedForeground,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: TextField(
+                            controller: _loginPageCtr.telTextController,
+                            keyboardType: TextInputType.number,
+                            inputFormatters: <TextInputFormatter>[
+                              FilteringTextInputFormatter.digitsOnly,
+                            ],
+                            decoration: InputDecoration(
+                              labelText: '手机号',
+                              suffixIcon: IconButton(
+                                onPressed: _loginPageCtr.telTextController.clear,
+                                icon: const Icon(LucideIcons.x, size: 18),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Expanded(
+                          child: TextField(
+                            controller: _loginPageCtr.smsCodeTextController,
+                            decoration: const InputDecoration(
+                              prefixIcon: Icon(
+                                LucideIcons.messageSquareText,
+                                size: 18,
+                              ),
+                              labelText: '验证码',
+                            ),
+                            keyboardType: TextInputType.number,
+                            inputFormatters: <TextInputFormatter>[
+                              FilteringTextInputFormatter.digitsOnly,
                             ],
                           ),
-                        );
-                      }).toList(),
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.phone,
-                            color: theme.colorScheme.onSurfaceVariant,
-                          ),
-                          const SizedBox(width: 12),
-                          Text(
-                            "+${_loginPageCtr.selectedCountryCodeId.countryId}",
-                          ),
-                        ],
-                      ),
-                    );
-                  },
-                ),
-                const SizedBox(width: 6),
-                SizedBox(
-                  height: 24,
-                  child: VerticalDivider(
-                    color: theme.colorScheme.outline.withValues(alpha: 0.5),
-                  ),
-                ),
-                const SizedBox(width: 6),
-                Expanded(
-                  child: TextField(
-                    controller: _loginPageCtr.telTextController,
-                    keyboardType: TextInputType.number,
-                    inputFormatters: <TextInputFormatter>[
-                      FilteringTextInputFormatter.digitsOnly,
-                    ],
-                    decoration: InputDecoration(
-                      border: InputBorder.none,
-                      labelText: '手机号',
-                      suffixIcon: IconButton(
-                        onPressed: _loginPageCtr.telTextController.clear,
-                        icon: const Icon(Icons.clear),
-                      ),
+                        ),
+                        const SizedBox(width: 10),
+                        Obx(
+                          () {
+                            final cooldown =
+                                _loginPageCtr.smsSendCooldown.value;
+                            return FilledButton.tonalIcon(
+                              style: FilledButton.styleFrom(
+                                shape: AppShape.all(AppCorner.md),
+                                minimumSize: const Size(0, 52),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 14,
+                                ),
+                              ),
+                              onPressed: cooldown > 0
+                                  ? null
+                                  : _loginPageCtr.sendSmsCode,
+                              icon: const Icon(
+                                LucideIcons.sendHorizontal,
+                                size: 16,
+                              ),
+                              label: Text(
+                                cooldown > 0 ? '等待$cooldown秒' : '获取验证码',
+                                style: const TextStyle(
+                                  fontFeatures: [FontFeature.tabularFigures()],
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                      ],
                     ),
                   ),
-                ),
-              ],
-            ),
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-          child: DecoratedBox(
-            decoration: UnderlineTabIndicator(
-              borderSide: BorderSide(
-                color: theme.colorScheme.outline.withValues(alpha: 0.4),
+                  const SizedBox(height: 20),
+                  ElasticPress(
+                    maxGrowth: 4,
+                    child: FilledButton.icon(
+                      style: FilledButton.styleFrom(
+                        minimumSize: const Size.fromHeight(48),
+                      ),
+                      onPressed: _loginPageCtr.loginBySmsCode,
+                      icon: const Icon(LucideIcons.logIn, size: 18),
+                      label: const Text('登录'),
+                    ),
+                  ),
+                ],
               ),
             ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: TextField(
-                    controller: _loginPageCtr.smsCodeTextController,
-                    decoration: const InputDecoration(
-                      prefixIcon: Icon(Icons.sms_outlined),
-                      border: InputBorder.none,
-                      labelText: '验证码',
-                    ),
-                    keyboardType: TextInputType.number,
-                    inputFormatters: <TextInputFormatter>[
-                      FilteringTextInputFormatter.digitsOnly,
-                    ],
-                  ),
-                ),
-                Obx(
-                  () => TextButton.icon(
-                    onPressed: _loginPageCtr.smsSendCooldown > 0
-                        ? null
-                        : _loginPageCtr.sendSmsCode,
-                    icon: const Icon(Icons.send),
-                    label: Text(
-                      _loginPageCtr.smsSendCooldown > 0
-                          ? '等待${_loginPageCtr.smsSendCooldown}秒'
-                          : '获取验证码',
-                    ),
-                  ),
-                ),
-              ],
+          ),
+          const SizedBox(height: 18),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            child: Text(
+              '手机号仅用于 bilibili 官方发送验证码与登录接口，不予保存；\n'
+              '本地仅存储登录凭证。\n'
+              '请务必在 ${Constants.appName} 开源仓库等可信渠道下载安装。',
+              textAlign: TextAlign.center,
+              style: theme.textTheme.labelSmall!.copyWith(
+                height: 1.55,
+                color: surface.mutedForeground,
+              ),
             ),
           ),
-        ),
-        const SizedBox(height: 20),
-        OutlinedButton.icon(
-          onPressed: _loginPageCtr.loginBySmsCode,
-          icon: const Icon(Icons.login),
-          label: const Text('登录'),
-        ),
-        const SizedBox(height: 20),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Text(
-            '手机号仅用于 bilibili 官方发送验证码与登录接口，不予保存；\n'
-            '本地仅存储登录凭证。\n'
-            '请务必在 ${Constants.appName} 开源仓库等可信渠道下载安装。',
-            textAlign: TextAlign.center,
-            style: theme.textTheme.labelSmall!.copyWith(
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
-            ),
-          ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
@@ -524,7 +645,7 @@ class _LoginPageState extends State<LoginPage> {
       appBar: AppBar(
         leading: IconButton(
           tooltip: '关闭',
-          icon: const Icon(Icons.close_outlined),
+          icon: const Icon(LucideIcons.x),
           onPressed: Get.back,
         ),
         title: Row(
@@ -541,26 +662,26 @@ class _LoginPageState extends State<LoginPage> {
                       Tab(
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
-                          children: [Icon(Icons.password), Text(' 密码')],
+                          children: [Icon(LucideIcons.keyRound), Text(' 密码')],
                         ),
                       ),
                       Tab(
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
-                          children: [Icon(Icons.sms_outlined), Text(' 短信')],
+                          children: [Icon(LucideIcons.messageSquareText), Text(' 短信')],
                         ),
                       ),
                       Tab(
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
-                          children: [Icon(Icons.qr_code), Text(' 扫码')],
+                          children: [Icon(LucideIcons.qrCode), Text(' 扫码')],
                         ),
                       ),
                       Tab(
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Icon(Icons.cookie_outlined),
+                            Icon(LucideIcons.cookie),
                             Text(' Cookie'),
                           ],
                         ),
@@ -578,10 +699,10 @@ class _LoginPageState extends State<LoginPage> {
           if (isPortrait)
             TabBar(
               tabs: const [
-                Tab(icon: Icon(Icons.password), text: '密码'),
-                Tab(icon: Icon(Icons.sms_outlined), text: '短信'),
-                Tab(icon: Icon(Icons.qr_code), text: '扫码'),
-                Tab(icon: Icon(Icons.cookie_outlined), text: 'Cookie'),
+                Tab(icon: Icon(LucideIcons.keyRound), text: '密码'),
+                Tab(icon: Icon(LucideIcons.messageSquareText), text: '短信'),
+                Tab(icon: Icon(LucideIcons.qrCode), text: '扫码'),
+                Tab(icon: Icon(LucideIcons.cookie), text: 'Cookie'),
               ],
               controller: _loginPageCtr.tabController,
             ),

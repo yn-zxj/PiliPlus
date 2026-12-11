@@ -1,5 +1,7 @@
 import 'package:PiliPlus/common/style.dart';
+import 'package:PiliPlus/common/theme/app_design_tokens.dart';
 import 'package:PiliPlus/common/widgets/custom_height_widget.dart';
+import 'package:PiliPlus/common/widgets/elastic_press.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/scroll_physics.dart' show tabBarView;
 import 'package:PiliPlus/pages/common/common_page.dart';
@@ -9,7 +11,7 @@ import 'package:PiliPlus/pages/mine/controller.dart';
 import 'package:PiliPlus/utils/extension/get_ext.dart';
 import 'package:PiliPlus/utils/feed_back.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 class HomePage extends StatefulWidget {
@@ -40,20 +42,44 @@ class _HomePageState extends CommonPageState<HomePage>
   @override
   Widget build(BuildContext context) {
     super.build(context);
+    final surface = context.surfaceColors;
     Widget tabBar;
     if (_homeController.tabs.length > 1) {
       tabBar = Padding(
-        padding: const EdgeInsets.only(top: 4),
+        padding: const EdgeInsets.only(top: 6, bottom: 2),
         child: SizedBox(
-          height: 42,
+          height: 38,
           width: double.infinity,
           child: TabBar(
             controller: _homeController.tabController,
-            tabs: _homeController.tabs.map((e) => Tab(text: e.label)).toList(),
+            tabs: _homeController.tabs
+                .map(
+                  (e) => Tab(
+                    height: 34,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      child: Text(e.label),
+                    ),
+                  ),
+                )
+                .toList(),
             isScrollable: true,
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            labelPadding: const EdgeInsets.symmetric(horizontal: 3),
             dividerColor: Colors.transparent,
             dividerHeight: 0,
-            splashBorderRadius: Style.mdRadius,
+            indicatorSize: TabBarIndicatorSize.tab,
+            indicator: ShapeDecoration(
+              color: _colorScheme.primary.withValues(
+                alpha: surface.isDark ? .20 : .12,
+              ),
+              shape: AppShape.pill,
+            ),
+            labelColor: _colorScheme.primary,
+            unselectedLabelColor: surface.mutedForeground,
+            splashBorderRadius: const BorderRadius.all(
+              Radius.circular(AppCorner.full),
+            ),
             tabAlignment: TabAlignment.center,
             onTap: (_) {
               feedBack();
@@ -67,7 +93,7 @@ class _HomePageState extends CommonPageState<HomePage>
       if (_homeController.hideTopBar &&
           _mainController.barHideType == .instant) {
         tabBar = Material(
-          color: _colorScheme.surface,
+          color: surface.background,
           child: tabBar,
         );
       }
@@ -143,45 +169,54 @@ class _HomePageState extends CommonPageState<HomePage>
   }
 
   Widget searchBar() {
-    const borderRadius = BorderRadius.all(Radius.circular(25));
+    final surface = context.surfaceColors;
+    const borderRadius = BorderRadius.all(Radius.circular(AppCorner.full));
     return Expanded(
-      child: SizedBox(
-        height: 44,
-        child: Material(
-          borderRadius: borderRadius,
-          color: _colorScheme.onSecondaryContainer.withValues(alpha: 0.05),
-          child: InkWell(
-            borderRadius: borderRadius,
-            splashColor: _colorScheme.primaryContainer.withValues(
-              alpha: 0.3,
-            ),
-            onTap: () => Get.toNamed(
-              '/search',
-              parameters: _homeController.enableSearchWord
-                  ? {'hintText': _homeController.defaultSearch.value}
-                  : null,
-            ),
-            child: Row(
-              children: [
-                const SizedBox(width: 14),
-                Icon(
-                  Icons.search_outlined,
-                  color: _colorScheme.onSecondaryContainer,
-                  semanticLabel: '搜索',
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Obx(
-                    () => Text(
-                      _homeController.defaultSearch.value,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(color: _colorScheme.outline),
+      child: ElasticPress(
+        maxGrowth: 4,
+        child: SizedBox(
+          height: 44,
+          child: Material(
+            color: surface.isDark ? surface.muted : surface.card,
+            shape: AppShape.all(AppCorner.full, border: surface.border),
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              borderRadius: borderRadius,
+              onTap: () => Get.toNamed(
+                '/search',
+                parameters: _homeController.enableSearchWord
+                    ? {'hintText': _homeController.defaultSearch.value}
+                    : null,
+              ),
+              child: Row(
+                children: [
+                  const SizedBox(width: 14),
+                  Icon(
+                    LucideIcons.search,
+                    size: 18,
+                    color: surface.mutedForeground,
+                    semanticLabel: '搜索',
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Obx(
+                      () {
+                        final text = _homeController.defaultSearch.value;
+                        return Text(
+                          text.isEmpty ? '搜索视频、UP主、番剧' : text,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 13.5,
+                            color: surface.mutedForeground,
+                          ),
+                        );
+                      },
                     ),
                   ),
-                ),
-                const SizedBox(width: 5),
-              ],
+                  const SizedBox(width: 12),
+                ],
+              ),
             ),
           ),
         ),
@@ -199,65 +234,79 @@ Widget userAvatar({
     child: Obx(
       () {
         if (mainController.accountService.isLogin.value) {
-          return Stack(
-            clipBehavior: .none,
-            children: [
-              NetworkImgLayer(
-                type: .avatar,
-                width: 34,
-                height: 34,
-                src: mainController.accountService.face.value,
-              ),
-              Positioned.fill(
-                child: Material(
-                  type: .transparency,
-                  child: InkWell(
-                    onTap: mainController.toMinePage,
-                    splashColor: colorScheme.primaryContainer.withValues(
-                      alpha: 0.3,
-                    ),
-                    customBorder: const CircleBorder(),
+          return ElasticPress(
+            maxGrowth: 5,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: mainController.toMinePage,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+                child: Center(
+                  child: Stack(
+                    clipBehavior: .none,
+                    children: [
+                      DecoratedBox(
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: colorScheme.outlineVariant,
+                            width: 1,
+                          ),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.all(1),
+                          child: NetworkImgLayer(
+                            type: .avatar,
+                            width: 34,
+                            height: 34,
+                            src: mainController.accountService.face.value,
+                          ),
+                        ),
+                      ),
+                      Positioned(
+                        right: -4,
+                        bottom: -4,
+                        child: Obx(
+                          () => MineController.anonymity.value
+                              ? IgnorePointer(
+                                  child: Container(
+                                    padding: const .all(2),
+                                    decoration: BoxDecoration(
+                                      shape: .circle,
+                                      color: colorScheme.secondaryContainer,
+                                    ),
+                                    child: Icon(
+                                      size: 13,
+                                      LucideIcons.eyeOff,
+                                      color: colorScheme.onSecondaryContainer,
+                                    ),
+                                  ),
+                                )
+                              : const SizedBox.shrink(),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),
-              Positioned(
-                right: -4,
-                bottom: -4,
-                child: Obx(
-                  () => MineController.anonymity.value
-                      ? IgnorePointer(
-                          child: Container(
-                            padding: const .all(2),
-                            decoration: BoxDecoration(
-                              shape: .circle,
-                              color: colorScheme.secondaryContainer,
-                            ),
-                            child: Icon(
-                              size: 14,
-                              MdiIcons.incognito,
-                              color: colorScheme.onSecondaryContainer,
-                            ),
-                          ),
-                        )
-                      : const SizedBox.shrink(),
-                ),
-              ),
-            ],
+            ),
           );
         }
         return SizedBox(
-          width: 38,
-          height: 38,
+          width: 44,
+          height: 44,
           child: IconButton(
             tooltip: '点击登录',
             style: IconButton.styleFrom(
               padding: .zero,
-              backgroundColor: colorScheme.onInverseSurface,
+              minimumSize: const Size(44, 44),
+              backgroundColor: colorScheme.surfaceContainer,
+              side: BorderSide(color: colorScheme.outlineVariant),
             ),
             onPressed: mainController.toMinePage,
             icon: Icon(
-              Icons.person_rounded,
-              size: 22,
+              LucideIcons.userRound,
+              size: 19,
               color: colorScheme.primary,
             ),
           ),
@@ -288,7 +337,7 @@ Widget msgBadge(MainController mainController) {
                 ? const Alignment(0.0, -0.85)
                 : const Alignment(1.0, -0.85),
             label: isNumBadge && count != null ? Text(count) : null,
-            child: const Icon(Icons.notifications_none),
+            child: const Icon(LucideIcons.bell, size: 20),
           ),
         );
       }

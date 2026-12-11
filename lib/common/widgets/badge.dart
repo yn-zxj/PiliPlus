@@ -56,7 +56,7 @@ class PBadge extends StatelessWidget {
         bgColor = colorScheme.secondaryContainer.withValues(alpha: 0.5);
         color = colorScheme.onSecondaryContainer;
       case PBadgeType.gray:
-        bgColor = Colors.black45;
+        bgColor = const Color(0xB30A0A0C);
         color = Colors.white;
       case PBadgeType.error:
         if (colorScheme.isDark) {
@@ -82,32 +82,33 @@ class PBadge extends StatelessWidget {
         color = colorScheme.onSurfaceVariant;
     }
 
-    const defPaddingStyle = EdgeInsets.symmetric(vertical: 2, horizontal: 3);
+    const defPaddingStyle = EdgeInsets.symmetric(vertical: 2.5, horizontal: 5);
     final BorderRadius br = size == .small
-        ? const .all(.circular(3))
-        : const .all(.circular(4));
+        ? const .all(.circular(6))
+        : const .all(.circular(8));
 
     Widget content = Container(
       padding: padding ?? defPaddingStyle,
       decoration: BoxDecoration(
         borderRadius: br,
         color: bgColor,
-        border: .all(color: borderColor),
+        border: .all(color: borderColor, width: 0.8),
       ),
       child: Text(
         text!,
         textScaler: textScaleFactor != null ? .linear(textScaleFactor!) : null,
         style: TextStyle(
-          height: 1,
+          height: 1.05,
           fontSize: fontSize,
           color: color,
-          fontWeight: isBold ? FontWeight.bold : null,
+          fontWeight: isBold ? FontWeight.w600 : null,
+          fontFeatures: const [FontFeature.tabularFigures()],
         ),
         strutStyle: StrutStyle(
           leading: 0,
-          height: 1,
+          height: 1.05,
           fontSize: fontSize,
-          fontWeight: isBold ? FontWeight.bold : null,
+          fontWeight: isBold ? FontWeight.w600 : null,
         ),
       ),
     );

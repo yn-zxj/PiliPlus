@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:PiliPlus/common/theme/app_design_tokens.dart';
 import 'package:PiliPlus/common/widgets/dialog/export_import.dart';
 import 'package:PiliPlus/common/widgets/disabled_icon.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
@@ -16,6 +17,7 @@ import 'package:PiliPlus/utils/storage.dart';
 import 'package:PiliPlus/utils/storage_key.dart';
 import 'package:PiliPlus/utils/utils.dart';
 import 'package:get/get.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SearchPage extends StatefulWidget {
@@ -84,51 +86,63 @@ class _SearchPageState extends State<SearchPage> {
     );
   }
 
-  PreferredSizeWidget get _buildAppBar => AppBar(
-    shape: Border(
-      bottom: BorderSide(
-        color: theme.dividerColor.withValues(alpha: 0.08),
-        width: 1,
+  PreferredSizeWidget get _buildAppBar {
+    final surface = context.surfaceColors;
+    return AppBar(
+      titleSpacing: 0,
+      actions: [
+        Obx(
+          () => _searchController.showUidBtn.value
+              ? IconButton(
+                  tooltip: 'UID搜索用户',
+                  icon: const Icon(LucideIcons.userRound, size: 20),
+                  onPressed: () => Get.toNamed(
+                    '/member?mid=${_searchController.controller.text}',
+                  ),
+                )
+              : const SizedBox.shrink(),
+        ),
+        IconButton(
+          tooltip: '清空',
+          icon: const Icon(LucideIcons.x, size: 20),
+          onPressed: _searchController.onClear,
+        ),
+        IconButton(
+          tooltip: '搜索',
+          onPressed: _searchController.submit,
+          icon: const Icon(LucideIcons.search, size: 20),
+        ),
+        const SizedBox(width: 8),
+      ],
+      title: Container(
+        height: 40,
+        alignment: Alignment.center,
+        decoration: ShapeDecoration(
+          color: surface.isDark ? surface.muted : surface.card,
+          shape: AppShape.all(AppCorner.full, border: surface.border),
+        ),
+        padding: const EdgeInsets.symmetric(horizontal: 14),
+        child: TextField(
+          autofocus: true,
+          focusNode: _searchController.searchFocusNode,
+          controller: _searchController.controller,
+          textInputAction: TextInputAction.search,
+          onChanged: _searchController.onChange,
+          style: const TextStyle(fontSize: 14),
+          decoration: InputDecoration(
+            filled: false,
+            isDense: true,
+            contentPadding: EdgeInsets.zero,
+            hintText: _searchController.hintText ?? '搜索视频、UP主、番剧',
+            border: InputBorder.none,
+            enabledBorder: InputBorder.none,
+            focusedBorder: InputBorder.none,
+          ),
+          onSubmitted: (value) => _searchController.submit(),
+        ),
       ),
-    ),
-    actions: [
-      Obx(
-        () => _searchController.showUidBtn.value
-            ? IconButton(
-                tooltip: 'UID搜索用户',
-                icon: const Icon(Icons.person_outline, size: 22),
-                onPressed: () => Get.toNamed(
-                  '/member?mid=${_searchController.controller.text}',
-                ),
-              )
-            : const SizedBox.shrink(),
-      ),
-      IconButton(
-        tooltip: '清空',
-        icon: const Icon(Icons.clear, size: 22),
-        onPressed: _searchController.onClear,
-      ),
-      IconButton(
-        tooltip: '搜索',
-        onPressed: _searchController.submit,
-        icon: const Icon(Icons.search, size: 22),
-      ),
-      const SizedBox(width: 10),
-    ],
-    title: TextField(
-      autofocus: true,
-      focusNode: _searchController.searchFocusNode,
-      controller: _searchController.controller,
-      textInputAction: TextInputAction.search,
-      onChanged: _searchController.onChange,
-      decoration: InputDecoration(
-        visualDensity: .standard,
-        hintText: _searchController.hintText ?? '搜索',
-        border: InputBorder.none,
-      ),
-      onSubmitted: (value) => _searchController.submit(),
-    ),
-  );
+    );
+  }
 
   Widget _buildSearchSuggest() {
     return Obx(() {
@@ -234,8 +248,8 @@ class _SearchPageState extends State<SearchPage> {
                                     style: style,
                                   ),
                                   Icon(
-                                    size: 18,
-                                    Icons.keyboard_arrow_right,
+                                    size: 16,
+                                    LucideIcons.chevronRight,
                                     color: outline,
                                   ),
                                 ],
@@ -256,8 +270,8 @@ class _SearchPageState extends State<SearchPage> {
                         ? _searchController.queryTrendingList
                         : _searchController.queryRecommendList,
                     icon: Icon(
-                      Icons.refresh_outlined,
-                      size: 18,
+                      LucideIcons.refreshCw,
+                      size: 16,
                       color: secondary,
                     ),
                     label: Text(
@@ -332,8 +346,8 @@ class _SearchPageState extends State<SearchPage> {
                         ),
                         onPressed: _searchController.onClearHistory,
                         icon: Icon(
-                          Icons.clear_all_outlined,
-                          size: 18,
+                          LucideIcons.trash2,
+                          size: 16,
                           color: secondary,
                         ),
                         label: Text(
@@ -381,7 +395,8 @@ class _SearchPageState extends State<SearchPage> {
         icon: DisabledIcon(
           disable: !enable,
           child: Icon(
-            Icons.history,
+            LucideIcons.history,
+            size: 19,
             color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.8),
           ),
         ),
@@ -406,7 +421,7 @@ class _SearchPageState extends State<SearchPage> {
     iconSize: 22,
     tooltip: '导入/导出历史记录',
     icon: Icon(
-      Icons.import_export_outlined,
+      LucideIcons.arrowUpDown,
       color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.8),
     ),
     style: const ButtonStyle(

@@ -1,6 +1,7 @@
 import 'package:PiliPlus/common/skeleton/video_reply.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
-import 'package:PiliPlus/common/style.dart';
+import 'package:PiliPlus/common/theme/app_design_tokens.dart';
+import 'package:PiliPlus/common/widgets/elastic_press.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
@@ -15,6 +16,7 @@ import 'package:PiliPlus/pages/video/reply/controller.dart';
 import 'package:PiliPlus/pages/video/reply/widgets/reply_item_grpc.dart';
 import 'package:PiliPlus/utils/feed_back.dart';
 import 'package:get/get.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 class VideoReplyPanel extends StatefulWidget {
@@ -93,18 +95,28 @@ class _VideoReplyPanelState extends State<VideoReplyPanel>
                           style: const TextStyle(fontSize: 13),
                         ),
                         TextButton.icon(
-                          style: Style.buttonStyle,
+                          style: TextButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 4,
+                            ),
+                            backgroundColor: context.surfaceColors.muted,
+                            shape: AppShape.pill,
+                            visualDensity: VisualDensity.compact,
+                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          ),
                           onPressed: controller.queryBySort,
                           icon: Icon(
-                            Icons.sort,
-                            size: 16,
-                            color: colorScheme.secondary,
+                            LucideIcons.slidersHorizontal,
+                            size: 14,
+                            color: colorScheme.primary,
                           ),
                           label: Text(
                             sortType.descShort,
                             style: TextStyle(
-                              fontSize: 13,
-                              color: colorScheme.secondary,
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w600,
+                              color: colorScheme.primary,
                             ),
                           ),
                         ),
@@ -123,19 +135,22 @@ class _VideoReplyPanelState extends State<VideoReplyPanel>
                 right: kFloatingActionButtonMargin,
                 bottom: kFloatingActionButtonMargin + padding.bottom,
               ),
-              child: FloatingActionButton(
-                heroTag: null,
-                onPressed: () {
-                  feedBack();
-                  controller.onReply(
-                    null,
-                    oid: controller.videoCtr.aid,
-                    replyType: controller.replyType,
-                    mentionItem: controller.mentionItem,
-                  );
-                },
-                tooltip: '发表评论',
-                child: const Icon(Icons.reply),
+              child: ElasticPress(
+                maxGrowth: 6,
+                child: FloatingActionButton(
+                  heroTag: null,
+                  onPressed: () {
+                    feedBack();
+                    controller.onReply(
+                      null,
+                      oid: controller.videoCtr.aid,
+                      replyType: controller.replyType,
+                      mentionItem: controller.mentionItem,
+                    );
+                  },
+                  tooltip: '发表评论',
+                  child: const Icon(LucideIcons.messageCircle, size: 22),
+                ),
               ),
             ),
           ),

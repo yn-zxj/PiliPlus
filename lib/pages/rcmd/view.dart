@@ -1,6 +1,8 @@
 import 'package:PiliPlus/common/skeleton/video_card_v.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
 import 'package:PiliPlus/common/style.dart';
+import 'package:PiliPlus/common/theme/app_design_tokens.dart';
+import 'package:PiliPlus/common/widgets/elastic_press.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
@@ -11,6 +13,7 @@ import 'package:PiliPlus/utils/grid.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:get/get.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 class RcmdPage extends StatefulWidget {
@@ -31,10 +34,8 @@ class _RcmdPageState extends State<RcmdPage>
   Widget build(BuildContext context) {
     super.build(context);
     final colorScheme = ColorScheme.of(context);
-    final child = Container(
-      clipBehavior: .hardEdge,
-      margin: const .symmetric(horizontal: Style.safeSpace),
-      decoration: const BoxDecoration(borderRadius: Style.mdRadius),
+    final child = Padding(
+      padding: const .symmetric(horizontal: Style.safeSpace),
       child: refreshIndicator(
         key: controller.refreshKey,
         onRefresh: controller.onRefresh,
@@ -43,7 +44,7 @@ class _RcmdPageState extends State<RcmdPage>
           physics: const AlwaysScrollableScrollPhysics(),
           slivers: [
             SliverPadding(
-              padding: const .only(top: Style.cardSpace, bottom: 100),
+              padding: const .only(top: 12, bottom: 108),
               sliver: Obx(
                 () => _buildBody(colorScheme, controller.loadingState.value),
               ),
@@ -53,6 +54,7 @@ class _RcmdPageState extends State<RcmdPage>
       ),
     );
     if (PlatformUtils.isDesktop && Pref.showRefreshFAB) {
+      final surface = context.surfaceColors;
       return ScaffoldLayout(
         body: child,
         fab: Padding(
@@ -60,12 +62,18 @@ class _RcmdPageState extends State<RcmdPage>
             right: kFloatingActionButtonMargin,
             bottom: 80 + kFloatingActionButtonMargin,
           ),
-          child: FloatingActionButton(
-            tooltip: '刷新',
-            onPressed: controller.toTopAndRefresh,
-            backgroundColor: colorScheme.secondaryContainer,
-            foregroundColor: colorScheme.onSecondaryContainer,
-            child: const Icon(Icons.refresh),
+          child: ElasticPress(
+            maxGrowth: 4,
+            child: FloatingActionButton(
+              tooltip: '刷新',
+              elevation: 0,
+              highlightElevation: 0,
+              shape: AppShape.all(AppCorner.lg, border: surface.border),
+              onPressed: controller.toTopAndRefresh,
+              backgroundColor: surface.card,
+              foregroundColor: colorScheme.primary,
+              child: const Icon(LucideIcons.refreshCw, size: 20),
+            ),
           ),
         ),
       );
@@ -81,6 +89,113 @@ class _RcmdPageState extends State<RcmdPage>
     mainAxisExtent: MediaQuery.textScalerOf(context).scale(90),
   );
 
+  Widget _buildCard(List<dynamic> response, int actualIndex) {
+    if (actualIndex == response.length - 1) {
+      controller.onLoadMore();
+    }
+    return VideoCardV(
+      videoItem: response[actualIndex],
+      onRemove: () {
+        if (controller.lastRefreshAt != null &&
+            actualIndex < controller.lastRefreshAt!) {
+          controller.lastRefreshAt = controller.lastRefreshAt! - 1;
+        }
+        controller.loadingState
+          ..value.data!.removeAt(actualIndex)
+          ..refresh();
+      },
+    );
+  }
+
+  Widget _buildLastRefreshDivider(ColorScheme colorScheme) {
+    final surface = context.surfaceColors;
+    final lineColor = surface.border;
+    return SliverToBoxAdapter(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 10),
+        child: ElasticPress(
+          maxGrowth: 4,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => controller
+              ..animateToTop()
+              ..onRefresh(),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 44),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Container(
+                      height: 1,
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [
+                            lineColor.withValues(alpha: 0),
+                            lineColor,
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    child: DecoratedBox(
+                      decoration: ShapeDecoration(
+                        color: surface.card,
+                        shape: AppShape.all(
+                          AppCorner.full,
+                          border: surface.border,
+                        ),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 6,
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          spacing: 6,
+                          children: [
+                            Icon(
+                              LucideIcons.refreshCw,
+                              size: 13,
+                              color: colorScheme.primary,
+                            ),
+                            Text(
+                              '上次看到这里 · 点击刷新',
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                                color: surface.mutedForeground,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    child: Container(
+                      height: 1,
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [
+                            lineColor,
+                            lineColor.withValues(alpha: 0),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _buildBody(
     ColorScheme colorScheme,
     LoadingState<List<dynamic>?> loadingState,
@@ -89,62 +204,37 @@ class _RcmdPageState extends State<RcmdPage>
       Loading() => _buildSkeleton,
       Success(:final response) =>
         response != null && response.isNotEmpty
-            ? SliverGrid.builder(
-                gridDelegate: gridDelegate,
-                itemBuilder: (context, index) {
-                  if (index == response.length - 1) {
-                    controller.onLoadMore();
-                  }
-                  if (controller.lastRefreshAt != null) {
-                    if (controller.lastRefreshAt == index) {
-                      return GestureDetector(
-                        onTap: () => controller
-                          ..animateToTop()
-                          ..onRefresh(),
-                        child: Card(
-                          child: Container(
-                            alignment: Alignment.center,
-                            padding: const .symmetric(horizontal: 10),
-                            child: Text(
-                              '上次看到这里\n点击刷新',
-                              textAlign: .center,
-                              style: TextStyle(
-                                color: colorScheme.onSurfaceVariant,
-                              ),
-                            ),
-                          ),
+            ? () {
+                final lastRefreshAt = controller.lastRefreshAt;
+                if (lastRefreshAt != null) {
+                  final splitIndex = lastRefreshAt.clamp(0, response.length);
+                  final bottomCount = response.length - splitIndex;
+                  return SliverMainAxisGroup(
+                    slivers: [
+                      if (splitIndex > 0)
+                        SliverGrid.builder(
+                          gridDelegate: gridDelegate,
+                          itemCount: splitIndex,
+                          itemBuilder: (context, index) =>
+                              _buildCard(response, index),
                         ),
-                      );
-                    }
-                    final actualIndex = index > controller.lastRefreshAt!
-                        ? index - 1
-                        : index;
-                    return VideoCardV(
-                      videoItem: response[actualIndex],
-                      onRemove: () {
-                        if (controller.lastRefreshAt != null &&
-                            actualIndex < controller.lastRefreshAt!) {
-                          controller.lastRefreshAt =
-                              controller.lastRefreshAt! - 1;
-                        }
-                        controller.loadingState
-                          ..value.data!.removeAt(actualIndex)
-                          ..refresh();
-                      },
-                    );
-                  } else {
-                    return VideoCardV(
-                      videoItem: response[index],
-                      onRemove: () => controller.loadingState
-                        ..value.data!.removeAt(index)
-                        ..refresh(),
-                    );
-                  }
-                },
-                itemCount: controller.lastRefreshAt != null
-                    ? response.length + 1
-                    : response.length,
-              )
+                      _buildLastRefreshDivider(colorScheme),
+                      if (bottomCount > 0)
+                        SliverGrid.builder(
+                          gridDelegate: gridDelegate,
+                          itemCount: bottomCount,
+                          itemBuilder: (context, index) =>
+                              _buildCard(response, splitIndex + index),
+                        ),
+                    ],
+                  );
+                }
+                return SliverGrid.builder(
+                  gridDelegate: gridDelegate,
+                  itemCount: response.length,
+                  itemBuilder: (context, index) => _buildCard(response, index),
+                );
+              }()
             : HttpError(onReload: controller.onReload),
       Error(:final errMsg) => HttpError(
         errMsg: errMsg,

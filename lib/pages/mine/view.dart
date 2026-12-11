@@ -1,8 +1,10 @@
 import 'dart:async';
 
 import 'package:PiliPlus/common/assets.dart';
-import 'package:PiliPlus/common/style.dart';
-import 'package:PiliPlus/common/widgets/flutter/list_tile.dart';
+import 'package:PiliPlus/common/theme/app_design_tokens.dart';
+import 'package:PiliPlus/common/widgets/elastic_press.dart';
+import 'package:PiliPlus/common/widgets/scroll_behavior.dart' show edgeFadeExtent;
+import 'package:PiliPlus/common/widgets/staggered_entry.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/player_bar.dart';
@@ -22,11 +24,12 @@ import 'package:PiliPlus/utils/bili_utils.dart';
 import 'package:PiliPlus/utils/extension/get_ext.dart';
 import 'package:PiliPlus/utils/extension/num_ext.dart';
 import 'package:PiliPlus/utils/extension/theme_ext.dart';
+import 'package:PiliPlus/utils/grid.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:PiliPlus/utils/storage.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart' hide ListTile;
 
 class MinePage extends StatefulWidget {
@@ -89,12 +92,24 @@ class _MediaPageState extends CommonPageState<MinePage>
             child: refreshIndicator(
               onRefresh: controller.onRefresh,
               child: onBuild(
-                ListView(
-                  padding: const .only(bottom: 150),
+                CustomScrollView(
                   physics: const AlwaysScrollableScrollPhysics(),
-                  children: [
-                    _buildUserInfo(theme, secondary),
-                    _buildActions(secondary),
+                  slivers: [
+                    SliverPadding(
+                      padding: const .only(top: edgeFadeExtent),
+                      sliver: SliverToBoxAdapter(
+                        child: StaggeredEntry(
+                          index: 0,
+                          child: _buildUserInfo(theme, secondary),
+                        ),
+                      ),
+                    ),
+                    SliverToBoxAdapter(
+                      child: StaggeredEntry(
+                        index: 1,
+                        child: _buildActions(secondary),
+                      ),
+                    ),
                     for (final tab in controller.mineTabs)
                       switch (tab) {
                         .favorite => Obx(_buildFav),
@@ -102,6 +117,9 @@ class _MediaPageState extends CommonPageState<MinePage>
                         .later => Obx(_buildLater),
                         .sub => Obx(_buildSub),
                       },
+                    const SliverToBoxAdapter(
+                      child: SizedBox(height: 150),
+                    ),
                   ],
                 ),
               ),
@@ -113,41 +131,74 @@ class _MediaPageState extends CommonPageState<MinePage>
   }
 
   Widget _buildActions(Color primary) {
-    return Row(
-      mainAxisAlignment: .spaceEvenly,
-      children: controller.list
-          .map(
-            (e) => Flexible(
-              child: InkWell(
-                onTap: e.onTap,
-                borderRadius: Style.mdRadius,
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 80),
-                  child: AspectRatio(
-                    aspectRatio: 1,
-                    child: Column(
-                      spacing: 6,
-                      mainAxisSize: .min,
-                      mainAxisAlignment: .center,
-                      children: [
-                        Icon(e.icon, color: primary),
-                        Text(
-                          e.title,
-                          style: const TextStyle(fontSize: 13),
+    final surface = context.surfaceColors;
+    final accent = theme.colorScheme.primary;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+      child: Material(
+        color: surface.card,
+        shape: AppShape.all(AppCorner.xl, border: surface.border),
+        clipBehavior: Clip.antiAlias,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
+          child: Row(
+            children: controller.list
+                .map(
+                  (e) => Expanded(
+                    child: ElasticPress(
+                      maxGrowth: 5,
+                      child: InkWell(
+                        onTap: e.onTap,
+                        borderRadius: BorderRadius.circular(AppCorner.md),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 8),
+                          child: Column(
+                            spacing: 7,
+                            mainAxisSize: .min,
+                            mainAxisAlignment: .center,
+                            children: [
+                              Container(
+                                width: 40,
+                                height: 40,
+                                decoration: ShapeDecoration(
+                                  color: accent.withValues(
+                                    alpha: surface.isDark ? .18 : .10,
+                                  ),
+                                  shape: AppShape.all(
+                                    AppCorner.sm,
+                                    border: surface.isDark
+                                        ? Colors.white.withValues(alpha: .06)
+                                        : null,
+                                  ),
+                                ),
+                                child: Icon(e.icon, size: 20, color: accent),
+                              ),
+                              Text(
+                                e.title,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                  color: theme.colorScheme.onSurface,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
-                      ],
+                      ),
                     ),
                   ),
-                ),
-              ),
-            ),
-          )
-          .toList(),
+                )
+                .toList(),
+          ),
+        ),
+      ),
     );
   }
 
   Widget get _buildHeaderActions {
-    const iconSize = 22.0;
+    const iconSize = 20.0;
     const padding = EdgeInsets.all(8);
     const style = ButtonStyle(tapTargetSize: .shrinkWrap);
     return PlayerBar(
@@ -158,7 +209,7 @@ class _MediaPageState extends CommonPageState<MinePage>
             )
           : const SizedBox.shrink(),
       right: Row(
-        spacing: 5,
+        spacing: 4,
         mainAxisSize: .min,
         children: [
           if (!_mainController.hasHome) ...[
@@ -168,7 +219,7 @@ class _MediaPageState extends CommonPageState<MinePage>
               style: style,
               tooltip: '搜索',
               onPressed: () => Get.toNamed('/search'),
-              icon: const Icon(Icons.search),
+              icon: const Icon(LucideIcons.search),
             ),
             msgBadge(_mainController),
           ],
@@ -179,7 +230,7 @@ class _MediaPageState extends CommonPageState<MinePage>
               style: style,
               tooltip: '评论记录',
               onPressed: () => Get.toNamed('/myReply'),
-              icon: const Icon(Icons.message_outlined),
+              icon: const Icon(LucideIcons.messageCircle),
             ),
           Obx(
             () {
@@ -191,8 +242,8 @@ class _MediaPageState extends CommonPageState<MinePage>
                 tooltip: "${anonymity ? '退出' : '进入'}无痕模式",
                 onPressed: MineController.onChangeAnonymity,
                 icon: anonymity
-                    ? const Icon(MdiIcons.incognito)
-                    : const Icon(MdiIcons.incognitoOff),
+                    ? const Icon(LucideIcons.eyeOff)
+                    : const Icon(LucideIcons.eye),
               );
             },
           ),
@@ -202,7 +253,7 @@ class _MediaPageState extends CommonPageState<MinePage>
             style: style,
             tooltip: '切换账号',
             onPressed: () => LoginPageController.switchAccountDialog(context),
-            icon: const Icon(Icons.switch_account_outlined),
+            icon: const Icon(LucideIcons.usersRound),
           ),
           Obx(
             () => IconButton(
@@ -220,30 +271,36 @@ class _MediaPageState extends CommonPageState<MinePage>
             style: style,
             tooltip: '设置',
             onPressed: () => Get.toNamed('/setting', preventDuplicates: false),
-            icon: const Icon(Icons.settings_outlined),
+            icon: const Icon(LucideIcons.settings),
           ),
-          const SizedBox(width: 16),
+          const SizedBox(width: 14),
         ],
       ),
     );
   }
 
   Widget _buildUserInfo(ThemeData theme, Color secondary) {
+    final surface = context.surfaceColors;
     final style = TextStyle(
-      fontSize: theme.textTheme.titleMedium!.fontSize,
-      fontWeight: FontWeight.bold,
+      fontSize: 18,
+      fontWeight: FontWeight.w800,
+      letterSpacing: -0.4,
+      color: theme.colorScheme.onSurface,
+      fontFeatures: const [FontFeature.tabularFigures()],
     );
     final labelStyle = theme.textTheme.labelMedium!.copyWith(
-      color: theme.colorScheme.outline,
+      color: surface.mutedForeground,
     );
     final coinLabelStyle = TextStyle(
       fontSize: theme.textTheme.labelMedium!.fontSize,
-      color: theme.colorScheme.outline,
+      color: surface.mutedForeground,
+      fontFeatures: const [FontFeature.tabularFigures()],
     );
     final coinValStyle = TextStyle(
       fontSize: theme.textTheme.labelMedium!.fontSize,
-      fontWeight: FontWeight.bold,
-      color: secondary,
+      fontWeight: FontWeight.w700,
+      color: theme.colorScheme.primary,
+      fontFeatures: const [FontFeature.tabularFigures()],
     );
     return Obx(() {
       final userInfo = controller.userInfo.value;
@@ -251,161 +308,193 @@ class _MediaPageState extends CommonPageState<MinePage>
       final hasLevel = levelInfo != null;
       final isVip = userInfo.vipStatus != null && userInfo.vipStatus! > 0;
       final userStat = controller.userStat.value;
-      return Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          GestureDetector(
-            behavior: .opaque,
-            onTap: controller.onLogin,
-            onLongPress: () {
-              Feedback.forLongPress(context);
-              controller.onLogin(true);
-            },
-            onSecondaryTap: PlatformUtils.isMobile
-                ? null
-                : () => controller.onLogin(true),
-            child: Row(
-              mainAxisSize: .min,
+      return Padding(
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+        child: Material(
+          color: surface.card,
+          shape: AppShape.all(AppCorner.xl, border: surface.border),
+          clipBehavior: Clip.antiAlias,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 10),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
               children: [
-                const SizedBox(width: 20),
-                userInfo.face != null
-                    ? Stack(
-                        clipBehavior: .none,
-                        children: [
-                          NetworkImgLayer(
-                            src: userInfo.face,
-                            type: .avatar,
-                            width: 55,
-                            height: 55,
-                          ),
-                          if (isVip)
-                            Positioned(
-                              right: -1,
-                              bottom: -2,
-                              child: SvgPicture.asset(
-                                Assets.vipIcon,
-                                height: 19,
-                                semanticsLabel: "大会员",
-                              ),
-                            ),
-                        ],
-                      )
-                    : ClipOval(
-                        child: Image.asset(
-                          width: 55,
-                          height: 55,
-                          cacheHeight: 55.cacheSize(context),
-                          Assets.avatarPlaceHolder,
-                          semanticLabel: "默认头像",
-                        ),
-                      ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: Column(
-                    mainAxisSize: .min,
-                    mainAxisAlignment: .center,
-                    crossAxisAlignment: .start,
+                GestureDetector(
+                  behavior: .opaque,
+                  onTap: controller.onLogin,
+                  onLongPress: () {
+                    Feedback.forLongPress(context);
+                    controller.onLogin(true);
+                  },
+                  onSecondaryTap: PlatformUtils.isMobile
+                      ? null
+                      : () => controller.onLogin(true),
+                  child: Row(
                     children: [
-                      Row(
-                        spacing: 6,
-                        children: [
-                          Flexible(
-                            child: Text(
-                              userInfo.uname ?? '点击登录',
-                              style: theme.textTheme.titleMedium!.copyWith(
-                                height: 1,
-                                color: isVip && userInfo.vipType == 2
-                                    ? theme.colorScheme.vipColor
-                                    : null,
+                      userInfo.face != null
+                          ? Stack(
+                              clipBehavior: .none,
+                              children: [
+                                DecoratedBox(
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    border: Border.all(
+                                      color: surface.border,
+                                      width: 1.2,
+                                    ),
+                                  ),
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(1.5),
+                                    child: NetworkImgLayer(
+                                      src: userInfo.face,
+                                      type: .avatar,
+                                      width: 56,
+                                      height: 56,
+                                    ),
+                                  ),
+                                ),
+                                if (isVip)
+                                  Positioned(
+                                    right: -1,
+                                    bottom: -2,
+                                    child: SvgPicture.asset(
+                                      Assets.vipIcon,
+                                      height: 19,
+                                      semanticsLabel: "大会员",
+                                    ),
+                                  ),
+                              ],
+                            )
+                          : ClipOval(
+                              child: Image.asset(
+                                width: 56,
+                                height: 56,
+                                cacheHeight: 56.cacheSize(context),
+                                Assets.avatarPlaceHolder,
+                                semanticLabel: "默认头像",
                               ),
-                              maxLines: 1,
-                              overflow: .ellipsis,
                             ),
-                          ),
-                          BiliUtils.levelPicture(
-                            levelInfo?.currentLevel ?? 0,
-                            isSeniorMember: userInfo.isSeniorMember == 1,
-                            height: 10,
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 8),
-                      Text.rich(
-                        TextSpan(
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          mainAxisSize: .min,
+                          mainAxisAlignment: .center,
+                          crossAxisAlignment: .start,
                           children: [
-                            TextSpan(
-                              text: '硬币 ',
-                              style: coinLabelStyle,
+                            Row(
+                              spacing: 6,
+                              children: [
+                                Flexible(
+                                  child: Text(
+                                    userInfo.uname ?? '点击登录',
+                                    style: theme.textTheme.titleMedium!
+                                        .copyWith(
+                                          fontSize: 16.5,
+                                          height: 1.15,
+                                          color: isVip && userInfo.vipType == 2
+                                              ? theme.colorScheme.vipColor
+                                              : null,
+                                        ),
+                                    maxLines: 1,
+                                    overflow: .ellipsis,
+                                  ),
+                                ),
+                                BiliUtils.levelPicture(
+                                  levelInfo?.currentLevel ?? 0,
+                                  isSeniorMember: userInfo.isSeniorMember == 1,
+                                  height: 10,
+                                ),
+                              ],
                             ),
-                            TextSpan(
-                              text: userInfo.money?.toString() ?? '-',
-                              style: coinValStyle,
+                            const SizedBox(height: 6),
+                            Text.rich(
+                              TextSpan(
+                                children: [
+                                  TextSpan(
+                                    text: '硬币 ',
+                                    style: coinLabelStyle,
+                                  ),
+                                  TextSpan(
+                                    text: userInfo.money?.toString() ?? '-',
+                                    style: coinValStyle,
+                                  ),
+                                  TextSpan(
+                                    text: "    经验 ",
+                                    style: coinLabelStyle,
+                                  ),
+                                  TextSpan(
+                                    text:
+                                        levelInfo?.currentExp?.toString() ??
+                                        '-',
+                                    style: coinValStyle,
+                                  ),
+                                  TextSpan(
+                                    text: "/${levelInfo?.nextExp ?? '-'}",
+                                    style: coinLabelStyle,
+                                  ),
+                                ],
+                              ),
                             ),
-                            TextSpan(
-                              text: "      经验 ",
-                              style: coinLabelStyle,
-                            ),
-                            TextSpan(
-                              text: levelInfo?.currentExp?.toString() ?? '-',
-                              style: coinValStyle,
-                            ),
-                            TextSpan(
-                              text: "/${levelInfo?.nextExp ?? '-'}",
-                              style: coinLabelStyle,
+                            const SizedBox(height: 6),
+                            ConstrainedBox(
+                              constraints: const BoxConstraints(maxWidth: 225),
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(
+                                  AppCorner.full,
+                                ),
+                                child: LinearProgressIndicator(
+                                  minHeight: 4,
+                                  value: hasLevel
+                                      ? (levelInfo.currentExp! /
+                                                levelInfo.nextExp!)
+                                            .clamp(0.0, 1.0)
+                                      : 0,
+                                  backgroundColor: surface.muted,
+                                  valueColor: AlwaysStoppedAnimation<Color>(
+                                    theme.colorScheme.primary,
+                                  ),
+                                  stopIndicatorColor: Colors.transparent,
+                                ),
+                              ),
                             ),
                           ],
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 225),
-                        child: LinearProgressIndicator(
-                          minHeight: 2.25,
-                          value: hasLevel
-                              ? levelInfo.currentExp! / levelInfo.nextExp!
-                              : 0,
-                          backgroundColor: theme.colorScheme.outline.withValues(
-                            alpha: 0.4,
-                          ),
-                          valueColor: AlwaysStoppedAnimation<Color>(secondary),
-                          stopIndicatorColor: Colors.transparent,
                         ),
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(width: 20),
+                const SizedBox(height: 14),
+                Divider(height: 1, color: surface.border.withValues(alpha: .7)),
+                const SizedBox(height: 4),
+                Row(
+                  children: [
+                    _btn(
+                      count: userStat.dynamicCount,
+                      countStyle: style,
+                      name: '动态',
+                      labelStyle: labelStyle,
+                      onTap: () => controller.push('memberDynamics'),
+                    ),
+                    _btn(
+                      count: userStat.following,
+                      countStyle: style,
+                      name: '关注',
+                      labelStyle: labelStyle,
+                      onTap: () => controller.push('follow'),
+                    ),
+                    _btn(
+                      count: userStat.follower,
+                      countStyle: style,
+                      name: '粉丝',
+                      labelStyle: labelStyle,
+                      onTap: () => controller.push('fan'),
+                    ),
+                  ],
+                ),
               ],
             ),
           ),
-          const SizedBox(height: 10),
-          Row(
-            mainAxisAlignment: .spaceEvenly,
-            children: [
-              _btn(
-                count: userStat.dynamicCount,
-                countStyle: style,
-                name: '动态',
-                labelStyle: labelStyle,
-                onTap: () => controller.push('memberDynamics'),
-              ),
-              _btn(
-                count: userStat.following,
-                countStyle: style,
-                name: '关注',
-                labelStyle: labelStyle,
-                onTap: () => controller.push('follow'),
-              ),
-              _btn(
-                count: userStat.follower,
-                countStyle: style,
-                name: '粉丝',
-                labelStyle: labelStyle,
-                onTap: () => controller.push('fan'),
-              ),
-            ],
-          ),
-        ],
+        ),
       );
     });
   }
@@ -417,14 +506,14 @@ class _MediaPageState extends CommonPageState<MinePage>
     required TextStyle? labelStyle,
     required VoidCallback onTap,
   }) {
-    return Flexible(
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: Style.mdRadius,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 80),
-          child: AspectRatio(
-            aspectRatio: 1,
+    return Expanded(
+      child: ElasticPress(
+        maxGrowth: 5,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(AppCorner.md),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 10),
             child: Column(
               spacing: 4,
               mainAxisSize: .min,
@@ -513,80 +602,144 @@ class _MediaPageState extends CommonPageState<MinePage>
     required Widget Function(T element) itemBuilder,
     required VoidCallback onPushDetail,
   }) {
-    final Widget child;
+    final surface = context.surfaceColors;
+    final useVerticalGrid = tab == .favorite;
+    final Widget contentSliver;
     switch (tabCtr.loadingState.value) {
       case Loading():
-        return const SizedBox.shrink();
+        return const SliverToBoxAdapter(child: SizedBox.shrink());
       case Success(:final response):
         if (response == null || response.isEmpty) {
-          return const SizedBox.shrink();
+          return const SliverToBoxAdapter(child: SizedBox.shrink());
         }
-        child = SizedBox(
-          height: 180,
-          child: ListView.separated(
-            itemCount: response.length,
-            controller: tabCtr.scrollController,
-            physics: const AlwaysScrollableScrollPhysics(),
-            padding: const .only(left: 20, top: 10, right: 20),
-            itemBuilder: (context, index) {
-              if (index == response.length - 1) {
-                tabCtr.onLoadMore();
-              }
-              return SizedBox(width: 180, child: itemBuilder(response[index]));
-            },
-            scrollDirection: .horizontal,
-            separatorBuilder: (_, _) => const SizedBox(width: 14),
-          ),
-        );
-      case Error(:final errMsg):
-        if (errMsg == null) return const SizedBox.shrink();
-        child = SizedBox(
-          height: 160,
-          child: Center(child: Text(errMsg, textAlign: .center)),
-        );
-    }
-    final secondary = theme.colorScheme.secondary;
-    return Column(
-      children: [
-        Divider(
-          height: 20,
-          color: theme.colorScheme.outline.withValues(alpha: 0.1),
-        ),
-        ListTile(
-          dense: true,
-          onTap: onPushDetail,
-          title: Padding(
-            padding: const EdgeInsets.only(left: 10),
-            child: Text.rich(
-              TextSpan(
-                children: [
-                  TextSpan(
-                    text: '${tab.label}  ',
-                    style: const TextStyle(fontSize: 16, fontWeight: .bold),
-                  ),
-                  if (tabCtr.count != null)
-                    TextSpan(
-                      text: '${tabCtr.count}  ',
-                      style: TextStyle(color: secondary),
-                    ),
-                  WidgetSpan(
-                    child: Icon(
-                      Icons.arrow_forward_ios,
-                      size: 18,
-                      color: secondary,
-                    ),
-                  ),
-                ],
+        if (useVerticalGrid) {
+          contentSliver = SliverPadding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+            sliver: SliverGrid.builder(
+              gridDelegate: SliverGridDelegateWithExtentAndRatio(
+                maxCrossAxisExtent: 220,
+                mainAxisSpacing: 10,
+                crossAxisSpacing: 10,
+                childAspectRatio: 16 / 10,
+                mainAxisExtent: MediaQuery.textScalerOf(context).scale(60),
+              ),
+              itemCount: response.length,
+              itemBuilder: (context, index) {
+                if (index == response.length - 1) {
+                  tabCtr.onLoadMore();
+                }
+                return itemBuilder(response[index]);
+              },
+            ),
+          );
+        } else {
+          contentSliver = SliverToBoxAdapter(
+            child: SizedBox(
+              height: 180,
+              child: ListView.separated(
+                itemCount: response.length,
+                controller: tabCtr.scrollController,
+                physics: const AlwaysScrollableScrollPhysics(),
+                padding: const .only(left: 16, top: 6, right: 16),
+                itemBuilder: (context, index) {
+                  if (index == response.length - 1) {
+                    tabCtr.onLoadMore();
+                  }
+                  return SizedBox(
+                    width: 180,
+                    child: itemBuilder(response[index]),
+                  );
+                },
+                scrollDirection: .horizontal,
+                separatorBuilder: (_, _) => const SizedBox(width: 12),
               ),
             ),
+          );
+        }
+      case Error(:final errMsg):
+        if (errMsg == null) {
+          return const SliverToBoxAdapter(child: SizedBox.shrink());
+        }
+        contentSliver = SliverToBoxAdapter(
+          child: SizedBox(
+            height: 140,
+            child: Center(child: Text(errMsg, textAlign: .center)),
           ),
-          trailing: IconButton(
-            tooltip: '刷新',
-            onPressed: tabCtr.onRefresh,
-            icon: const Icon(Icons.refresh, size: 20),
+        );
+    }
+    return SliverMainAxisGroup(
+      slivers: [
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(18, 6, 10, 4),
+            child: Row(
+              children: [
+                Expanded(
+                  child: InkWell(
+                    onTap: onPushDetail,
+                    borderRadius: BorderRadius.circular(AppCorner.sm),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            tab.label,
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
+                              color: theme.colorScheme.onSurface,
+                            ),
+                          ),
+                          if (tabCtr.count != null) ...[
+                            const SizedBox(width: 8),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 2,
+                              ),
+                              decoration: ShapeDecoration(
+                                color: surface.muted,
+                                shape: AppShape.all(AppCorner.full),
+                              ),
+                              child: Text(
+                                '${tabCtr.count}',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                  color: surface.mutedForeground,
+                                  fontFeatures: const [
+                                    FontFeature.tabularFigures(),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ],
+                          const SizedBox(width: 4),
+                          Icon(
+                            LucideIcons.chevronRight,
+                            size: 16,
+                            color: surface.mutedForeground,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                IconButton(
+                  tooltip: '刷新',
+                  onPressed: tabCtr.onRefresh,
+                  icon: Icon(
+                    LucideIcons.refreshCw,
+                    size: 18,
+                    color: surface.mutedForeground,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
-        child,
+        contentSliver,
       ],
     );
   }

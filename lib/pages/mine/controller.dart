@@ -1,4 +1,3 @@
-import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/http/fav.dart';
 import 'package:PiliPlus/http/loading_state.dart';
 import 'package:PiliPlus/http/user.dart';
@@ -27,7 +26,7 @@ import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:PiliPlus/utils/theme_utils.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 class MineController extends GetxController with AccountMixin {
@@ -49,12 +48,12 @@ class MineController extends GetxController with AccountMixin {
 
   late final list = <({IconData icon, String title, VoidCallback onTap})>[
     (
-      icon: CustomIcons.folderDownloadOutline,
+      icon: LucideIcons.folderDown,
       title: '离线缓存',
       onTap: () => Get.toNamed('/download'),
     ),
     (
-      icon: CustomIcons.history,
+      icon: LucideIcons.history,
       title: '观看记录',
       onTap: () {
         if (isLogin) {
@@ -63,7 +62,7 @@ class MineController extends GetxController with AccountMixin {
       },
     ),
     (
-      icon: CustomIcons.subscriptions_outlined,
+      icon: LucideIcons.bookmark,
       title: '我的订阅',
       onTap: () {
         if (isLogin) {
@@ -72,7 +71,7 @@ class MineController extends GetxController with AccountMixin {
       },
     ),
     (
-      icon: CustomIcons.watch_later_outlined,
+      icon: LucideIcons.clock,
       title: '稍后再看',
       onTap: () {
         if (isLogin) {
@@ -194,7 +193,7 @@ class MineController extends GetxController with AccountMixin {
                 children: <Widget>[
                   Row(
                     children: <Widget>[
-                      const Icon(MdiIcons.incognito, size: 20),
+                      const Icon(LucideIcons.eyeOff, size: 20),
                       const SizedBox(width: 10),
                       Text('已进入无痕模式', style: theme.textTheme.titleMedium),
                     ],
@@ -264,7 +263,7 @@ class MineController extends GetxController with AccountMixin {
               ),
               child: Row(
                 children: [
-                  const Icon(MdiIcons.incognitoOff, size: 20),
+                  const Icon(LucideIcons.eye, size: 20),
                   const SizedBox(width: 10),
                   Text('已退出无痕模式', style: theme.textTheme.titleMedium),
                 ],

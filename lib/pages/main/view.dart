@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:PiliPlus/common/style.dart';
+import 'package:PiliPlus/common/theme/app_design_tokens.dart';
 import 'package:PiliPlus/common/widgets/floating_navigation_bar.dart';
 import 'package:PiliPlus/common/widgets/flutter/pop_scope.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -21,6 +22,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nativeapi/nativeapi.dart' as nativeapi;
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class MainApp extends StatefulWidget {
   const MainApp({super.key});
@@ -238,50 +240,40 @@ class _MainAppState extends PopScopeState<MainApp>
     if (_mainController.navigationBars.length > 1) {
       if (MediaQuery.isTabletOf(context) && _mainController.optTabletNav) {
         return Padding(
-          padding: const .only(top: 25),
-          child: MediaQuery.removePadding(
-            context: context,
-            removeRight: true,
-            child: Obx(
-              () => DrawerTheme(
-                data: DrawerThemeData(
-                  width:
-                      (_mainController.hideSideBarLabel ? 80 : 130) +
-                      _padding.left,
-                ),
-                child: NavigationDrawer(
-                  /// apply `lib/scripts/navigation_drawer.patch`
-                  flex: 5,
-                  backgroundColor: Colors.transparent,
-                  onDestinationSelected: _mainController.setIndex,
-                  selectedIndex: _mainController.selectedIndex.value,
-                  header: Expanded(flex: 4, child: userAndSearchVertical()),
-                  tilePadding: const .symmetric(vertical: 5, horizontal: 12),
-                  indicatorShape: _mainController.hideSideBarLabel
-                      ? const RoundedRectangleBorder(
-                          borderRadius: .all(.circular(12)),
-                        )
-                      : const RoundedRectangleBorder(
-                          borderRadius: .all(.circular(16)),
+          padding: const .only(top: 12),
+          child: Obx(
+            () => DrawerTheme(
+              data: DrawerThemeData(
+                width: _mainController.hideSideBarLabel ? 76 : 132,
+              ),
+              child: NavigationDrawer(
+                /// apply `lib/scripts/navigation_drawer.patch`
+                flex: 5,
+                backgroundColor: Colors.transparent,
+                onDestinationSelected: _mainController.setIndex,
+                selectedIndex: _mainController.selectedIndex.value,
+                header: Expanded(flex: 4, child: userAndSearchVertical()),
+                tilePadding: const .symmetric(vertical: 5, horizontal: 12),
+                indicatorShape: _mainController.hideSideBarLabel
+                    ? AppShape.all(AppCorner.sm)
+                    : AppShape.all(AppCorner.md),
+                children: _mainController.navigationBars
+                    .map(
+                      (e) => NavigationDrawerDestination(
+                        label: _mainController.hideSideBarLabel
+                            ? Semantics(
+                                label: e.label,
+                                child: const SizedBox.shrink(),
+                              )
+                            : Text(e.label),
+                        icon: _buildIcon(type: e),
+                        selectedIcon: _buildIcon(
+                          type: e,
+                          selected: true,
                         ),
-                  children: _mainController.navigationBars
-                      .map(
-                        (e) => NavigationDrawerDestination(
-                          label: _mainController.hideSideBarLabel
-                              ? Semantics(
-                                  label: e.label,
-                                  child: const SizedBox.shrink(),
-                                )
-                              : Text(e.label),
-                          icon: _buildIcon(type: e),
-                          selectedIcon: _buildIcon(
-                            type: e,
-                            selected: true,
-                          ),
-                        ),
-                      )
-                      .toList(),
-                ),
+                      ),
+                    )
+                    .toList(),
               ),
             ),
           ),
@@ -308,27 +300,36 @@ class _MainAppState extends PopScopeState<MainApp>
       );
     }
     return Container(
-      width: 80,
-      margin: .only(top: 12 + _padding.top, left: _padding.left),
+      width: 76,
+      margin: const .only(top: 12),
       child: userAndSearchVertical(),
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    final tabPages = [
+      for (var i = 0; i < _mainController.navigationBars.length; i++)
+        Obx(
+          () => TickerMode(
+            enabled: _mainController.selectedIndex.value == i,
+            child: _mainController.navigationBars[i].page,
+          ),
+        ),
+    ];
     Widget child;
     if (_mainController.mainTabBarView) {
       child = TabBarView(
         controller: _mainController.controller,
         physics: const NeverScrollableScrollPhysics(),
         scrollDirection: _mainController.useBottomNav ? .horizontal : .vertical,
-        children: _mainController.navigationBars.map((i) => i.page).toList(),
+        children: tabPages,
       );
     } else {
       child = PageView(
         controller: _mainController.controller,
         physics: const NeverScrollableScrollPhysics(),
-        children: _mainController.navigationBars.map((i) => i.page).toList(),
+        children: tabPages,
       );
     }
 
@@ -346,20 +347,39 @@ class _MainAppState extends PopScopeState<MainApp>
       }
       padding = _padding.copyWith(bottom: 0);
     } else {
-      sideBar = DecoratedBox(
-        decoration: BoxDecoration(
-          border: Border(
-            right: BorderSide(
-              color: _colorScheme.outline.withValues(alpha: 0.06),
+      sideBar = Padding(
+        padding: EdgeInsets.fromLTRB(
+          10 + _padding.left,
+          10 + _padding.top,
+          4,
+          10 + _padding.bottom,
+        ),
+        child: DecoratedBox(
+          decoration: ShapeDecoration(
+            color: context.surfaceColors.card,
+            shape: AppShape.all(
+              AppCorner.xl,
+              border: context.surfaceColors.border,
+            ),
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(AppCorner.xl),
+            child: MediaQuery.removePadding(
+              context: context,
+              removeTop: true,
+              removeBottom: true,
+              removeLeft: true,
+              removeRight: true,
+              child: _sideBar(),
             ),
           ),
         ),
-        child: _sideBar(),
       );
       padding = .only(top: _padding.top, right: _padding.right);
     }
 
     child = Material(
+      color: context.surfaceColors.background,
       child: MainLayout(
         sideBar: sideBar,
         bottomNav: bottomNav,
@@ -393,7 +413,12 @@ class _MainAppState extends PopScopeState<MainApp>
               return Badge(
                 isLabelVisible: dynCount > 0,
                 label: _mainController.dynamicBadgeMode == .number
-                    ? Text(dynCount.toString())
+                    ? Text(
+                        dynCount.toString(),
+                        style: const TextStyle(
+                          fontFeatures: [FontFeature.tabularFigures()],
+                        ),
+                      )
                     : null,
                 padding: const .symmetric(horizontal: 6),
                 child: icon,
@@ -412,7 +437,7 @@ class _MainAppState extends PopScopeState<MainApp>
         IconButton(
           tooltip: '搜索',
           icon: const Icon(
-            Icons.search_outlined,
+            LucideIcons.search,
             semanticLabel: '搜索',
           ),
           onPressed: () => Get.toNamed('/search'),
