@@ -69,26 +69,29 @@ class _DynamicsPageState extends CommonPageState<DynamicsPage>
   Widget upPanelPart(ColorScheme colorScheme) {
     final isTop = upPanelPosition == .top;
     final needBg = upPanelPosition.index > 2;
-    return Material(
-      type: needBg ? .canvas : .transparency,
-      color: needBg ? colorScheme.surface : null,
-      child: SizedBox(
-        width: isTop ? null : 64,
-        height: isTop ? 76 : null,
-        child: NotificationListener<ScrollEndNotification>(
-          onNotification: (notification) {
-            final metrics = notification.metrics;
-            if (metrics.pixels >= metrics.maxScrollExtent - 300) {
-              _dynamicsController.onLoadMore();
-            }
-            return false;
-          },
-          child: Obx(
-            () => _buildUpPanel(_dynamicsController.loadingState.value),
+    return Obx(() {
+      if (!_dynamicsController.accountService.isLogin.value) {
+        return const SizedBox.shrink();
+      }
+      return Material(
+        type: needBg ? .canvas : .transparency,
+        color: needBg ? colorScheme.surface : null,
+        child: SizedBox(
+          width: isTop ? null : 64,
+          height: isTop ? 76 : null,
+          child: NotificationListener<ScrollEndNotification>(
+            onNotification: (notification) {
+              final metrics = notification.metrics;
+              if (metrics.pixels >= metrics.maxScrollExtent - 300) {
+                _dynamicsController.onLoadMore();
+              }
+              return false;
+            },
+            child: _buildUpPanel(_dynamicsController.loadingState.value),
           ),
         ),
-      ),
-    );
+      );
+    });
   }
 
   Widget _buildUpPanel(LoadingState<FollowUpModel> upState) {
