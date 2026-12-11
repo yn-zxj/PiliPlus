@@ -33,9 +33,9 @@ import 'package:PiliPlus/utils/share_utils.dart';
 import 'package:PiliPlus/utils/utils.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class MusicDetailPage extends StatefulWidget {
   const MusicDetailPage({super.key});
@@ -275,7 +275,7 @@ class _MusicDetailPageState extends CommonDynPageState<MusicDetailPage> {
                 // TODO
                 // Expanded(
                 //   child: textIconButton(
-                //     icon: FontAwesomeIcons.shareFromSquare,
+                //     icon: LucideIcons.share2,
                 //     text: '转发',
                 //     count: item.musicShares,
                 //     onPressed: () {
@@ -306,8 +306,8 @@ class _MusicDetailPageState extends CommonDynPageState<MusicDetailPage> {
                 Expanded(
                   child: Builder(
                     builder: (context) => textIconButton(
-                      icon: FontAwesomeIcons.thumbsUp,
-                      activatedIcon: FontAwesomeIcons.solidThumbsUp,
+                      icon: LucideIcons.thumbsUp,
+                      activatedIcon: LucideIcons.thumbsUp500,
                       text: '点赞',
                       count: item.wishCount,
                       status: item.wishListen ?? false,
@@ -405,7 +405,7 @@ class _MusicDetailPageState extends CommonDynPageState<MusicDetailPage> {
                   Icon(
                     size: 18,
                     color: outline,
-                    Icons.keyboard_arrow_right,
+                    LucideIcons.chevronRight,
                   ),
                 ],
               ),
@@ -508,7 +508,7 @@ class _MusicDetailPageState extends CommonDynPageState<MusicDetailPage> {
                                       mainAxisSize: .min,
                                       children: [
                                         Icon(
-                                          Icons.play_circle_outline,
+                                          LucideIcons.circlePlay,
                                           size: 11,
                                           color: theme
                                               .colorScheme
@@ -601,6 +601,7 @@ class _MusicDetailPageState extends CommonDynPageState<MusicDetailPage> {
               padding: const EdgeInsetsGeometry.only(top: 4, right: 22),
               child: LineChart(
                 LineChartData(
+                  clipData: const FlClipData.none(),
                   lineTouchData: const LineTouchData(enabled: false),
                   titlesData: FlTitlesData(
                     show: true,
@@ -639,7 +640,10 @@ class _MusicDetailPageState extends CommonDynPageState<MusicDetailPage> {
                   ),
                   borderData: FlBorderData(
                     show: true,
-                    border: Border.all(color: colorScheme.onSurface),
+                    border: Border.all(
+                      color: colorScheme.outlineVariant,
+                      width: 0.8,
+                    ),
                   ),
                   minX: 0,
                   maxX: (heat.length - 1).toDouble(),

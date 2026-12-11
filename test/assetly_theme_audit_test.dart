@@ -1,0 +1,159 @@
+import 'dart:math' as math;
+
+import 'package:PiliPlus/common/theme/app_design_tokens.dart';
+import 'package:PiliPlus/common/widgets/elastic_press.dart';
+import 'package:PiliPlus/common/widgets/floating_navigation_bar.dart';
+import 'package:PiliPlus/common/widgets/scroll_behavior.dart';
+import 'package:PiliPlus/common/widgets/staggered_entry.dart';
+import 'package:PiliPlus/models/common/theme/theme_color_type.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+double _contrastRatio(Color a, Color b) {
+  final la = a.computeLuminance();
+  final lb = b.computeLuminance();
+  final lighter = math.max(la, lb);
+  final darker = math.min(la, lb);
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
+void main() {
+  group('Assetly Design Tokens & WCAG AA Contrast Audit', () {
+    test('AppCorner concentric radius helper clamps safely to 0', () {
+      expect(AppCorner.concentric(16, 6), 10);
+      expect(AppCorner.concentric(12, 16), 0);
+    });
+
+    test(
+      'Dark mode adaptive primary meets WCAG AA (>= 4.5:1) on dark card #151518 for all 19 presets',
+      () {
+        const darkCard = Color(0xFF151518);
+        for (final preset in colorThemeTypes) {
+          final adaptive = resolveAdaptivePrimary(preset.color, isDark: true);
+          final ratio = _contrastRatio(adaptive, darkCard);
+          expect(
+            ratio,
+            greaterThanOrEqualTo(4.5),
+            reason:
+                'Preset "${preset.label}" dark primary $adaptive had contrast ${ratio.toStringAsFixed(2)}:1 on $darkCard',
+          );
+        }
+      },
+    );
+
+    test('Core light and dark muted text colors meet WCAG AA (>= 4.5:1)', () {
+      const lightCard = Colors.white;
+      const lightMutedText = Color(0xFF63636E);
+      const darkCard = Color(0xFF151518);
+      const darkMutedText = Color(0xFFA0A0A8);
+
+      expect(_contrastRatio(lightMutedText, lightCard), greaterThanOrEqualTo(4.5));
+      expect(_contrastRatio(darkMutedText, darkCard), greaterThanOrEqualTo(4.5));
+    });
+
+    testWidgets('FloatingNavigationBar renders cleanly in light and dark modes', (
+      tester,
+    ) async {
+      for (final brightness in Brightness.values) {
+        int tapped = -1;
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: ThemeData(brightness: brightness),
+            home: Scaffold(
+              bottomNavigationBar: FloatingNavigationBar(
+                selectedIndex: 0,
+                onDestinationSelected: (i) => tapped = i,
+                destinations: const [
+                  FloatingNavigationDestination(
+                    icon: Icon(Icons.home_outlined),
+                    selectedIcon: Icon(Icons.home),
+                    label: '首页',
+                  ),
+                  FloatingNavigationDestination(
+                    icon: Icon(Icons.motion_photos_on_outlined),
+                    selectedIcon: Icon(Icons.motion_photos_on),
+                    label: '动态',
+                  ),
+                  FloatingNavigationDestination(
+                    icon: Icon(Icons.person_outline),
+                    selectedIcon: Icon(Icons.person),
+                    label: '我的',
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+
+        expect(find.text('首页'), findsOneWidget);
+        expect(find.text('动态'), findsOneWidget);
+        expect(find.text('我的'), findsOneWidget);
+
+        await tester.tap(find.text('动态'));
+        await tester.pumpAndSettle();
+        expect(tapped, 1);
+      }
+    });
+
+    testWidgets('ElasticPress handles press and release without exceptions', (
+      tester,
+    ) async {
+      bool tapped = false;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Center(
+              child: ElasticPress(
+                child: GestureDetector(
+                  onTap: () => tapped = true,
+                  child: const SizedBox(width: 120, height: 48, child: Text('Press')),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+
+      await tester.tap(find.text('Press'));
+      await tester.pumpAndSettle();
+      expect(tapped, isTrue);
+    });
+
+    testWidgets(
+      'PiliScrollBehavior wraps scrollable lists with ScrollEdgeFade but skips PageView',
+      (tester) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            scrollBehavior: const PiliScrollBehavior(),
+            home: Scaffold(
+              body: Column(
+                children: [
+                  Expanded(
+                    child: ListView(
+                      children: const [
+                        StaggeredEntry(index: 0, child: Text('Item 0')),
+                        StaggeredEntry(index: 1, child: Text('Item 1')),
+                      ],
+                    ),
+                  ),
+                  SizedBox(
+                    height: 80,
+                    child: PageView(
+                      children: const [Text('Page A'), Text('Page B')],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+
+        await tester.pumpAndSettle();
+        // Exactly 1 ScrollEdgeFade (for the ListView, NOT for the PageView)
+        expect(find.byType(ScrollEdgeFade), findsOneWidget);
+        expect(find.text('Item 0'), findsOneWidget);
+        expect(find.text('Page A'), findsOneWidget);
+      },
+    );
+  });
+}

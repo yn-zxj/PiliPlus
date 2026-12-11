@@ -104,7 +104,7 @@ class AnimatedHeightWidget extends StatefulWidget {
   const AnimatedHeightWidget({
     super.key,
     required this.child,
-    this.curve = Curves.linear,
+    this.curve = Curves.easeOutCubic,
     required this.duration,
     this.reverseDuration,
     this.clipBehavior = .hardEdge,
@@ -142,7 +142,7 @@ class AnimatedHeight extends SingleChildRenderObjectWidget {
   const AnimatedHeight({
     super.key,
     required Widget super.child,
-    this.curve = Curves.linear,
+    this.curve = Curves.easeOutCubic,
     required this.duration,
     this.reverseDuration,
     required this.vsync,
@@ -190,7 +190,7 @@ class RenderAnimatedHeight extends RenderProxyBox {
     required this._vsync,
     required Duration duration,
     Duration? reverseDuration,
-    this._curve = Curves.linear,
+    this._curve = Curves.easeOutCubic,
     this._clipBehavior = .hardEdge,
     required this._expand,
   }) {

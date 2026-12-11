@@ -1,5 +1,5 @@
 import 'package:PiliPlus/models/common/enum_with_label.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 enum ThemeType implements EnumWithLabel {
@@ -19,8 +19,8 @@ enum ThemeType implements EnumWithLabel {
   };
 
   Icon get icon => switch (this) {
-    ThemeType.light => const Icon(MdiIcons.weatherSunny),
-    ThemeType.dark => const Icon(MdiIcons.weatherNight),
-    ThemeType.system => const Icon(MdiIcons.themeLightDark),
+    ThemeType.light => const Icon(LucideIcons.sun),
+    ThemeType.dark => const Icon(LucideIcons.moon),
+    ThemeType.system => const Icon(LucideIcons.sunMoon),
   };
 }
