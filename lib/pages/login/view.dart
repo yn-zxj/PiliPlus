@@ -236,13 +236,17 @@ class _LoginPageState extends State<LoginPage> {
                   const SizedBox(height: 16),
                   ElasticPress(
                     maxGrowth: 4,
-                    child: FilledButton.icon(
-                      style: FilledButton.styleFrom(
-                        minimumSize: const Size.fromHeight(48),
+                    child: SizedBox(
+                      height: 52,
+                      child: FilledButton.icon(
+                        style: FilledButton.styleFrom(
+                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          minimumSize: const Size.fromHeight(52),
+                        ),
+                        onPressed: _loginPageCtr.loginByCookie,
+                        icon: const Icon(LucideIcons.logIn, size: 18),
+                        label: const Text('登录'),
                       ),
-                      onPressed: _loginPageCtr.loginByCookie,
-                      icon: const Icon(LucideIcons.logIn, size: 18),
-                      label: const Text('登录'),
                     ),
                   ),
                 ],
@@ -276,43 +280,70 @@ class _LoginPageState extends State<LoginPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    TextField(
-                      controller: _loginPageCtr.usernameTextController,
-                      autofillHints: const [
-                        AutofillHints.telephoneNumber,
-                        AutofillHints.email,
-                      ],
-                      inputFormatters: [
-                        FilteringTextInputFormatter.deny(RegExp(r"\s")),
-                      ],
-                      decoration: InputDecoration(
-                        prefixIcon: const Icon(
-                          LucideIcons.squareUserRound,
-                          size: 18,
-                        ),
-                        labelText: '账号',
-                        hintText: '邮箱/手机号',
-                        suffixIcon: IconButton(
-                          onPressed: _loginPageCtr.usernameTextController.clear,
-                          icon: const Icon(LucideIcons.x, size: 18),
+                    SizedBox(
+                      height: 52,
+                      child: TextField(
+                        controller: _loginPageCtr.usernameTextController,
+                        textAlignVertical: TextAlignVertical.center,
+                        autofillHints: const [
+                          AutofillHints.telephoneNumber,
+                          AutofillHints.email,
+                        ],
+                        inputFormatters: [
+                          FilteringTextInputFormatter.deny(RegExp(r"\s")),
+                        ],
+                        decoration: InputDecoration(
+                          constraints: const BoxConstraints.tightFor(
+                            height: 52,
+                          ),
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 12,
+                          ),
+                          prefixIcon: const Icon(
+                            LucideIcons.squareUserRound,
+                            size: 18,
+                          ),
+                          labelText: '账号',
+                          hintText: '邮箱/手机号',
+                          suffixIcon: IconButton(
+                            onPressed:
+                                _loginPageCtr.usernameTextController.clear,
+                            icon: const Icon(LucideIcons.x, size: 18),
+                          ),
                         ),
                       ),
                     ),
                     const SizedBox(height: 12),
-                    TextField(
-                      obscureText: !showPassword,
-                      keyboardType: TextInputType.visiblePassword,
-                      inputFormatters: [
-                        FilteringTextInputFormatter.deny(RegExp(r"\s")),
-                      ],
-                      controller: _loginPageCtr.passwordTextController,
-                      autofillHints: const [AutofillHints.password],
-                      decoration: InputDecoration(
-                        prefixIcon: const Icon(LucideIcons.keyRound, size: 18),
-                        labelText: '密码',
-                        suffixIcon: IconButton(
-                          onPressed: _loginPageCtr.passwordTextController.clear,
-                          icon: const Icon(LucideIcons.x, size: 18),
+                    SizedBox(
+                      height: 52,
+                      child: TextField(
+                        obscureText: !showPassword,
+                        textAlignVertical: TextAlignVertical.center,
+                        keyboardType: TextInputType.visiblePassword,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.deny(RegExp(r"\s")),
+                        ],
+                        controller: _loginPageCtr.passwordTextController,
+                        autofillHints: const [AutofillHints.password],
+                        decoration: InputDecoration(
+                          constraints: const BoxConstraints.tightFor(
+                            height: 52,
+                          ),
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 12,
+                          ),
+                          prefixIcon: const Icon(
+                            LucideIcons.keyRound,
+                            size: 18,
+                          ),
+                          labelText: '密码',
+                          suffixIcon: IconButton(
+                            onPressed:
+                                _loginPageCtr.passwordTextController.clear,
+                            icon: const Icon(LucideIcons.x, size: 18),
+                          ),
                         ),
                       ),
                     ),
@@ -394,13 +425,17 @@ class _LoginPageState extends State<LoginPage> {
                     const SizedBox(height: 10),
                     ElasticPress(
                       maxGrowth: 4,
-                      child: FilledButton.icon(
-                        style: FilledButton.styleFrom(
-                          minimumSize: const Size.fromHeight(48),
+                      child: SizedBox(
+                        height: 52,
+                        child: FilledButton.icon(
+                          style: FilledButton.styleFrom(
+                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                            minimumSize: const Size.fromHeight(52),
+                          ),
+                          onPressed: _loginPageCtr.loginByPassword,
+                          icon: const Icon(LucideIcons.logIn, size: 18),
+                          label: const Text('登录'),
                         ),
-                        onPressed: _loginPageCtr.loginByPassword,
-                        icon: const Icon(LucideIcons.logIn, size: 18),
-                        label: const Text('登录'),
                       ),
                     ),
                   ],
@@ -449,7 +484,8 @@ class _LoginPageState extends State<LoginPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  IntrinsicHeight(
+                  SizedBox(
+                    height: 52,
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
@@ -486,9 +522,7 @@ class _LoginPageState extends State<LoginPage> {
                                 );
                               }).toList(),
                               child: Container(
-                                constraints: const BoxConstraints(
-                                  minHeight: 52,
-                                ),
+                                height: 52,
                                 padding: const EdgeInsets.symmetric(
                                   horizontal: 12,
                                 ),
@@ -535,11 +569,19 @@ class _LoginPageState extends State<LoginPage> {
                         Expanded(
                           child: TextField(
                             controller: _loginPageCtr.telTextController,
+                            textAlignVertical: TextAlignVertical.center,
                             keyboardType: TextInputType.number,
                             inputFormatters: <TextInputFormatter>[
                               FilteringTextInputFormatter.digitsOnly,
                             ],
                             decoration: InputDecoration(
+                              constraints: const BoxConstraints.tightFor(
+                                height: 52,
+                              ),
+                              contentPadding: const EdgeInsets.symmetric(
+                                horizontal: 14,
+                                vertical: 12,
+                              ),
                               labelText: '手机号',
                               suffixIcon: IconButton(
                                 onPressed: _loginPageCtr.telTextController.clear,
@@ -552,14 +594,21 @@ class _LoginPageState extends State<LoginPage> {
                     ),
                   ),
                   const SizedBox(height: 14),
-                  IntrinsicHeight(
+                  SizedBox(
+                    height: 52,
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         Expanded(
                           child: TextField(
                             controller: _loginPageCtr.smsCodeTextController,
+                            textAlignVertical: TextAlignVertical.center,
                             decoration: const InputDecoration(
+                              constraints: BoxConstraints.tightFor(height: 52),
+                              contentPadding: EdgeInsets.symmetric(
+                                horizontal: 14,
+                                vertical: 12,
+                              ),
                               prefixIcon: Icon(
                                 LucideIcons.messageSquareText,
                                 size: 18,
@@ -577,25 +626,36 @@ class _LoginPageState extends State<LoginPage> {
                           () {
                             final cooldown =
                                 _loginPageCtr.smsSendCooldown.value;
-                            return FilledButton.tonalIcon(
-                              style: FilledButton.styleFrom(
-                                shape: AppShape.all(AppCorner.md),
-                                minimumSize: const Size(0, 52),
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 14,
+                            return SizedBox(
+                              height: 52,
+                              child: FilledButton.tonalIcon(
+                                style: FilledButton.styleFrom(
+                                  tapTargetSize:
+                                      MaterialTapTargetSize.shrinkWrap,
+                                  shape: AppShape.all(AppCorner.md),
+                                  minimumSize: const Size(0, 52),
+                                  maximumSize: const Size(
+                                    double.infinity,
+                                    52,
+                                  ),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 14,
+                                  ),
                                 ),
-                              ),
-                              onPressed: cooldown > 0
-                                  ? null
-                                  : _loginPageCtr.sendSmsCode,
-                              icon: const Icon(
-                                LucideIcons.sendHorizontal,
-                                size: 16,
-                              ),
-                              label: Text(
-                                cooldown > 0 ? '等待$cooldown秒' : '获取验证码',
-                                style: const TextStyle(
-                                  fontFeatures: [FontFeature.tabularFigures()],
+                                onPressed: cooldown > 0
+                                    ? null
+                                    : _loginPageCtr.sendSmsCode,
+                                icon: const Icon(
+                                  LucideIcons.sendHorizontal,
+                                  size: 16,
+                                ),
+                                label: Text(
+                                  cooldown > 0 ? '等待$cooldown秒' : '获取验证码',
+                                  style: const TextStyle(
+                                    fontFeatures: [
+                                      FontFeature.tabularFigures(),
+                                    ],
+                                  ),
                                 ),
                               ),
                             );
@@ -604,16 +664,20 @@ class _LoginPageState extends State<LoginPage> {
                       ],
                     ),
                   ),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 16),
                   ElasticPress(
                     maxGrowth: 4,
-                    child: FilledButton.icon(
-                      style: FilledButton.styleFrom(
-                        minimumSize: const Size.fromHeight(48),
+                    child: SizedBox(
+                      height: 52,
+                      child: FilledButton.icon(
+                        style: FilledButton.styleFrom(
+                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          minimumSize: const Size.fromHeight(52),
+                        ),
+                        onPressed: _loginPageCtr.loginBySmsCode,
+                        icon: const Icon(LucideIcons.logIn, size: 18),
+                        label: const Text('登录'),
                       ),
-                      onPressed: _loginPageCtr.loginBySmsCode,
-                      icon: const Icon(LucideIcons.logIn, size: 18),
-                      label: const Text('登录'),
                     ),
                   ),
                 ],

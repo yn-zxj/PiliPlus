@@ -16,7 +16,7 @@ extension ThreeDotItemTypeExt on ThreeDotItemType {
       size: 20,
     ),
     ThreeDotItemType.THREE_DOT_ITEM_TYPE_READ_ALL => const Icon(
-      LucideIcons.sparkles,
+      LucideIcons.broom,
       size: 20,
     ),
     ThreeDotItemType.THREE_DOT_ITEM_TYPE_CLEAR_LIST => const Icon(
