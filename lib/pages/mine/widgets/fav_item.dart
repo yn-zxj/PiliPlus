@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/theme/app_design_tokens.dart';
 import 'package:PiliPlus/common/widgets/elastic_press.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -50,7 +51,7 @@ class FavFolderItem extends StatelessWidget {
                   0,
                 ),
                 child: AspectRatio(
-                  aspectRatio: 16 / 10,
+                  aspectRatio: Style.aspectRatio,
                   child: LayoutBuilder(
                     builder: (context, constraints) => Hero(
                       tag: heroTag,

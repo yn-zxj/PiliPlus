@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:PiliPlus/common/assets.dart';
+import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/theme/app_design_tokens.dart';
 import 'package:PiliPlus/common/widgets/elastic_press.dart';
 import 'package:PiliPlus/common/widgets/scroll_behavior.dart' show edgeFadeExtent;
@@ -620,7 +621,7 @@ class _MediaPageState extends CommonPageState<MinePage>
                 maxCrossAxisExtent: 220,
                 mainAxisSpacing: 10,
                 crossAxisSpacing: 10,
-                childAspectRatio: 16 / 10,
+                childAspectRatio: Style.aspectRatio,
                 mainAxisExtent: MediaQuery.textScalerOf(context).scale(60),
               ),
               itemCount: response.length,
