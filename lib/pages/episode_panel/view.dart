@@ -2,8 +2,10 @@ import 'dart:async' show StreamSubscription;
 
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/style.dart';
+import 'package:PiliPlus/common/theme/app_design_tokens.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
+import 'package:PiliPlus/common/widgets/elastic_press.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/keep_alive_wrapper.dart';
@@ -381,7 +383,7 @@ class _EpisodePanelState extends State<EpisodePanel>
       ],
     );
     if (!_isSidePanel) {
-      return ColoredBox(color: colorScheme.surface, child: child);
+      return ColoredBox(color: context.surfaceColors.card, child: child);
     }
     return child;
   }
@@ -578,7 +580,7 @@ class _EpisodePanelState extends State<EpisodePanel>
             child: Padding(
               padding: const .symmetric(
                 horizontal: Style.safeSpace,
-                vertical: 5,
+                vertical: 10,
               ),
               child: Row(
                 spacing: 10,
@@ -590,7 +592,7 @@ class _EpisodePanelState extends State<EpisodePanel>
                         NetworkImgLayer(
                           src: cover,
                           width: 160,
-                          height: 100,
+                          height: 90,
                           cacheWidth: cacheWidth,
                         ),
                         if (duration != null && duration > 0)
@@ -718,15 +720,78 @@ class _EpisodePanelState extends State<EpisodePanel>
     }
   }
 
+  Widget _toolbarIconBtn({
+    required String tooltip,
+    required IconData icon,
+    required VoidCallback onPressed,
+    bool active = false,
+  }) {
+    final surface = context.surfaceColors;
+    return iconButton(
+      size: 34,
+      iconSize: 17,
+      tooltip: tooltip,
+      bgColor: active
+          ? colorScheme.primary.withValues(alpha: surface.isDark ? .20 : .12)
+          : null,
+      iconColor: active ? colorScheme.primary : surface.mutedForeground,
+      icon: Icon(icon),
+      onPressed: onPressed,
+    );
+  }
+
   Widget _buildFavBtn(bool? isFav) {
     if (isFav == null) return const SizedBox.shrink();
-    return iconButton(
-      iconSize: 22,
-      tooltip: isFav ? '取消订阅' : '订阅',
-      icon: isFav
-          ? const Icon(LucideIcons.bellOff)
-          : const Icon(LucideIcons.bellRing),
-      onPressed: () => _onFavSeason(isFav),
+    final surface = context.surfaceColors;
+    final accent = colorScheme.primary;
+    final fg = isFav ? accent : colorScheme.onSurface;
+    return Padding(
+      padding: const EdgeInsets.only(left: 8),
+      child: ElasticPress(
+        maxGrowth: 4,
+        child: Tooltip(
+          message: isFav ? '取消订阅' : '订阅合集',
+          child: Material(
+            color: isFav
+                ? accent.withValues(alpha: surface.isDark ? .20 : .12)
+                : surface.muted,
+            shape: AppShape.pill.copyWith(
+              side: BorderSide(
+                color: isFav ? accent.withValues(alpha: .35) : surface.border,
+              ),
+            ),
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: () => _onFavSeason(isFav),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 5,
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  spacing: 4,
+                  children: [
+                    Icon(
+                      isFav ? LucideIcons.bellCheck : LucideIcons.bellPlus,
+                      size: 14,
+                      color: fg,
+                    ),
+                    Text(
+                      isFav ? '已订阅' : '订阅',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: fg,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 
@@ -738,12 +803,12 @@ class _EpisodePanelState extends State<EpisodePanel>
       .season => _sections[tabIndex].isReversed,
       .pgc => throw UnimplementedError(),
     };
-    return iconButton(
-      iconSize: 22,
+    return _toolbarIconBtn(
       tooltip: isReversed ? '正序播放' : '倒序播放',
       icon: isReversed
-          ? const Icon(LucideIcons.arrowDownWideNarrow)
-          : const Icon(LucideIcons.arrowUpNarrowWide),
+          ? LucideIcons.arrowDownWideNarrow
+          : LucideIcons.arrowUpNarrowWide,
+      active: isReversed,
       onPressed: () => {_popIfNeeded(), widget.onReverse!()},
     );
   });
@@ -752,62 +817,65 @@ class _EpisodePanelState extends State<EpisodePanel>
     () {
       final tabIndex = _rxTabIndex.value;
       final reversed = _isReversed(tabIndex);
-      return iconButton(
-        iconSize: 22,
-        tooltip: reversed ? '顺序' : '倒序',
-        icon: reversed
-            ? const Icon(LucideIcons.arrowDown10)
-            : const Icon(LucideIcons.arrowUp01),
+      return _toolbarIconBtn(
+        tooltip: reversed ? '切换列表正序' : '切换列表倒序',
+        icon: reversed ? LucideIcons.arrowDown10 : LucideIcons.arrowUp01,
+        active: reversed,
         onPressed: () => setState(() => _setReverse(tabIndex, !reversed)),
       );
     },
   );
 
-  Widget _buildToolbar() => Container(
-    height: 45,
-    padding: .symmetric(horizontal: !_isSidePanel ? 14 : 6),
-    decoration: BoxDecoration(
-      border: Border(
-        bottom: BorderSide(color: colorScheme.outline.withValues(alpha: 0.1)),
+  Widget _buildToolbar() {
+    final surface = context.surfaceColors;
+    return Container(
+      height: 52,
+      padding: EdgeInsets.symmetric(horizontal: !_isSidePanel ? 14 : 8),
+      decoration: BoxDecoration(
+        color: surface.card,
+        border: Border(
+          bottom: BorderSide(color: surface.border),
+        ),
       ),
-    ),
-    child: Row(
-      children: [
-        if (!_isSidePanel)
-          Text(
-            _type.title,
-            style: const TextStyle(fontSize: 16),
+      child: Row(
+        children: [
+          if (!_isSidePanel)
+            Text(
+              _type.title,
+              style: const TextStyle(
+                fontSize: 15.5,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          if (_favState != null) Obx(() => _buildFavBtn(_favState!.value)),
+          const Spacer(),
+          _toolbarIconBtn(
+            tooltip: '跳至顶部',
+            icon: LucideIcons.arrowUpToLine,
+            onPressed: _jumpToTop,
           ),
-        if (_favState != null) Obx(() => _buildFavBtn(_favState!.value)),
-        iconButton(
-          iconSize: 22,
-          tooltip: '跳至顶部',
-          icon: const Icon(LucideIcons.arrowUpToLine),
-          onPressed: _jumpToTop,
-        ),
-        iconButton(
-          iconSize: 22,
-          tooltip: '跳至底部',
-          icon: const Icon(LucideIcons.arrowDownToLine),
-          onPressed: _jumpToBottom,
-        ),
-        iconButton(
-          iconSize: 22,
-          tooltip: '跳至当前',
-          icon: const Icon(LucideIcons.locateFixed),
-          onPressed: _jumpToCurrent,
-        ),
-        if (_isUgc) _buildDataReverseBtn,
-        const Spacer(),
-        _buildUiReverseBtn,
-        if (!_isSidePanel)
-          iconButton(
-            iconSize: 22,
-            tooltip: '关闭',
-            icon: const Icon(LucideIcons.x),
-            onPressed: Get.back,
+          _toolbarIconBtn(
+            tooltip: '跳至底部',
+            icon: LucideIcons.arrowDownToLine,
+            onPressed: _jumpToBottom,
           ),
-      ],
-    ),
-  );
+          _toolbarIconBtn(
+            tooltip: '定位当前',
+            icon: LucideIcons.locateFixed,
+            onPressed: _jumpToCurrent,
+          ),
+          if (_isUgc) _buildDataReverseBtn,
+          _buildUiReverseBtn,
+          if (!_isSidePanel) ...[
+            const SizedBox(width: 2),
+            _toolbarIconBtn(
+              tooltip: '关闭',
+              icon: LucideIcons.x,
+              onPressed: Get.back,
+            ),
+          ],
+        ],
+      ),
+    );
+  }
 }

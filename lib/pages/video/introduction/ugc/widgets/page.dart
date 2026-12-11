@@ -1,4 +1,5 @@
 import 'package:PiliPlus/common/assets.dart';
+import 'package:PiliPlus/common/theme/app_design_tokens.dart';
 import 'package:PiliPlus/models_new/video/video_detail/episode.dart';
 import 'package:PiliPlus/models_new/video/video_detail/page.dart';
 import 'package:PiliPlus/pages/video/introduction/ugc/controller.dart';
@@ -193,14 +194,22 @@ class _PagePanelState extends State<PagePanel> {
   Widget _buildItem(int index) {
     final isCurr = _isCurr && _index == index;
     final item = _parts[index];
+    final surface = context.surfaceColors;
     return Container(
       width: kPageItemExtent,
       margin: index != _parts.length - 1 ? const .only(right: 10) : null,
       child: Material(
-        color: colorScheme.onInverseSurface,
-        borderRadius: const .all(.circular(6)),
+        color: isCurr
+            ? colorScheme.primary.withValues(alpha: surface.isDark ? .18 : .10)
+            : surface.card,
+        shape: AppShape.all(
+          AppCorner.sm,
+          border: isCurr
+              ? colorScheme.primary.withValues(alpha: .35)
+              : surface.border,
+        ),
+        clipBehavior: Clip.antiAlias,
         child: InkWell(
-          borderRadius: const .all(.circular(6)),
           onTap: () {
             if (widget.onDownload case final onDownload?) {
               if (onDownload(item) && mounted) {

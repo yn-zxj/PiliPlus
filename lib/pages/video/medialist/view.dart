@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:PiliPlus/common/theme/app_design_tokens.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
@@ -80,17 +81,17 @@ class _MediaListPanelState extends State<MediaListPanel>
 
   @override
   Widget buildPage() {
+    final surface = context.surfaceColors;
     return Material(
-      color: theme.colorScheme.surface,
+      color: surface.card,
       child: Column(
         children: [
           Container(
-            height: 45,
+            height: 52,
             decoration: BoxDecoration(
+              color: surface.card,
               border: Border(
-                bottom: BorderSide(
-                  color: theme.colorScheme.outline.withValues(alpha: 0.1),
-                ),
+                bottom: BorderSide(color: surface.border),
               ),
             ),
             child: Row(
@@ -99,11 +100,23 @@ class _MediaListPanelState extends State<MediaListPanel>
                 Expanded(
                   child: Text(
                     widget.panelTitle ?? '稍后再看',
-                    style: const TextStyle(fontSize: 16),
+                    style: const TextStyle(
+                      fontSize: 15.5,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
                 iconButton(
-                  iconSize: 20,
+                  size: 34,
+                  iconSize: 17,
+                  bgColor: widget.desc
+                      ? theme.colorScheme.primary.withValues(
+                          alpha: surface.isDark ? .20 : .12,
+                        )
+                      : null,
+                  iconColor: widget.desc
+                      ? theme.colorScheme.primary
+                      : surface.mutedForeground,
                   tooltip: widget.desc ? '顺序播放' : '倒序播放',
                   icon: widget.desc
                       ? const Icon(LucideIcons.arrowUpNarrowWide)
@@ -113,13 +126,16 @@ class _MediaListPanelState extends State<MediaListPanel>
                     widget.onReverse();
                   },
                 ),
+                const SizedBox(width: 2),
                 iconButton(
-                  iconSize: 20,
+                  size: 34,
+                  iconSize: 17,
+                  iconColor: surface.mutedForeground,
                   tooltip: '关闭',
                   icon: const Icon(LucideIcons.x),
                   onPressed: Get.back,
                 ),
-                const SizedBox(width: 14),
+                const SizedBox(width: 12),
               ],
             ),
           ),
