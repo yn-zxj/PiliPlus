@@ -10,6 +10,7 @@ import 'package:PiliPlus/pages/search/controller.dart' show DebounceStreamState;
 import 'package:PiliPlus/utils/extension/scroll_controller_ext.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class SelectTopicPanel extends StatefulWidget {
   const SelectTopicPanel({
@@ -114,7 +115,7 @@ class _SelectTopicPanelState
               hintStyle: const TextStyle(fontSize: 14),
               prefixIcon: const Padding(
                 padding: EdgeInsets.only(left: 12, right: 4),
-                child: Icon(Icons.search, size: 20),
+                child: Icon(LucideIcons.search, size: 20),
               ),
               prefixIconConstraints: const BoxConstraints(
                 minHeight: 0,
@@ -136,7 +137,7 @@ class _SelectTopicPanelState
                               color: theme.colorScheme.secondaryContainer,
                             ),
                             child: Icon(
-                              Icons.clear,
+                              LucideIcons.x,
                               size: 16,
                               color: theme.colorScheme.onSecondaryContainer,
                             ),

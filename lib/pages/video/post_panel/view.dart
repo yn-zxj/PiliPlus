@@ -22,6 +22,7 @@ import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class PostPanel extends CommonSlidePage {
   const PostPanel({
@@ -75,7 +76,7 @@ class PostPanel extends CommonSlidePage {
               context: context,
               size: 26,
               tooltip: '设为当前',
-              icon: const Icon(Icons.my_location),
+              icon: const Icon(LucideIcons.locateFixed),
               onPressed: () {
                 updateSegment(
                   isFirst: isFirst,
@@ -90,8 +91,8 @@ class PostPanel extends CommonSlidePage {
               size: 26,
               tooltip: isFirst ? '视频开头' : '视频结尾',
               icon: isFirst
-                  ? const Icon(Icons.first_page)
-                  : const Icon(Icons.last_page),
+                  ? const Icon(LucideIcons.chevronFirst)
+                  : const Icon(LucideIcons.chevronLast),
               onPressed: () {
                 updateSegment(
                   isFirst: isFirst,
@@ -105,7 +106,7 @@ class PostPanel extends CommonSlidePage {
               context: context,
               size: 26,
               tooltip: '编辑',
-              icon: const Icon(Icons.edit),
+              icon: const Icon(LucideIcons.pencil),
               onPressed: () async {
                 String initV = value;
                 final String? res;
@@ -116,6 +117,7 @@ class PostPanel extends CommonSlidePage {
                   onChanged: (value) => initV = value,
                   decoration: PlatformUtils.isMobile
                       ? const InputDecoration(
+                          filled: false,
                           border: .none,
                           isDense: true,
                           contentPadding: .zero,
@@ -177,7 +179,7 @@ class PostPanel extends CommonSlidePage {
                                   onPressed: Get.back,
                                   iconColor: colorScheme.outline,
                                   bgColor: colorScheme.onInverseSurface,
-                                  icon: const Icon(Icons.clear),
+                                  icon: const Icon(LucideIcons.x),
                                 ),
                                 iconButton(
                                   size: 34,
@@ -186,7 +188,7 @@ class PostPanel extends CommonSlidePage {
                                   onPressed: () => Get.back(result: initV),
                                   iconColor: colorScheme.onSecondaryContainer,
                                   bgColor: colorScheme.secondaryContainer,
-                                  icon: const Icon(Icons.check),
+                                  icon: const Icon(LucideIcons.check),
                                 ),
                               ],
                             ),
@@ -278,7 +280,7 @@ class _PostPanelState extends State<PostPanel>
                   );
                 });
               },
-              icon: const Icon(Icons.add),
+              icon: const Icon(LucideIcons.plus),
             ),
             const SizedBox(width: 10),
             iconButton(
@@ -286,7 +288,7 @@ class _PostPanelState extends State<PostPanel>
               context: context,
               tooltip: '关闭',
               onPressed: Get.back,
-              icon: const Icon(Icons.close),
+              icon: const Icon(LucideIcons.x),
             ),
             const SizedBox(width: 16),
           ],
@@ -321,7 +323,7 @@ class _PostPanelState extends State<PostPanel>
                     ],
                   ),
                 ),
-                child: const Icon(Icons.check),
+                child: const Icon(LucideIcons.check),
               ),
             ),
     );
@@ -498,7 +500,7 @@ class _PostPanelState extends State<PostPanel>
             context: context,
             size: 26,
             tooltip: '移除',
-            icon: const Icon(Icons.clear),
+            icon: const Icon(LucideIcons.x),
             onPressed: () {
               setState(() {
                 list.removeAt(index);
@@ -513,7 +515,7 @@ class _PostPanelState extends State<PostPanel>
             context: context,
             size: 26,
             tooltip: '预览',
-            icon: const Icon(Icons.preview_outlined),
+            icon: const Icon(LucideIcons.eye),
             onPressed: () async {
               final player = plPlayerController.videoPlayerController;
               if (player != null) {

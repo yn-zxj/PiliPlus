@@ -32,6 +32,7 @@ import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mime/mime.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class EditProfilePage extends StatefulWidget {
   const EditProfilePage({super.key});
@@ -267,7 +268,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
           style: const TextStyle(fontSize: 14),
         ),
       ),
-      trailing: current == sex ? const Icon(size: 22, Icons.check) : null,
+      trailing: current == sex ? const Icon(size: 22, LucideIcons.check) : null,
       onTap: () {
         Get.back();
         _update(type: ProfileType.sex, datum: sex);
@@ -453,7 +454,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
             ?widget,
           if (needIcon)
             Icon(
-              Icons.keyboard_arrow_right,
+              LucideIcons.chevronRight,
               color: theme.colorScheme.outline,
             )
           else

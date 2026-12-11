@@ -20,6 +20,7 @@ import 'package:PiliPlus/utils/request_utils.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart' hide TextField;
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class RepostPanel extends CommonRichTextPubPage {
   const RepostPanel({
@@ -304,7 +305,7 @@ class _RepostPanelState extends CommonRichTextPubPageState<RepostPanel>
                     ),
                     onPressed: Get.back,
                     icon: Icon(
-                      Icons.arrow_back_outlined,
+                      LucideIcons.arrowLeft,
                       size: 18,
                       color: theme.colorScheme.onSecondaryContainer,
                     ),
@@ -368,9 +369,9 @@ class _RepostPanelState extends CommonRichTextPubPageState<RepostPanel>
             mainAxisSize: .min,
             children: [
               reply
-                  ? Icon(Icons.check_box_outlined, color: color, size: 20)
+                  ? Icon(LucideIcons.squareCheck, color: color, size: 20)
                   : Icon(
-                      Icons.check_box_outline_blank_outlined,
+                      LucideIcons.square,
                       color: color,
                       size: 20,
                     ),

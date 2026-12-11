@@ -12,6 +12,7 @@ import 'package:PiliPlus/pages/live_room/medal/medal_mixin.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart' hide TextField;
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class LiveSendDmPanel extends CommonRichTextPubPage {
   final LiveRoomController liveRoomController;
@@ -103,7 +104,7 @@ class _ReplyPageState extends CommonRichTextPubPageState<LiveSendDmPanel>
                 tooltip: '表情',
                 onPressed: () => updatePanelType(isEmoji ? .keyboard : .emoji),
                 iconSize: 22,
-                icon: const Icon(Icons.emoji_emotions_outlined),
+                icon: const Icon(LucideIcons.smile),
                 iconColor: isEmoji
                     ? theme.colorScheme.primary
                     : theme.colorScheme.onSurfaceVariant,
@@ -122,6 +123,7 @@ class _ReplyPageState extends CommonRichTextPubPageState<LiveSendDmPanel>
               onSubmitted: onSubmitted,
               focusNode: focusNode,
               decoration: const InputDecoration(
+                filled: false,
                 hintText: "输入弹幕内容",
                 border: InputBorder.none,
                 hintStyle: TextStyle(fontSize: 14),
@@ -139,7 +141,7 @@ class _ReplyPageState extends CommonRichTextPubPageState<LiveSendDmPanel>
                       editController.clear();
                       enablePublish.value = false;
                     },
-                    icon: const Icon(Icons.clear),
+                    icon: const Icon(LucideIcons.x),
                   )
                 : const SizedBox.shrink(),
           ),
@@ -152,7 +154,7 @@ class _ReplyPageState extends CommonRichTextPubPageState<LiveSendDmPanel>
                   ? theme.colorScheme.primary
                   : theme.colorScheme.outline,
               onPressed: enablePublish.value ? onPublishThrottle : null,
-              icon: const Icon(Icons.send),
+              icon: const Icon(LucideIcons.sendHorizontal),
             ),
           ),
         ],

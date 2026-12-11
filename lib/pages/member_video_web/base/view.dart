@@ -17,6 +17,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 abstract class BaseVideoWebState<
   S extends StatefulWidget,
@@ -50,7 +51,7 @@ abstract class BaseVideoWebState<
               final order = controller.order.value;
               return PopupMenuButton<V>(
                 tooltip: '排序',
-                icon: const Icon(Icons.sort),
+                icon: const Icon(LucideIcons.arrowDownWideNarrow),
                 initialValue: order,
                 onSelected: controller.queryBySort,
                 itemBuilder: (_) => values
@@ -156,7 +157,7 @@ abstract class BaseVideoWebState<
       size: size,
       iconSize: iconSize,
       tooltip: canBackward ? '上一页' : null,
-      icon: const Icon(Icons.keyboard_arrow_left),
+      icon: const Icon(LucideIcons.chevronLeft),
       onPressed: canBackward ? () => controller.jumpToPage(page - 1) : null,
     );
 
@@ -164,7 +165,7 @@ abstract class BaseVideoWebState<
       size: size,
       iconSize: iconSize,
       tooltip: canForward ? '下一页' : null,
-      icon: const Icon(Icons.keyboard_arrow_right),
+      icon: const Icon(LucideIcons.chevronRight),
       onPressed: canForward ? () => controller.jumpToPage(page + 1) : null,
     );
 

@@ -60,6 +60,7 @@ import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:screen_brightness_platform_interface/screen_brightness_platform_interface.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 const baseWhite = Color(0xFFEEEEEE);
 
@@ -388,7 +389,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
                         iconSize: 14,
                         bgColor: const Color(0xEEFFFFFF),
                         iconColor: Colors.black54,
-                        icon: const Icon(Icons.clear),
+                        icon: const Icon(LucideIcons.x),
                         onPressed: () => liveController.fsSC.value = null,
                       ),
                     ),
@@ -659,10 +660,10 @@ class _LiveRoomPageState extends State<LiveRoomPage>
         // IconButton(
         //   tooltip: '刷新',
         //   onPressed: liveController.queryLiveUrl,
-        //   icon: const Icon(Icons.refresh, size: 20),
+        //   icon: const Icon(LucideIcons.refreshCw, size: 20),
         // ),
         PopupMenuButton(
-          icon: const Icon(Icons.more_vert, size: 20),
+          icon: const Icon(LucideIcons.ellipsisVertical, size: 20),
           itemBuilder: (BuildContext context) {
             final liveUrl =
                 'https://live.bilibili.com/${liveController.roomId}';
@@ -692,7 +693,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
                     spacing: 10,
                     mainAxisSize: .min,
                     children: [
-                      Icon(Icons.favorite_border, size: 19),
+                      Icon(LucideIcons.heart, size: 19),
                       Text('粉丝团'),
                     ],
                   ),
@@ -703,7 +704,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
                   spacing: 10,
                   mainAxisSize: .min,
                   children: [
-                    Icon(Icons.copy, size: 19),
+                    Icon(LucideIcons.copy, size: 19),
                     Text('复制链接'),
                   ],
                 ),
@@ -715,7 +716,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
                     spacing: 10,
                     mainAxisSize: .min,
                     children: [
-                      Icon(Icons.share, size: 19),
+                      Icon(LucideIcons.share2, size: 19),
                       Text('分享直播间'),
                     ],
                   ),
@@ -726,7 +727,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
                   spacing: 10,
                   mainAxisSize: .min,
                   children: [
-                    Icon(Icons.open_in_browser, size: 19),
+                    Icon(LucideIcons.externalLink, size: 19),
                     Text('浏览器打开'),
                   ],
                 ),
@@ -758,7 +759,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
                     spacing: 10,
                     mainAxisSize: .min,
                     children: [
-                      Icon(Icons.forward_to_inbox, size: 19),
+                      Icon(LucideIcons.mailPlus, size: 19),
                       Text('分享至消息'),
                     ],
                   ),
@@ -927,7 +928,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
                               child: Icon(
                                 size: 22,
                                 color: baseWhite,
-                                Icons.thumb_up_off_alt,
+                                LucideIcons.thumbsUp,
                               ),
                             ),
                           ),
@@ -975,7 +976,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
                     icon: const Icon(
                       size: 22,
                       color: baseWhite,
-                      Icons.emoji_emotions_outlined,
+                      LucideIcons.smile,
                     ),
                   ),
                 ),

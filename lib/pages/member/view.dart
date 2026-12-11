@@ -44,10 +44,9 @@ import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:PiliPlus/utils/utils.dart';
 import 'package:extended_nested_scroll_view/extended_nested_scroll_view.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class MemberPage extends StatefulWidget {
   const MemberPage({super.key});
@@ -179,7 +178,7 @@ class _MemberPageState extends State<MemberPage> {
       icon: ReserveButton(
         count: list.length,
         color: theme.onSurfaceVariant,
-        child: const Icon(Icons.notifications_none),
+        child: const Icon(LucideIcons.bell),
       ),
     );
   }
@@ -264,7 +263,7 @@ class _MemberPageState extends State<MemberPage> {
                             size: 32,
                             iconSize: 20,
                             iconColor: scheme.outline,
-                            icon: const Icon(Icons.open_in_browser),
+                            icon: const Icon(LucideIcons.externalLink),
                             onPressed: () => PageUtils.pushDynFromId(
                               id: e.dynamicId,
                             ),
@@ -296,7 +295,7 @@ class _MemberPageState extends State<MemberPage> {
                                   alignment: .middle,
                                   child: Icon(
                                     size: 15,
-                                    Icons.card_giftcard,
+                                    LucideIcons.gift,
                                     color: scheme.primary,
                                   ),
                                 ),
@@ -342,10 +341,10 @@ class _MemberPageState extends State<MemberPage> {
       onPressed: () => Get.toNamed(
         '/memberSearch?mid=$_mid&uname=${_userController.username}',
       ),
-      icon: const Icon(Icons.search_outlined),
+      icon: const Icon(LucideIcons.search),
     ),
     PopupMenuButton(
-      icon: const Icon(Icons.more_vert),
+      icon: const Icon(LucideIcons.ellipsisVertical),
       itemBuilder: (_) => <PopupMenuEntry>[
         if (_userController.account.mid != _mid) ...[
           PopupMenuItem(
@@ -353,7 +352,7 @@ class _MemberPageState extends State<MemberPage> {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(Icons.block, size: 19),
+                const Icon(LucideIcons.ban, size: 19),
                 const SizedBox(width: 10),
                 Text(
                   _userController.relation.value != 128 ? '加入黑名单' : '移除黑名单',
@@ -368,7 +367,7 @@ class _MemberPageState extends State<MemberPage> {
               child: const Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.remove_circle_outline_outlined, size: 19),
+                  Icon(LucideIcons.circleMinus, size: 19),
                   SizedBox(width: 10),
                   Text('移除粉丝'),
                 ],
@@ -380,7 +379,7 @@ class _MemberPageState extends State<MemberPage> {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.share_outlined, size: 19),
+              const Icon(LucideIcons.share2, size: 19),
               const SizedBox(width: 10),
               Text(
                 _userController.account.mid != _mid ? '分享UP主' : '分享我的主页',
@@ -394,7 +393,7 @@ class _MemberPageState extends State<MemberPage> {
             child: const Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.add_box_outlined, size: 19),
+                Icon(LucideIcons.squarePlus, size: 19),
                 SizedBox(width: 10),
                 Text('添加至桌面'),
               ],
@@ -410,7 +409,7 @@ class _MemberPageState extends State<MemberPage> {
         //     child: const Row(
         //       mainAxisSize: MainAxisSize.min,
         //       children: [
-        //         Icon(Icons.electric_bolt, size: 19),
+        //         Icon(LucideIcons.zap, size: 19),
         //         SizedBox(width: 10),
         //         Text('充电排行榜'),
         //       ],
@@ -426,7 +425,7 @@ class _MemberPageState extends State<MemberPage> {
         //     child: const Row(
         //       mainAxisSize: MainAxisSize.min,
         //       children: [
-        //         Icon(Icons.anchor, size: 19),
+        //         Icon(LucideIcons.anchor, size: 19),
         //         SizedBox(width: 10),
         //         Text('大航海舰队'),
         //       ],
@@ -438,7 +437,7 @@ class _MemberPageState extends State<MemberPage> {
             child: const Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.extension_outlined, size: 19),
+                Icon(LucideIcons.puzzle, size: 19),
                 SizedBox(width: 10),
                 Text('网页投稿'),
               ],
@@ -460,7 +459,7 @@ class _MemberPageState extends State<MemberPage> {
                 child: const Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.upcoming_outlined, size: 19),
+                    Icon(LucideIcons.inbox, size: 19),
                     SizedBox(width: 10),
                     Text('大会员经验'),
                   ],
@@ -471,7 +470,7 @@ class _MemberPageState extends State<MemberPage> {
               child: const Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.devices, size: 18),
+                  Icon(LucideIcons.monitorSmartphone, size: 18),
                   SizedBox(width: 10),
                   Text('登录设备'),
                 ],
@@ -485,7 +484,7 @@ class _MemberPageState extends State<MemberPage> {
               child: const Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.login, size: 18),
+                  Icon(LucideIcons.logIn, size: 18),
                   SizedBox(width: 10),
                   Text('登录记录'),
                 ],
@@ -499,7 +498,7 @@ class _MemberPageState extends State<MemberPage> {
               child: const Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(FontAwesomeIcons.b, size: 16),
+                  Icon(LucideIcons.coins, size: 16),
                   SizedBox(width: 10),
                   Text('硬币记录'),
                 ],
@@ -513,7 +512,7 @@ class _MemberPageState extends State<MemberPage> {
               child: const Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.linear_scale, size: 18),
+                  Icon(LucideIcons.slidersHorizontal, size: 18),
                   SizedBox(width: 10),
                   Text('经验记录'),
                 ],
@@ -525,7 +524,7 @@ class _MemberPageState extends State<MemberPage> {
                 spacing: 10,
                 mainAxisSize: .min,
                 children: [
-                  Icon(MdiIcons.medalOutline, size: 18),
+                  Icon(LucideIcons.award, size: 18),
                   Text('粉丝勋章'),
                 ],
               ),
@@ -535,7 +534,7 @@ class _MemberPageState extends State<MemberPage> {
               child: const Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.settings_outlined, size: 19),
+                  Icon(LucideIcons.settings, size: 19),
                   SizedBox(width: 10),
                   Text('空间设置'),
                 ],
@@ -548,7 +547,7 @@ class _MemberPageState extends State<MemberPage> {
                 child: const Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.more_time_outlined, size: 19),
+                    Icon(LucideIcons.clockPlus, size: 19),
                     SizedBox(width: 10),
                     Text('关注时间'),
                   ],
@@ -565,7 +564,7 @@ class _MemberPageState extends State<MemberPage> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Icon(
-                    Icons.error_outline,
+                    LucideIcons.circleAlert,
                     size: 19,
                     color: theme.error,
                   ),

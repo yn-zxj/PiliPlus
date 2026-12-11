@@ -28,6 +28,7 @@ import 'package:intl/intl.dart' show DateFormat;
 import 'package:material_ui/material_ui.dart';
 import 'package:pretty_qr_code/pretty_qr_code.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class SavePanel extends StatefulWidget {
   const SavePanel({
@@ -579,7 +580,7 @@ class _SavePanelState extends State<SavePanel> {
                   iconButton(
                     size: 42,
                     tooltip: '关闭',
-                    icon: const Icon(Icons.clear),
+                    icon: const Icon(LucideIcons.x),
                     onPressed: Get.back,
                     bgColor: colorScheme.onInverseSurface,
                     iconColor: colorScheme.onSurfaceVariant,
@@ -589,8 +590,8 @@ class _SavePanelState extends State<SavePanel> {
                     tooltip: showBottom ? '隐藏' : '显示',
                     context: context,
                     icon: showBottom
-                        ? const Icon(Icons.visibility_off)
-                        : const Icon(Icons.visibility),
+                        ? const Icon(LucideIcons.eyeOff)
+                        : const Icon(LucideIcons.eye),
                     onPressed: () => setState(() {
                       showBottom = !showBottom;
                     }),
@@ -600,14 +601,14 @@ class _SavePanelState extends State<SavePanel> {
                       size: 42,
                       tooltip: '分享',
                       context: context,
-                      icon: const Icon(Icons.share),
+                      icon: const Icon(LucideIcons.share2),
                       onPressed: () => _onSaveOrSharePic(true),
                     ),
                   iconButton(
                     size: 42,
                     tooltip: '保存',
                     context: context,
-                    icon: const Icon(Icons.save_alt),
+                    icon: const Icon(LucideIcons.download),
                     onPressed: _onSaveOrSharePic,
                   ),
                 ],

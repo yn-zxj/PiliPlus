@@ -10,6 +10,7 @@ import 'package:PiliPlus/utils/extension/theme_ext.dart';
 import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class DynamicPanel extends StatelessWidget {
   final DynamicItemModel item;
@@ -225,7 +226,7 @@ class DynamicPanel extends StatelessWidget {
             alignment: PlaceholderAlignment.middle,
             child: Icon(
               size: 19,
-              Icons.keyboard_arrow_down,
+              LucideIcons.chevronDown,
               color: theme.colorScheme.outline,
             ),
           ),
@@ -283,7 +284,7 @@ class DynamicPanel extends StatelessWidget {
                 padding: const .only(right: 4),
                 child: Icon(
                   size: 15,
-                  Icons.warning_rounded,
+                  LucideIcons.triangleAlert,
                   color: theme.colorScheme.onSecondaryContainer,
                 ),
               ),

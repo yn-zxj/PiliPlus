@@ -76,12 +76,11 @@ import 'package:flutter/rendering.dart'
 import 'package:flutter/services.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:flutter_volume_controller/flutter_volume_controller.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:media_kit_video/media_kit_video.dart';
 import 'package:screen_brightness_platform_interface/screen_brightness_platform_interface.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 part 'widgets.dart';
 
@@ -423,7 +422,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
         height: 30,
         tooltip: '上一集',
         icon: const Icon(
-          Icons.skip_previous,
+          LucideIcons.skipBack,
           size: 22,
           color: Colors.white,
         ),
@@ -440,7 +439,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
         height: 30,
         tooltip: '下一集',
         icon: const Icon(
-          Icons.skip_next,
+          LucideIcons.skipForward,
           size: 22,
           color: Colors.white,
         ),
@@ -476,7 +475,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
               icon: DisabledIcon(
                 disable: !show,
                 child: const Icon(
-                  Icons.show_chart,
+                  LucideIcons.trendingUp,
                   size: 22,
                   color: Colors.white,
                 ),
@@ -563,7 +562,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
         height: 30,
         tooltip: '选集',
         icon: const Icon(
-          Icons.list,
+          LucideIcons.list,
           size: 22,
           color: Colors.white,
         ),
@@ -660,7 +659,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                 width: widgetWidth,
                 height: 30,
                 child: const Icon(
-                  Icons.translate,
+                  LucideIcons.languages,
                   size: 18,
                   color: Colors.white,
                 ),
@@ -715,12 +714,12 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                 height: 30,
                 child: val == 0
                     ? const Icon(
-                        Icons.closed_caption_off_outlined,
+                        LucideIcons.captionsOff,
                         size: 22,
                         color: Colors.white,
                       )
                     : const Icon(
-                        Icons.closed_caption_off_rounded,
+                        LucideIcons.captionsOff,
                         size: 22,
                         color: Colors.white,
                       ),
@@ -848,8 +847,8 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
         height: 30,
         tooltip: isFullScreen ? '退出全屏' : '全屏',
         icon: isFullScreen
-            ? const Icon(Icons.fullscreen_exit, size: 24, color: Colors.white)
-            : const Icon(Icons.fullscreen, size: 24, color: Colors.white),
+            ? const Icon(LucideIcons.minimize, size: 24, color: Colors.white)
+            : const Icon(LucideIcons.maximize, size: 24, color: Colors.white),
         onTap: () =>
             plPlayerController.triggerFullScreen(status: !isFullScreen),
         onSecondaryTap: () => plPlayerController.triggerFullScreen(
@@ -1495,10 +1494,10 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                       children: <Widget>[
                         Icon(
                           volume == 0.0
-                              ? Icons.volume_off
+                              ? LucideIcons.volumeX
                               : volume < 0.5
-                              ? Icons.volume_down
-                              : Icons.volume_up,
+                              ? LucideIcons.volume1
+                              : LucideIcons.volume2,
                           color: Colors.white,
                           size: 20.0,
                         ),
@@ -1544,10 +1543,10 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                     children: <Widget>[
                       Icon(
                         _brightnessValue.value < 1.0 / 3.0
-                            ? Icons.brightness_low
+                            ? LucideIcons.sunDim
                             : _brightnessValue.value < 2.0 / 3.0
-                            ? Icons.brightness_medium
-                            : Icons.brightness_high,
+                            ? LucideIcons.sunMedium
+                            : LucideIcons.sun,
                         color: Colors.white,
                         size: 18.0,
                       ),
@@ -1799,12 +1798,12 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                             tooltip: controlsLock ? '解锁' : '锁定',
                             icon: controlsLock
                                 ? const Icon(
-                                    FontAwesomeIcons.lock,
+                                    LucideIcons.lock,
                                     size: 15,
                                     color: Colors.white,
                                   )
                                 : const Icon(
-                                    FontAwesomeIcons.lockOpen,
+                                    LucideIcons.lockOpen,
                                     size: 15,
                                     color: Colors.white,
                                   ),
@@ -1839,7 +1838,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                         child: ComBtn(
                           tooltip: '截图',
                           icon: const Icon(
-                            Icons.photo_camera,
+                            LucideIcons.camera,
                             size: 20,
                             color: Colors.white,
                           ),
@@ -2350,7 +2349,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                 _dmActionItem(
                   const Icon(
                     size: 18,
-                    Icons.gps_fixed_outlined,
+                    LucideIcons.crosshair,
                     color: Colors.white,
                   ),
                   onTap: () =>
@@ -2361,7 +2360,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
               _dmActionItem(
                 const Icon(
                   size: 20,
-                  MdiIcons.accountOutline,
+                  LucideIcons.userRound,
                   color: Colors.white,
                 ),
                 onTap: () => Get.toNamed('/member?mid=${extra.mid}'),

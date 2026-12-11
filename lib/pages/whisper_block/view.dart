@@ -12,6 +12,7 @@ import 'package:flutter/services.dart' show LengthLimitingTextInputFormatter;
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class WhisperBlockPage extends StatefulWidget {
   const WhisperBlockPage({
@@ -104,7 +105,7 @@ class _WhisperBlockPageState extends State<WhisperBlockPage> {
                       onPressed: _onAdd,
                       child: const Row(
                         mainAxisAlignment: MainAxisAlignment.center,
-                        children: [Icon(Icons.add, size: 22), Text('添加消息屏蔽词')],
+                        children: [Icon(LucideIcons.plus, size: 22), Text('添加消息屏蔽词')],
                       ),
                     ),
                   ),
@@ -133,7 +134,7 @@ class _WhisperBlockPageState extends State<WhisperBlockPage> {
                       child: const Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(Icons.add, size: 22),
+                          Icon(LucideIcons.plus, size: 22),
                           Text('添加'),
                         ],
                       ),
@@ -180,7 +181,7 @@ class _WhisperBlockPageState extends State<WhisperBlockPage> {
                       onTap: Get.back,
                       behavior: HitTestBehavior.opaque,
                       child: Icon(
-                        Icons.clear,
+                        LucideIcons.x,
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
                     ),
@@ -218,7 +219,7 @@ class _WhisperBlockPageState extends State<WhisperBlockPage> {
                   },
                   child: const Row(
                     mainAxisAlignment: MainAxisAlignment.center,
-                    children: [Icon(Icons.add, size: 22), Text('添加消息屏蔽词')],
+                    children: [Icon(LucideIcons.plus, size: 22), Text('添加消息屏蔽词')],
                   ),
                 ),
               ],

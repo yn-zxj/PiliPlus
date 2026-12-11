@@ -18,6 +18,7 @@ import 'package:PiliPlus/utils/waterfall.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class SettingsSearchPage extends StatefulWidget {
   const SettingsSearchPage({super.key});
@@ -78,7 +79,7 @@ class _SettingsSearchPageState
                 Get.back();
               }
             },
-            icon: const Icon(Icons.clear),
+            icon: const Icon(LucideIcons.x),
           ),
           const SizedBox(width: 10),
         ],
@@ -88,6 +89,7 @@ class _SettingsSearchPageState
           textAlignVertical: TextAlignVertical.center,
           onChanged: ctr!.add,
           decoration: const InputDecoration(
+            filled: false,
             isDense: true,
             hintText: '搜索',
             visualDensity: .standard,

@@ -16,6 +16,7 @@ import 'package:catcher_2/catcher_2.dart';
 import 'package:catcher_2/utils/log_printer.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 const _snackBarDisplayDuration = Duration(seconds: 1);
 
@@ -244,7 +245,7 @@ class _InfoCard extends StatelessWidget {
       Row(
         children: [
           Icon(
-            Icons.info_outline,
+            LucideIcons.info,
             size: 22,
             color: colorScheme.primary,
           ),
@@ -279,14 +280,14 @@ class _InfoCard extends StatelessWidget {
                 ),
               );
             },
-            icon: const Icon(Icons.copy_outlined, size: 16),
+            icon: const Icon(LucideIcons.copy, size: 16),
           ),
           iconButton(
             size: 34,
             iconSize: 22,
             tooltip: info.isExpanded ? '收起' : '展开',
             icon: Icon(
-              info.isExpanded ? Icons.expand_less : Icons.expand_more,
+              info.isExpanded ? LucideIcons.chevronUp : LucideIcons.chevronDown,
             ),
             onPressed: () {
               info.isExpanded = !info.isExpanded;
@@ -356,14 +357,14 @@ class _ReportCard extends StatelessWidget {
                 ),
               );
             },
-            icon: const Icon(Icons.copy_outlined, size: 16),
+            icon: const Icon(LucideIcons.copy, size: 16),
           ),
           iconButton(
             size: 34,
             iconSize: 22,
             tooltip: report.isExpanded ? '收起' : '展开',
             icon: Icon(
-              report.isExpanded ? Icons.expand_less : Icons.expand_more,
+              report.isExpanded ? LucideIcons.chevronUp : LucideIcons.chevronDown,
             ),
             onPressed: () {
               report.isExpanded = !report.isExpanded;

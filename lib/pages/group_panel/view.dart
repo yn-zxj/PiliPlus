@@ -9,6 +9,7 @@ import 'package:PiliPlus/utils/request_utils.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class GroupPanel extends StatefulWidget {
   final int mid;
@@ -95,7 +96,7 @@ class _GroupPanelState extends State<GroupPanel> {
                 return ListTile(
                   onTap: onTap,
                   dense: true,
-                  leading: const Icon(Icons.group_outlined),
+                  leading: const Icon(LucideIcons.usersRound),
                   minLeadingWidth: 0,
                   title: Text('${item.name} (${item.count})'),
                   subtitle: item.tip?.isNotEmpty == true
@@ -134,14 +135,14 @@ class _GroupPanelState extends State<GroupPanel> {
           leading: IconButton(
             tooltip: '关闭',
             onPressed: Get.back,
-            icon: const Icon(Icons.close_outlined),
+            icon: const Icon(LucideIcons.x),
           ),
           title: const Text('设置关注分组'),
           actions: [
             TextButton.icon(
               onPressed: () =>
                   RequestUtils.createFavTag(context, _onCreateFavTag),
-              icon: Icon(Icons.add, color: theme.colorScheme.primary),
+              icon: Icon(LucideIcons.plus, color: theme.colorScheme.primary),
               label: const Text('新建分组'),
               style: const ButtonStyle(
                 visualDensity: .compact,

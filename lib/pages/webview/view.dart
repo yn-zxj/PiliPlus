@@ -25,6 +25,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:webview_all_linux/webview_all_linux.dart';
 import 'package:webview_platform_interface/webview_platform_interface.dart'
     hide WebResourceResponse;
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 final _prefixRegex = RegExp(r'^(?!(https?://))\S+://', caseSensitive: false);
 
@@ -633,7 +634,7 @@ class _LinuxContextMenuButtonState extends State<_LinuxContextMenuButton> {
 
   @override
   Widget build(BuildContext context) => IconButton(
-    icon: const Icon(Icons.more_vert),
+    icon: const Icon(LucideIcons.ellipsisVertical),
     tooltip: MaterialLocalizations.of(context).showMenuTooltip,
     onPressed: _show,
   );

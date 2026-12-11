@@ -15,6 +15,7 @@ import 'package:PiliPlus/pages/search/widgets/search_text.dart';
 import 'package:PiliPlus/utils/grid.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class PgcIndexPage extends StatefulWidget {
   const PgcIndexPage({super.key, this.indexType});
@@ -209,8 +210,8 @@ class _PgcIndexPageState extends State<PgcIndexPage>
                 ),
                 Icon(
                   _ctr.isExpand.value
-                      ? Icons.keyboard_arrow_up
-                      : Icons.keyboard_arrow_down,
+                      ? LucideIcons.chevronUp
+                      : LucideIcons.chevronDown,
                   color: theme.colorScheme.outline,
                 ),
               ],

@@ -11,6 +11,7 @@ import 'package:collection/collection.dart';
 import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class LiveDmBlockPage extends StatefulWidget {
   const LiveDmBlockPage({super.key});
@@ -69,7 +70,7 @@ class _LiveDmBlockPageState extends State<LiveDmBlockPage> {
         child: FloatingActionButton(
           tooltip: '添加',
           onPressed: _addShieldKeyword,
-          child: const Icon(Icons.add),
+          child: const Icon(LucideIcons.plus),
         ),
       ),
     );

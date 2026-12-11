@@ -11,13 +11,14 @@ import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart' hide RefreshIndicator;
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 List<SettingsModel> get dynSettings => [
   SplitModel(
     normalModel: const NormalModel.split(
       title: '检查未读动态',
       subtitle: '点击设置检查周期(min)',
-      leading: Icon(Icons.notifications_none),
+      leading: Icon(LucideIcons.bell),
     ),
     switchModel: SwitchModel.split(
       defaultVal: true,
@@ -28,7 +29,7 @@ List<SettingsModel> get dynSettings => [
   ),
   SwitchModel(
     title: '显示动态警告/争议信息',
-    leading: const Icon(Icons.warning_amber_rounded),
+    leading: const Icon(LucideIcons.triangleAlert),
     setKey: SettingBoxKey.showDynDispute,
     defaultVal: false,
     onChanged: (val) => ItemModulesModel.showDynDispute = val,
@@ -57,13 +58,13 @@ List<SettingsModel> get dynSettings => [
   ),
   const SwitchModel(
     title: '动态/专栏详情页展示底部操作栏',
-    leading: Icon(Icons.more_horiz),
+    leading: Icon(LucideIcons.ellipsis),
     setKey: SettingBoxKey.showDynActionBar,
     defaultVal: true,
   ),
   PopupModel(
     title: '动态展示',
-    leading: const Icon(Icons.dynamic_feed_rounded),
+    leading: const Icon(LucideIcons.layers),
     value: () => Pref.defaultDynamicType,
     items: DynamicsTabType.values.take(4),
     onSelected: (value, setState) => GStorage.setting
@@ -73,7 +74,7 @@ List<SettingsModel> get dynSettings => [
   SwitchModel(
     title: '显示动态互动内容',
     subtitle: '开启后则在动态卡片底部显示互动内容（如关注的人点赞、热评等）',
-    leading: const Icon(Icons.quickreply_outlined),
+    leading: const Icon(LucideIcons.reply),
     setKey: SettingBoxKey.showDynInteraction,
     defaultVal: true,
     onChanged: (val) => ItemModulesModel.showDynInteraction = val,

@@ -60,13 +60,12 @@ import 'package:easy_debounce/easy_throttle.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 import 'package:hive_ce/hive.dart';
 import 'package:intl/intl.dart' show DateFormat;
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart' hide showBottomSheet;
 import 'package:media_kit/media_kit.dart' show NativePlayer;
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 mixin TimeBatteryMixin<T extends StatefulWidget> on State<T> {
   PlPlayerController get plPlayerController;
@@ -379,7 +378,7 @@ class HeaderControlState extends State<HeaderControl>
                     Get.back();
                     introController.viewLater();
                   },
-                  leading: const Icon(Icons.watch_later_outlined, size: 20),
+                  leading: const Icon(LucideIcons.clock, size: 20),
                   title: const Text('添加至「稍后再看」', style: titleStyle),
                 ),
                 if (videoDetailCtr.epId == null)
@@ -389,7 +388,7 @@ class HeaderControlState extends State<HeaderControl>
                       Get.back();
                       videoDetailCtr.showNoteList(context);
                     },
-                    leading: const Icon(Icons.note_alt_outlined, size: 20),
+                    leading: const Icon(LucideIcons.notebookPen, size: 20),
                     title: const Text('查看笔记', style: titleStyle),
                   ),
                 if (!isFileSource)
@@ -400,7 +399,7 @@ class HeaderControlState extends State<HeaderControl>
                       videoDetailCtr.onDownload(this.context);
                     },
                     leading: const Icon(
-                      MdiIcons.folderDownloadOutline,
+                      LucideIcons.folderDown,
                       size: 20,
                     ),
                     title: const Text('离线缓存', style: titleStyle),
@@ -414,7 +413,7 @@ class HeaderControlState extends State<HeaderControl>
                         widget.videoDetailCtr.cover.value,
                       ]);
                     },
-                    leading: const Icon(Icons.image_outlined, size: 20),
+                    leading: const Icon(LucideIcons.image, size: 20),
                     title: const Text('保存封面', style: titleStyle),
                   ),
                 ListTile(
@@ -426,7 +425,7 @@ class HeaderControlState extends State<HeaderControl>
                       isFullScreen: isFullScreen,
                     );
                   },
-                  leading: const Icon(Icons.hourglass_top_outlined, size: 20),
+                  leading: const Icon(LucideIcons.hourglass, size: 20),
                   title: const Text('定时关闭', style: titleStyle),
                   subtitle: shutdownTimerService.isActive
                       ? ShutdownPanel(
@@ -449,7 +448,7 @@ class HeaderControlState extends State<HeaderControl>
                       videoDetailCtr.editPlayUrl();
                     },
                     leading: const Icon(
-                      Icons.link,
+                      LucideIcons.link,
                       size: 20,
                     ),
                     title: const Text('播放地址', style: titleStyle),
@@ -460,14 +459,14 @@ class HeaderControlState extends State<HeaderControl>
                       Get.back();
                       videoDetailCtr.queryVideoUrl(fromReset: true);
                     },
-                    leading: const Icon(Icons.refresh_outlined, size: 20),
+                    leading: const Icon(LucideIcons.refreshCw, size: 20),
                     title: const Text('重载视频', style: titleStyle),
                   ),
                 ],
                 PopupListTile<SuperResolutionType>(
                   dense: true,
                   leading: const Icon(
-                    Icons.stay_current_landscape_outlined,
+                    LucideIcons.smartphone,
                     size: 20,
                   ),
                   title: const Text('超分辨率', style: titleStyle),
@@ -492,7 +491,7 @@ class HeaderControlState extends State<HeaderControl>
                     Builder(
                       builder: (context) => ListTile(
                         dense: true,
-                        leading: const Icon(Icons.volume_up, size: 20),
+                        leading: const Icon(LucideIcons.volume2, size: 20),
                         title: const Text('播放器音量'),
                         subtitle: Text(
                           '当前: ${Pref.playerVolume.toStringAsFixed(0)}%',
@@ -508,7 +507,7 @@ class HeaderControlState extends State<HeaderControl>
                   ListTile(
                     dense: true,
                     title: const Text('CDN 设置', style: titleStyle),
-                    leading: const Icon(MdiIcons.cloudPlusOutline, size: 20),
+                    leading: const Icon(LucideIcons.cloudUpload, size: 20),
                     subtitle: Text(
                       '当前：${VideoUtils.cdnService.desc}，无法播放请切换',
                       style: subTitleStyle,
@@ -540,19 +539,19 @@ class HeaderControlState extends State<HeaderControl>
                           tooltip: '向左旋转',
                           onTap: () => videoDetailCtr.rotate = videoDetailCtr
                               .calcRotate(-90),
-                          iconData: Icons.rotate_left,
+                          iconData: LucideIcons.rotateCcw,
                         ),
                         ActionIconItem(
                           tooltip: '向右旋转',
                           onTap: () => videoDetailCtr.rotate = videoDetailCtr
                               .calcRotate(90),
-                          iconData: Icons.rotate_right,
+                          iconData: LucideIcons.rotateCw,
                         ),
                       ],
                       Obx(
                         () => ActionRowLineItem(
                           text: " 左右翻转 ",
-                          iconData: Icons.flip,
+                          iconData: LucideIcons.flipHorizontal2,
                           onTap: plPlayerController.flipX.toggle,
                           selectStatus: plPlayerController.flipX.value,
                         ),
@@ -575,7 +574,7 @@ class HeaderControlState extends State<HeaderControl>
                             final onlyPlayAudio =
                                 plPlayerController.onlyPlayAudio.value;
                             return ActionRowLineItem(
-                              iconData: Icons.headphones,
+                              iconData: LucideIcons.headphones,
                               onTap: () {
                                 plPlayerController.onlyPlayAudio.value =
                                     !onlyPlayAudio;
@@ -599,7 +598,7 @@ class HeaderControlState extends State<HeaderControl>
                       if (PlatformUtils.isMobile)
                         Obx(
                           () => ActionRowLineItem(
-                            iconData: Icons.play_circle_outline,
+                            iconData: LucideIcons.circlePlay,
                             onTap:
                                 plPlayerController.setContinuePlayInBackground,
                             text: " 后台播放 ",
@@ -618,7 +617,7 @@ class HeaderControlState extends State<HeaderControl>
                       Get.back();
                       showSetVideoQa();
                     },
-                    leading: const Icon(Icons.play_circle_outline, size: 20),
+                    leading: const Icon(LucideIcons.circlePlay, size: 20),
                     title: const Text('选择画质', style: titleStyle),
                     subtitle: Text(
                       '当前画质 ${videoDetailCtr.currentVideoQa.value?.desc}',
@@ -632,7 +631,7 @@ class HeaderControlState extends State<HeaderControl>
                         Get.back();
                         showSetAudioQa();
                       },
-                      leading: const Icon(Icons.album_outlined, size: 20),
+                      leading: const Icon(LucideIcons.disc3, size: 20),
                       title: const Text('选择音质', style: titleStyle),
                       subtitle: Text(
                         '当前音质 ${videoDetailCtr.currentAudioQa!.desc}',
@@ -645,7 +644,7 @@ class HeaderControlState extends State<HeaderControl>
                       Get.back();
                       showSetDecodeFormats();
                     },
-                    leading: const Icon(Icons.av_timer_outlined, size: 20),
+                    leading: const Icon(LucideIcons.timer, size: 20),
                     title: const Text('解码格式', style: titleStyle),
                     subtitle: Text(
                       '当前解码格式 ${videoDetailCtr.currentDecodeFormats.description}',
@@ -655,7 +654,7 @@ class HeaderControlState extends State<HeaderControl>
                 ],
                 PopupListTile(
                   dense: true,
-                  leading: const Icon(Icons.repeat, size: 20),
+                  leading: const Icon(LucideIcons.repeat, size: 20),
                   title: const Text('播放顺序', style: titleStyle),
                   titleStyle: theme.textTheme.bodyLarge,
                   value: () {
@@ -694,7 +693,7 @@ class HeaderControlState extends State<HeaderControl>
                     Get.back();
                     showSetSubtitle();
                   },
-                  leading: const Icon(Icons.subtitles_outlined, size: 20),
+                  leading: const Icon(LucideIcons.captions, size: 20),
                   title: const Text('字幕设置', style: titleStyle),
                 ),
                 ListTile(
@@ -728,7 +727,7 @@ class HeaderControlState extends State<HeaderControl>
                       SmartDialog.showToast('加载失败: $e');
                     }
                   },
-                  leading: const Icon(Icons.file_open_outlined, size: 20),
+                  leading: const Icon(LucideIcons.folderOpen, size: 20),
                   title: const Text('加载字幕', style: titleStyle),
                 ),
                 if (!videoDetailCtr.isFileSource &&
@@ -739,14 +738,14 @@ class HeaderControlState extends State<HeaderControl>
                       Get.back();
                       onExportSubtitle();
                     },
-                    leading: const Icon(Icons.download_outlined, size: 20),
+                    leading: const Icon(LucideIcons.download, size: 20),
                     title: const Text('保存字幕', style: titleStyle),
                   ),
                 if (plPlayerController.videoPlayerController case final player?)
                   ListTile(
                     dense: true,
                     title: const Text('播放信息', style: titleStyle),
-                    leading: const Icon(Icons.info_outline, size: 20),
+                    leading: const Icon(LucideIcons.info, size: 20),
                     onTap: () => showPlayerInfo(context, player: player),
                   ),
                 ListTile(
@@ -759,7 +758,7 @@ class HeaderControlState extends State<HeaderControl>
                     Get.back();
                     PageUtils.reportVideo(videoDetailCtr.aid);
                   },
-                  leading: const Icon(Icons.error_outline, size: 20),
+                  leading: const Icon(LucideIcons.circleAlert, size: 20),
                   title: const Text('举报', style: titleStyle),
                 ),
               ],
@@ -906,7 +905,7 @@ class HeaderControlState extends State<HeaderControl>
                         children: [
                           const Text('选择画质', style: titleStyle),
                           Icon(
-                            Icons.info_outline,
+                            LucideIcons.info,
                             size: 16,
                             color: theme.colorScheme.outline,
                           ),
@@ -954,7 +953,7 @@ class HeaderControlState extends State<HeaderControl>
                       title: Text(item.newDesc!),
                       trailing: isCurr
                           ? Icon(
-                              Icons.done,
+                              LucideIcons.check,
                               color: theme.colorScheme.primary,
                             )
                           : Text(
@@ -1036,7 +1035,7 @@ class HeaderControlState extends State<HeaderControl>
                       ),
                       trailing: isCurr
                           ? Icon(
-                              Icons.done,
+                              LucideIcons.check,
                               color: theme.colorScheme.primary,
                             )
                           : null,
@@ -1105,7 +1104,7 @@ class HeaderControlState extends State<HeaderControl>
                             title: Text(format.description),
                             subtitle: Text(item, style: subTitleStyle),
                             trailing: isCurr
-                                ? Icon(Icons.done, color: colorScheme.primary)
+                                ? Icon(LucideIcons.check, color: colorScheme.primary)
                                 : null,
                           );
                         },
@@ -1164,7 +1163,7 @@ class HeaderControlState extends State<HeaderControl>
                             alignment: .middle,
                             child: Icon(
                               size: 14,
-                              MdiIcons.unfoldMoreHorizontal,
+                              LucideIcons.chevronsUpDown,
                               color: secondary,
                             ),
                           ),
@@ -1498,7 +1497,7 @@ class HeaderControlState extends State<HeaderControl>
                   const Text('弹幕列表'),
                   iconButton(
                     onPressed: () => setState(() {}),
-                    icon: const Icon(Icons.refresh),
+                    icon: const Icon(LucideIcons.refreshCw),
                   ),
                 ],
               ),
@@ -1691,7 +1690,7 @@ class HeaderControlState extends State<HeaderControl>
                     tooltip: '返回',
                     style: btnStyle,
                     icon: const Icon(
-                      FontAwesomeIcons.arrowLeft,
+                      LucideIcons.arrowLeft,
                       size: 15,
                       color: Colors.white,
                     ),
@@ -1708,7 +1707,7 @@ class HeaderControlState extends State<HeaderControl>
                       tooltip: '返回主页',
                       style: btnStyle,
                       icon: const Icon(
-                        FontAwesomeIcons.house,
+                        LucideIcons.house,
                         size: 15,
                         color: Colors.white,
                       ),
@@ -1737,12 +1736,12 @@ class HeaderControlState extends State<HeaderControl>
                         icon: isAlwaysOnTop
                             ? const Icon(
                                 size: 19,
-                                Icons.push_pin,
+                                LucideIcons.pin500,
                                 color: Colors.white,
                               )
                             : const Icon(
                                 size: 19,
-                                Icons.push_pin_outlined,
+                                LucideIcons.pin,
                                 color: Colors.white,
                               ),
                       ),
@@ -1759,7 +1758,7 @@ class HeaderControlState extends State<HeaderControl>
                           style: btnStyle,
                           onPressed: videoDetailCtr.toAudioPage,
                           icon: const Icon(
-                            Icons.headphones_outlined,
+                            LucideIcons.headphones,
                             size: 19,
                             color: Colors.white,
                           ),
@@ -1773,7 +1772,7 @@ class HeaderControlState extends State<HeaderControl>
                         style: btnStyle,
                         onPressed: videoDetailCtr.onCast,
                         icon: const Icon(
-                          Icons.cast,
+                          LucideIcons.cast,
                           size: 19,
                           color: Colors.white,
                         ),
@@ -1807,7 +1806,7 @@ class HeaderControlState extends State<HeaderControl>
                               style: btnStyle,
                               onPressed: videoDetailCtr.showSBDetail,
                               icon: const Icon(
-                                MdiIcons.advertisements,
+                                LucideIcons.megaphoneOff,
                                 size: 19,
                                 color: Colors.white,
                               ),
@@ -1824,7 +1823,7 @@ class HeaderControlState extends State<HeaderControl>
                       style: btnStyle,
                       onPressed: videoDetailCtr.showShootDanmakuSheet,
                       icon: const Icon(
-                        Icons.comment_outlined,
+                        LucideIcons.messageCircle,
                         size: 19,
                         color: Colors.white,
                       ),
@@ -1897,7 +1896,7 @@ class HeaderControlState extends State<HeaderControl>
                         }
                       },
                       icon: const Icon(
-                        Icons.picture_in_picture_outlined,
+                        LucideIcons.pictureInPicture2,
                         size: 19,
                         color: Colors.white,
                       ),
@@ -1911,7 +1910,7 @@ class HeaderControlState extends State<HeaderControl>
                     style: btnStyle,
                     onPressed: showSettingSheet,
                     icon: const Icon(
-                      Icons.more_vert_outlined,
+                      LucideIcons.ellipsisVertical,
                       size: 19,
                       color: Colors.white,
                     ),
@@ -1933,10 +1932,10 @@ class HeaderControlState extends State<HeaderControl>
                     () => ActionItem(
                       expand: false,
                       icon: const Icon(
-                        FontAwesomeIcons.thumbsUp,
+                        LucideIcons.thumbsUp,
                         color: Colors.white,
                       ),
-                      selectIcon: const Icon(FontAwesomeIcons.solidThumbsUp),
+                      selectIcon: const Icon(LucideIcons.thumbsUp500),
                       selectStatus: introController.hasLike.value,
                       semanticsLabel: '点赞',
                       animation: introController.tripleAnimation,
@@ -1961,10 +1960,10 @@ class HeaderControlState extends State<HeaderControl>
                       expand: false,
                       animation: introController.tripleAnimation,
                       icon: const Icon(
-                        FontAwesomeIcons.b,
+                        LucideIcons.coins,
                         color: Colors.white,
                       ),
-                      selectIcon: const Icon(FontAwesomeIcons.b),
+                      selectIcon: const Icon(LucideIcons.coins),
                       onTap: introController.actionCoinVideo,
                       selectStatus: introController.hasCoin,
                       semanticsLabel: '投币',
@@ -1979,10 +1978,10 @@ class HeaderControlState extends State<HeaderControl>
                       expand: false,
                       animation: introController.tripleAnimation,
                       icon: const Icon(
-                        FontAwesomeIcons.star,
+                        LucideIcons.star,
                         color: Colors.white,
                       ),
-                      selectIcon: const Icon(FontAwesomeIcons.solidStar),
+                      selectIcon: const Icon(LucideIcons.star500),
                       onTap: () => introController.showFavBottomSheet(context),
                       onLongPress: () => introController.showFavBottomSheet(
                         context,
@@ -2010,7 +2009,7 @@ class HeaderControlState extends State<HeaderControl>
                   child: ActionItem(
                     expand: false,
                     icon: const Icon(
-                      FontAwesomeIcons.shareFromSquare,
+                      LucideIcons.share2,
                       color: Colors.white,
                     ),
                     onTap: () => introController.actionShareVideo(context),

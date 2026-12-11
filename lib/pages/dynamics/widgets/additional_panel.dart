@@ -10,6 +10,7 @@ import 'package:PiliPlus/utils/app_scheme.dart';
 import 'package:PiliPlus/utils/num_utils.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 Widget? addWidget(
   BuildContext context, {
@@ -113,7 +114,7 @@ Widget? addWidget(
                                   alignment: PlaceholderAlignment.middle,
                                   child: Icon(
                                     size: 17,
-                                    Icons.card_giftcard,
+                                    LucideIcons.gift,
                                     color: theme.colorScheme.primary,
                                   ),
                                 ),
@@ -249,7 +250,7 @@ Widget? addWidget(
                                 alignment: PlaceholderAlignment.middle,
                                 child: Icon(
                                   size: 17,
-                                  Icons.card_giftcard,
+                                  LucideIcons.gift,
                                   color: theme.colorScheme.primary,
                                 ),
                               ),
@@ -428,7 +429,7 @@ Widget? addWidget(
                   width: 70,
                   height: 50,
                   child: Icon(
-                    Icons.bar_chart_rounded,
+                    LucideIcons.chartNoAxesColumn,
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
                 ),

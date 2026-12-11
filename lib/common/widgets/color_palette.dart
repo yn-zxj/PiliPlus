@@ -1,5 +1,6 @@
 import 'package:PiliPlus/common/style.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class ColorPalette extends StatelessWidget {
   final ColorScheme colorScheme;
@@ -47,7 +48,7 @@ class ColorPalette extends StatelessWidget {
               shape: BoxShape.circle,
             ),
             child: Icon(
-              Icons.check_rounded,
+              LucideIcons.check,
               color: primary,
               size: 12,
             ),

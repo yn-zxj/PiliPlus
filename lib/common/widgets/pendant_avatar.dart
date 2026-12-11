@@ -8,6 +8,7 @@ import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class PendantAvatar extends StatelessWidget {
   const PendantAvatar(
@@ -122,7 +123,7 @@ class PendantAvatar extends StatelessWidget {
               Icon(
                 size: fontSize + 3,
                 applyTextScaling: true,
-                Icons.equalizer_rounded,
+                LucideIcons.audioLines,
                 color: colorScheme.onSecondaryContainer,
               ),
               Text(
@@ -149,7 +150,7 @@ class PendantAvatar extends StatelessWidget {
         semanticsLabel: badgeType.desc,
       ),
       _ => Icon(
-        Icons.offline_bolt,
+        LucideIcons.badgeCheck,
         color: badgeType.color,
         size: badgeSize,
         semanticLabel: badgeType.desc,

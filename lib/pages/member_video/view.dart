@@ -16,6 +16,7 @@ import 'package:PiliPlus/utils/grid.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class MemberVideo extends StatefulWidget {
   const MemberVideo({
@@ -282,7 +283,7 @@ class _MemberVideoState extends State<MemberVideo>
           style: Style.buttonStyle,
           onPressed: _controller.toViewPlayAll,
           icon: Icon(
-            Icons.play_circle_outline_rounded,
+            LucideIcons.circlePlay,
             size: 16,
             color: theme.colorScheme.secondary,
           ),
@@ -304,7 +305,7 @@ class _MemberVideoState extends State<MemberVideo>
       style: Style.buttonStyle,
       onPressed: _controller.queryBySort,
       icon: Icon(
-        Icons.sort,
+        LucideIcons.arrowDownWideNarrow,
         size: 16,
         color: theme.colorScheme.secondary,
       ),

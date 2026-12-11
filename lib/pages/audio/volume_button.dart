@@ -7,6 +7,7 @@ import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:flutter/rendering.dart' show RenderProxyBox, BoxHitTestResult;
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class VolumeButton extends StatefulWidget {
   const VolumeButton({
@@ -77,10 +78,10 @@ class _VolumeButtonState extends State<VolumeButton> {
               padding: const .all(10.0),
               child: Icon(
                 volume == 0.0
-                    ? Icons.volume_off
+                    ? LucideIcons.volumeX
                     : volume < 0.5
-                    ? Icons.volume_down
-                    : Icons.volume_up,
+                    ? LucideIcons.volume1
+                    : LucideIcons.volume2,
                 color: theme.onSurfaceVariant,
                 size: 22.0,
               ),

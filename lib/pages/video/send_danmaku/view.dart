@@ -17,6 +17,7 @@ import 'package:flutter/services.dart' show LengthLimitingTextInputFormatter;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class SendDanmakuPanel extends CommonTextPubPage {
   // video
@@ -119,7 +120,7 @@ class _SendDanmakuPanelState extends CommonTextPubPageState<SendDanmakuPanel> {
                   margin: const EdgeInsets.all(2),
                   child: Icon(
                     size: 22,
-                    Icons.edit,
+                    LucideIcons.pencil,
                     color: theme.colorScheme.onSecondaryContainer,
                   ),
                 ),
@@ -344,7 +345,7 @@ class _SendDanmakuPanelState extends CommonTextPubPageState<SendDanmakuPanel> {
                 tooltip: '弹幕样式',
                 iconSize: 24,
                 onPressed: () => updatePanelType(isEmoji ? .keyboard : .emoji),
-                icon: const Icon(Icons.text_format),
+                icon: const Icon(LucideIcons.aLargeSmall),
                 iconColor: isEmoji
                     ? theme.colorScheme.primary
                     : theme.colorScheme.onSurfaceVariant,
@@ -364,6 +365,7 @@ class _SendDanmakuPanelState extends CommonTextPubPageState<SendDanmakuPanel> {
               onSubmitted: onSubmitted,
               focusNode: focusNode,
               decoration: InputDecoration(
+                filled: false,
                 hintText: "输入弹幕内容",
                 border: InputBorder.none,
                 hintStyle: TextStyle(
@@ -383,7 +385,7 @@ class _SendDanmakuPanelState extends CommonTextPubPageState<SendDanmakuPanel> {
                       editController.clear();
                       enablePublish.value = false;
                     },
-                    icon: const Icon(Icons.clear),
+                    icon: const Icon(LucideIcons.x),
                   )
                 : const SizedBox.shrink(),
           ),
@@ -396,7 +398,7 @@ class _SendDanmakuPanelState extends CommonTextPubPageState<SendDanmakuPanel> {
                   ? theme.colorScheme.primary
                   : theme.colorScheme.outline,
               onPressed: enablePublish.value ? onPublishThrottle : null,
-              icon: const Icon(Icons.send),
+              icon: const Icon(LucideIcons.sendHorizontal),
             ),
           ),
         ],

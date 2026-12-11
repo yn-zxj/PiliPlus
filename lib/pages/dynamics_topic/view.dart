@@ -29,10 +29,9 @@ import 'package:PiliPlus/utils/utils.dart';
 import 'package:PiliPlus/utils/waterfall.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class DynTopicPage extends StatefulWidget {
   const DynTopicPage({super.key});
@@ -274,8 +273,8 @@ class _DynTopicPageState extends State<DynTopicPage>
                     ),
                     onPressed: _controller.onLike,
                     icon: _controller.isLike.value
-                        ? const Icon(FontAwesomeIcons.solidThumbsUp, size: 13)
-                        : const Icon(FontAwesomeIcons.thumbsUp, size: 13),
+                        ? const Icon(LucideIcons.thumbsUp500, size: 13)
+                        : const Icon(LucideIcons.thumbsUp, size: 13),
                     label: Text(
                       NumUtils.numFormat(response.topicItem!.like),
                       style: const TextStyle(fontSize: 13),
@@ -298,8 +297,8 @@ class _DynTopicPageState extends State<DynTopicPage>
                     ),
                     onPressed: _controller.onFav,
                     icon: _controller.isFav.value
-                        ? const Icon(FontAwesomeIcons.solidStar, size: 13)
-                        : const Icon(FontAwesomeIcons.star, size: 13),
+                        ? const Icon(LucideIcons.star500, size: 13)
+                        : const Icon(LucideIcons.star, size: 13),
                     label: Text(
                       NumUtils.numFormat(response.topicItem!.fav),
                       style: const TextStyle(fontSize: 13),
@@ -318,7 +317,7 @@ class _DynTopicPageState extends State<DynTopicPage>
               '${_controller.topicName} https://m.bilibili.com/topic-detail?topic_id=${_controller.topicId}',
             ),
             // https://www.bilibili.com/v/topic/detail?topic_id=${_controller.topicId}
-            icon: const Icon(MdiIcons.share),
+            icon: const Icon(LucideIcons.share2),
           ),
           PopupMenuButton(
             itemBuilder: (context) {
@@ -413,7 +412,7 @@ class _DynTopicPageState extends State<DynTopicPage>
               mainAxisAlignment: .center,
               children: [
                 Text(item.foldDesc!),
-                const Icon(Icons.keyboard_arrow_right, size: 22),
+                const Icon(LucideIcons.chevronRight, size: 22),
               ],
             ),
           ),

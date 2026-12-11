@@ -13,6 +13,7 @@ import 'package:PiliPlus/utils/extension/theme_ext.dart';
 import 'package:PiliPlus/utils/num_utils.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 const _kMedalAlign = Alignment(-0.7, 0);
 const _kBtnBorderRadius = BorderRadius.all(.circular(4));
@@ -58,7 +59,7 @@ class _FansMedalPageState extends State<FansMedalPage> with MedalSettingMixin {
           IconButton(
             tooltip: '展示设置',
             onPressed: showMedalSettingDialog,
-            icon: const Icon(Icons.settings),
+            icon: const Icon(LucideIcons.settings),
           ),
           const SizedBox(width: 16),
         ],
@@ -319,7 +320,7 @@ class _FansMedalPageState extends State<FansMedalPage> with MedalSettingMixin {
                     Icon(
                       size: 20,
                       color: color,
-                      checked ? Icons.check_box : Icons.check_box_outline_blank,
+                      checked ? LucideIcons.squareCheck : LucideIcons.square,
                     ),
                     Text('已知晓', style: TextStyle(color: color)),
                   ],

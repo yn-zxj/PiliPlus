@@ -33,6 +33,7 @@ import 'package:flutter/services.dart'
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 part 'package:PiliPlus/pages/member_home/widgets/live_item.dart';
 
@@ -160,7 +161,7 @@ class _MemberHomeState extends State<MemberHome>
                         alignment: .middle,
                         child: Icon(
                           size: 18,
-                          Icons.bar_chart_rounded,
+                          LucideIcons.chartNoAxesColumn,
                           color: colorScheme.onSurfaceVariant,
                         ),
                       ),
@@ -207,7 +208,7 @@ class _MemberHomeState extends State<MemberHome>
                       child: Padding(
                         padding: const .only(left: 10),
                         child: Icon(
-                          visible ? Icons.visibility : Icons.visibility_off,
+                          visible ? LucideIcons.eye : LucideIcons.eyeOff,
                           size: 17,
                           color: outline,
                         ),

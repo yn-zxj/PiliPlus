@@ -7,6 +7,7 @@ import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:PiliPlus/utils/theme_utils.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 mixin HeaderMixin<T extends StatefulWidget> on State<T> {
   PlPlayerController get plPlayerController;
@@ -41,7 +42,7 @@ mixin HeaderMixin<T extends StatefulWidget> on State<T> {
   Widget resetBtn(ThemeData theme, Object def, VoidCallback onPressed) {
     return iconButton(
       tooltip: '默认值: $def',
-      icon: const Icon(Icons.refresh),
+      icon: const Icon(LucideIcons.refreshCw),
       onPressed: onPressed,
       iconColor: theme.colorScheme.outline,
       size: 24,

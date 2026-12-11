@@ -13,6 +13,7 @@ import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class BottomControl extends StatefulWidget {
   const BottomControl({
@@ -56,7 +57,7 @@ class _BottomControlState extends State<BottomControl> with HeaderMixin {
               height: 30,
               tooltip: '刷新',
               icon: const Icon(
-                Icons.refresh,
+                LucideIcons.refreshCw,
                 size: 18,
                 color: Colors.white,
               ),
@@ -68,7 +69,7 @@ class _BottomControlState extends State<BottomControl> with HeaderMixin {
               tooltip: '屏蔽',
               icon: const Icon(
                 size: 18,
-                Icons.block,
+                LucideIcons.ban,
                 color: Colors.white,
               ),
               onTap: () {
@@ -207,12 +208,12 @@ class _BottomControlState extends State<BottomControl> with HeaderMixin {
                 tooltip: isFullScreen ? '退出全屏' : '全屏',
                 icon: isFullScreen
                     ? const Icon(
-                        Icons.fullscreen_exit,
+                        LucideIcons.minimize,
                         size: 24,
                         color: Colors.white,
                       )
                     : const Icon(
-                        Icons.fullscreen,
+                        LucideIcons.maximize,
                         size: 24,
                         color: Colors.white,
                       ),

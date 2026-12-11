@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 Future<bool> showConfirmDialog({
   required BuildContext context,
@@ -49,7 +50,7 @@ Widget _statusItem({
         style: const TextStyle(fontSize: 14),
       ),
     ),
-    trailing: !enabled ? const Icon(size: 22, Icons.check) : null,
+    trailing: !enabled ? const Icon(size: 22, LucideIcons.check) : null,
     onTap: onTap,
   );
 }

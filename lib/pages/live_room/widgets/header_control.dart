@@ -19,10 +19,9 @@ import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:PiliPlus/utils/storage.dart';
 import 'package:PiliPlus/utils/storage_key.dart';
 import 'package:collection/collection.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class LiveHeaderControl extends StatefulWidget {
   const LiveHeaderControl({
@@ -118,7 +117,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
             ComBtn(
               height: btnHeight,
               tooltip: '返回',
-              icon: const Icon(FontAwesomeIcons.arrowLeft, size: 15),
+              icon: const Icon(LucideIcons.arrowLeft, size: 15),
               onTap: () {
                 if (plPlayerController.isDesktopPip) {
                   plPlayerController.exitDesktopPip();
@@ -139,12 +138,12 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
                 icon: isAlwaysOnTop
                     ? const Icon(
                         size: 18,
-                        Icons.push_pin,
+                        LucideIcons.pin500,
                         color: Colors.white,
                       )
                     : const Icon(
                         size: 18,
-                        Icons.push_pin_outlined,
+                        LucideIcons.pin,
                         color: Colors.white,
                       ),
                 onTap: () => plPlayerController.setAlwaysOnTop(!isAlwaysOnTop),
@@ -156,7 +155,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
               tooltip: '发弹幕',
               icon: const Icon(
                 size: 18,
-                Icons.comment_outlined,
+                LucideIcons.messageCircle,
                 color: Colors.white,
               ),
               onTap: widget.onSendDanmaku,
@@ -176,7 +175,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
               },
               icon: const Icon(
                 size: 18,
-                Icons.picture_in_picture_outlined,
+                LucideIcons.pictureInPicture2,
                 color: Colors.white,
               ),
             ),
@@ -191,12 +190,12 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
               icon: plPlayerController.onlyPlayAudio.value
                   ? const Icon(
                       size: 18,
-                      MdiIcons.musicCircle,
+                      LucideIcons.disc3,
                       color: Colors.white,
                     )
                   : const Icon(
                       size: 18,
-                      MdiIcons.musicCircleOutline,
+                      LucideIcons.disc3,
                       color: Colors.white,
                     ),
             ),
@@ -212,12 +211,12 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
                 icon: continuePlayInBackground
                     ? const Icon(
                         size: 18,
-                        Icons.play_circle,
+                        LucideIcons.circlePlay,
                         color: Colors.white,
                       )
                     : const Icon(
                         size: 18,
-                        Icons.play_circle_outline,
+                        LucideIcons.circlePlay,
                         color: Colors.white,
                       ),
               );
@@ -232,7 +231,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
             ),
             icon: const Icon(
               size: 18,
-              Icons.schedule,
+              LucideIcons.clock,
               color: Colors.white,
             ),
           ),
@@ -250,7 +249,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
                     child: const Row(
                       spacing: 8,
                       children: [
-                        Icon(Icons.alt_route, size: 17),
+                        Icon(LucideIcons.gitFork, size: 17),
                         Text('切换路线', style: TextStyle(fontSize: 14)),
                       ],
                     ),
@@ -260,7 +259,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
                     child: const Row(
                       spacing: 8,
                       children: [
-                        Icon(Icons.info_outline, size: 17),
+                        Icon(LucideIcons.info, size: 17),
                         Text('播放信息', style: TextStyle(fontSize: 14)),
                       ],
                     ),
@@ -275,7 +274,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
                       child: Row(
                         spacing: 8,
                         children: [
-                          const Icon(Icons.volume_up, size: 17),
+                          const Icon(LucideIcons.volume2, size: 17),
                           Text(
                             '播放器音量: ${player.getProperty('volume').subLength(3)}%',
                             style: const TextStyle(fontSize: 14),

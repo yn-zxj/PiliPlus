@@ -12,6 +12,7 @@ import 'package:PiliPlus/pages/fav/pgc/widget/item.dart';
 import 'package:PiliPlus/utils/grid.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class FavPgcChildPage extends StatefulWidget {
   const FavPgcChildPage({
@@ -85,7 +86,7 @@ class _FavPgcChildPageState extends State<FavPgcChildPage>
                   size: 32,
                   tooltip: '取消',
                   context: context,
-                  icon: const Icon(Icons.clear),
+                  icon: const Icon(LucideIcons.x),
                   onPressed: _favPgcController.onDisable,
                 ),
                 const SizedBox(width: 12),

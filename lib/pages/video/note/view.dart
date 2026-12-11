@@ -16,6 +16,7 @@ import 'package:PiliPlus/utils/bili_utils.dart';
 import 'package:PiliPlus/utils/extension/theme_ext.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class NoteListPage extends CommonSlidePage {
   const NoteListPage({
@@ -84,7 +85,7 @@ class _NoteListPageState extends State<NoteListPage>
                   ),
                   IconButton(
                     tooltip: '关闭',
-                    icon: const Icon(Icons.close, size: 20),
+                    icon: const Icon(LucideIcons.x, size: 20),
                     onPressed: Get.back,
                   ),
                   const SizedBox(width: 2),

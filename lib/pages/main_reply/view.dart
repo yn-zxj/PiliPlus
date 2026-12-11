@@ -21,6 +21,7 @@ import 'package:PiliPlus/utils/utils.dart';
 import 'package:easy_debounce/easy_throttle.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class MainReplyPage extends StatefulWidget {
   const MainReplyPage({super.key});
@@ -105,7 +106,7 @@ class _MainReplyPageState extends State<MainReplyPage>
               } catch (_) {}
             },
             tooltip: '评论',
-            child: const Icon(Icons.reply),
+            child: const Icon(LucideIcons.reply),
           ),
         ),
       ),
@@ -176,7 +177,7 @@ class _MainReplyPageState extends State<MainReplyPage>
             TextButton.icon(
               style: Style.buttonStyle,
               onPressed: controller.queryBySort,
-              icon: Icon(Icons.sort, size: 16, color: secondary),
+              icon: Icon(LucideIcons.arrowDownWideNarrow, size: 16, color: secondary),
               label: Obx(
                 () => Text(
                   controller.sortType.value.descShort,

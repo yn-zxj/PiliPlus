@@ -9,6 +9,7 @@ import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:protobuf/protobuf.dart' show PbMap;
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 typedef MsgFeedTopItem = ({
   bool enabled,
@@ -36,25 +37,25 @@ class WhisperController extends CommonWhisperController<SessionMainReply> {
     msgFeedTopItems = [
       const (
         name: "回复我的",
-        icon: Icons.message_outlined,
+        icon: LucideIcons.messageCircle,
         route: "/replyMe",
         enabled: true,
       ),
       const (
         name: "@我",
-        icon: Icons.alternate_email_outlined,
+        icon: LucideIcons.atSign,
         route: "/atMe",
         enabled: true,
       ),
       (
         name: "收到的赞",
-        icon: Icons.favorite_border_outlined,
+        icon: LucideIcons.heart,
         route: "/likeMe",
         enabled: !disableLikeMsg,
       ),
       const (
         name: "系统通知",
-        icon: Icons.notifications_none_outlined,
+        icon: LucideIcons.bell,
         route: "/sysMsg",
         enabled: true,
       ),

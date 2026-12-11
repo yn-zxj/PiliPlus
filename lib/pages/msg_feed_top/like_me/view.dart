@@ -20,6 +20,7 @@ import 'package:PiliPlus/utils/date_utils.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart' hide ListTile;
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class LikeMePage extends StatefulWidget {
   const LikeMePage({super.key});
@@ -46,7 +47,7 @@ class _LikeMePageState extends State<LikeMePage> {
             ),
             icon: Icon(
               size: 20,
-              Icons.settings,
+              LucideIcons.settings,
               color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.8),
             ),
           ),
@@ -337,7 +338,7 @@ class _LikeMePageState extends State<LikeMePage> {
             if (item.item?.image?.isNotEmpty == true) const SizedBox(width: 4),
             Icon(
               size: 18,
-              Icons.notifications_off,
+              LucideIcons.bellOff,
               color: theme.colorScheme.outline,
             ),
           ],

@@ -16,6 +16,7 @@ import 'package:PiliPlus/utils/extension/scroll_controller_ext.dart';
 import 'package:PiliPlus/utils/grid.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class HistoryPage extends StatefulWidget {
   const HistoryPage({super.key, this.type});
@@ -162,7 +163,7 @@ class _HistoryPageState extends State<HistoryPage>
       IconButton(
         tooltip: '搜索',
         onPressed: () => Get.toNamed('/historySearch'),
-        icon: const Icon(Icons.search_outlined),
+        icon: const Icon(LucideIcons.search),
       ),
       PopupMenuButton(
         itemBuilder: (_) => [
@@ -256,7 +257,7 @@ class _HistoryPageState extends State<HistoryPage>
                       WidgetSpan(
                         alignment: PlaceholderAlignment.middle,
                         child: Icon(
-                          Icons.info_outline,
+                          LucideIcons.info,
                           size: 18,
                           color: theme.onSecondaryContainer,
                         ),

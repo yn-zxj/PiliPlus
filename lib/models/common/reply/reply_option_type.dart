@@ -1,5 +1,5 @@
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 enum ReplyOptionType {
   allow('允许评论'),
@@ -11,8 +11,8 @@ enum ReplyOptionType {
   const ReplyOptionType(this.title);
 
   IconData get iconData => switch (this) {
-    ReplyOptionType.allow => MdiIcons.commentTextOutline,
-    ReplyOptionType.close => MdiIcons.commentOffOutline,
-    ReplyOptionType.choose => MdiIcons.commentProcessingOutline,
+    ReplyOptionType.allow => LucideIcons.messageSquareText,
+    ReplyOptionType.close => LucideIcons.messageCircleOff,
+    ReplyOptionType.choose => LucideIcons.messageCircleMore,
   };
 }

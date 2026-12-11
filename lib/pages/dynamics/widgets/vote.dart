@@ -20,6 +20,7 @@ import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:collection/collection.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class VotePanel extends StatefulWidget {
   final VoteInfo voteInfo;
@@ -221,7 +222,7 @@ class _VotePanelState extends State<VotePanel> {
                     Icon(
                       size: 18,
                       color: theme.colorScheme.outline.withValues(alpha: .7),
-                      Icons.keyboard_arrow_right,
+                      LucideIcons.chevronRight,
                     ),
                   ],
                 ),
@@ -368,7 +369,7 @@ class _VotePanelState extends State<VotePanel> {
                           child: selected
                               ? Icon(
                                   size: 15,
-                                  Icons.check_rounded,
+                                  LucideIcons.check,
                                   color: colorScheme.onPrimaryContainer,
                                 )
                               : null,
@@ -511,7 +512,7 @@ class PercentageChip extends StatelessWidget {
                       ),
                       if (selected)
                         Icon(
-                          Icons.check_circle,
+                          LucideIcons.circleCheck,
                           size: 12,
                           color: colorScheme.onPrimaryContainer,
                         ),

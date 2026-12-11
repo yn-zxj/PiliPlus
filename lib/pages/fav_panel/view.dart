@@ -7,6 +7,7 @@ import 'package:PiliPlus/utils/feed_back.dart';
 import 'package:PiliPlus/utils/num_utils.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class FavPanel extends StatefulWidget {
   const FavPanel({
@@ -84,16 +85,16 @@ class _FavPanelState extends State<FavPanel> {
                     leading: BiliUtils.isPublicFav(item.attr)
                         ? isFull
                               ? Icon(
-                                  Icons.folder_outlined,
+                                  LucideIcons.folder,
                                   color: colorScheme.outline,
                                 )
-                              : const Icon(Icons.folder_outlined)
+                              : const Icon(LucideIcons.folder)
                         : isFull
                         ? Icon(
-                            Icons.lock_outline,
+                            LucideIcons.lock,
                             color: colorScheme.outline,
                           )
-                        : const Icon(Icons.lock_outline),
+                        : const Icon(LucideIcons.lock),
                     minLeadingWidth: 0,
                     title: Text(item.title),
                     subtitle: Text(
@@ -106,7 +107,7 @@ class _FavPanelState extends State<FavPanel> {
                             child: Icon(
                               size: 21.6,
                               color: colorScheme.outline,
-                              Icons.indeterminate_check_box_outlined,
+                              LucideIcons.squareMinus,
                             ),
                           )
                         : Transform.scale(
@@ -142,7 +143,7 @@ class _FavPanelState extends State<FavPanel> {
           leading: IconButton(
             tooltip: '关闭',
             onPressed: Get.back,
-            icon: const Icon(Icons.close_outlined),
+            icon: const Icon(LucideIcons.x),
           ),
           title: const Text('添加到收藏夹'),
           actions: [
@@ -158,7 +159,7 @@ class _FavPanelState extends State<FavPanel> {
                   setState(() {});
                 }
               }),
-              icon: Icon(Icons.add, color: colorScheme.primary),
+              icon: Icon(LucideIcons.plus, color: colorScheme.primary),
               label: const Text('新建收藏夹'),
               style: const ButtonStyle(
                 visualDensity: .compact,

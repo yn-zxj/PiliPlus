@@ -23,6 +23,7 @@ import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class MyReply extends StatefulWidget {
   const MyReply({super.key});
@@ -70,23 +71,23 @@ class _MyReplyState extends State<MyReply> with DynMixin {
                   setState(() {});
                 },
               ),
-              icon: const Icon(Icons.clear_all),
+              icon: const Icon(LucideIcons.listX),
             ),
             IconButton(
               tooltip: 'Refresh',
               onPressed: () => setState(_initReply),
-              icon: const Icon(Icons.refresh),
+              icon: const Icon(LucideIcons.refreshCw),
             ),
           ],
           IconButton(
             tooltip: '导出',
             onPressed: _showExportDialog,
-            icon: const Icon(Icons.file_upload_outlined),
+            icon: const Icon(LucideIcons.upload),
           ),
           IconButton(
             tooltip: '导入',
             onPressed: _showImportDialog,
-            icon: const Icon(Icons.file_download_outlined),
+            icon: const Icon(LucideIcons.download),
           ),
           const SizedBox(width: 6),
         ],

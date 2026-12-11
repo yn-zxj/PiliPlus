@@ -12,6 +12,7 @@ import 'package:PiliPlus/utils/extension/scroll_controller_ext.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class FavPage extends StatefulWidget {
   const FavPage({super.key});
@@ -73,7 +74,7 @@ class _FavPageState extends State<FavPage> with SingleTickerProviderStateMixin {
                         }
                       },
                     ),
-                    icon: const Icon(Icons.add),
+                    icon: const Icon(LucideIcons.plus),
                     tooltip: '新建收藏夹',
                   )
                 : const SizedBox.shrink(),
@@ -92,7 +93,7 @@ class _FavPageState extends State<FavPage> with SingleTickerProviderStateMixin {
                         );
                       }
                     },
-                    icon: const Icon(Icons.sort),
+                    icon: const Icon(LucideIcons.arrowDownWideNarrow),
                     tooltip: '收藏夹排序',
                   )
                 : const SizedBox.shrink(),
@@ -119,7 +120,7 @@ class _FavPageState extends State<FavPage> with SingleTickerProviderStateMixin {
                         } catch (_) {}
                       }
                     },
-                    icon: const Icon(Icons.search_outlined),
+                    icon: const Icon(LucideIcons.search),
                     tooltip: '搜索',
                   )
                 : const SizedBox.shrink(),

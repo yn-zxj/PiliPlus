@@ -12,6 +12,7 @@ import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:hive_ce/hive.dart';
 import 'package:material_ui/material_ui.dart' hide ListTile;
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class PlaySpeedPage extends StatefulWidget {
   const PlaySpeedPage({super.key});
@@ -30,7 +31,7 @@ class _PlaySpeedPageState extends State<PlaySpeedPage> {
       id: 1,
       title: '设置为默认倍速',
       icon: const Icon(
-        Icons.speed,
+        LucideIcons.gauge,
         size: 21,
       ),
     ),
@@ -38,7 +39,7 @@ class _PlaySpeedPageState extends State<PlaySpeedPage> {
       id: 2,
       title: '设置为默认长按倍速',
       icon: const Icon(
-        Icons.speed_sharp,
+        LucideIcons.gauge,
         size: 21,
       ),
     ),
@@ -46,7 +47,7 @@ class _PlaySpeedPageState extends State<PlaySpeedPage> {
       id: -1,
       title: '删除该项',
       icon: const Icon(
-        Icons.delete_outline,
+        LucideIcons.trash2,
         size: 21,
       ),
     ),

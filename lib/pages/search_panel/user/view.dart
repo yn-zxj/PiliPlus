@@ -9,6 +9,7 @@ import 'package:PiliPlus/utils/grid.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart'
     hide SliverGridDelegateWithMaxCrossAxisExtent;
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class SearchUserPanel extends CommonSearchPanel {
   const SearchUserPanel({
@@ -79,7 +80,7 @@ class _SearchUserPanelState
                 ),
                 onPressed: () => controller.onShowFilterDialog(context),
                 icon: Icon(
-                  Icons.filter_list_outlined,
+                  LucideIcons.listFilter,
                   size: 18,
                   color: colorScheme.primary,
                 ),

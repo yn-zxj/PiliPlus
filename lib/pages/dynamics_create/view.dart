@@ -35,6 +35,7 @@ import 'package:flutter/services.dart' show LengthLimitingTextInputFormatter;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart' hide showTimePicker;
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class CreateDynPanel extends CommonRichTextPubPage {
   const CreateDynPanel({
@@ -208,7 +209,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
                           iconButton(
                             size: 22,
                             iconSize: 16,
-                            icon: const Icon(Icons.clear),
+                            icon: const Icon(LucideIcons.x),
                             bgColor: theme.colorScheme.onInverseSurface,
                             iconColor: theme.colorScheme.onSurfaceVariant,
                             onPressed: () => _topic.value = null,
@@ -307,7 +308,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
                   }),
                   child: const SizedBox.square(
                     dimension: 100,
-                    child: Icon(Icons.add, size: 35),
+                    child: Icon(LucideIcons.plus, size: 35),
                   ),
                 ),
               ),
@@ -339,7 +340,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
               ),
               onPressed: Get.back,
               icon: Icon(
-                Icons.arrow_back_outlined,
+                LucideIcons.arrowLeft,
                 size: 18,
                 color: theme.colorScheme.onSecondaryContainer,
               ),
@@ -391,7 +392,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
             children: [
               Icon(
                 size: 19,
-                index == 0 ? Icons.visibility : Icons.visibility_off,
+                index == 0 ? LucideIcons.eye : LucideIcons.eyeOff,
               ),
               const SizedBox(width: 4),
               Text(index == 0 ? '所有人可见' : '仅自己可见'),
@@ -406,7 +407,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
           children: [
             Icon(
               size: 19,
-              _isPrivate.value ? Icons.visibility_off : Icons.visibility,
+              _isPrivate.value ? LucideIcons.eyeOff : LucideIcons.eye,
               color: color,
             ),
             const SizedBox(width: 4),
@@ -420,7 +421,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
             ),
             Icon(
               size: 20,
-              Icons.keyboard_arrow_right,
+              LucideIcons.chevronRight,
               color: color,
             ),
           ],
@@ -476,7 +477,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
             ),
             Icon(
               size: 20,
-              Icons.keyboard_arrow_right,
+              LucideIcons.chevronRight,
               color: color,
             ),
           ],
@@ -555,7 +556,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
           ),
           onPressed: () => _publishTime.value = null,
           label: Text(DateFormatUtils.longFormatD.format(_publishTime.value!)),
-          icon: const Icon(Icons.clear, size: 20),
+          icon: const Icon(LucideIcons.x, size: 20),
           iconAlignment: IconAlignment.end,
         );
 
@@ -573,7 +574,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
         // if (kDebugMode)
         //   ToolbarIconButton(
         //     onPressed: editController.clear,
-        //     icon: const Icon(Icons.clear, size: 22),
+        //     icon: const Icon(LucideIcons.x, size: 22),
         //     selected: false,
         //   ),
       ],
@@ -691,7 +692,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
         }
       }
     },
-    icon: const Icon(Icons.bar_chart_rounded, size: 24),
+    icon: const Icon(LucideIcons.chartNoAxesColumn, size: 24),
     tooltip: '投票',
     selected: false,
   );
@@ -848,7 +849,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
               child: iconButton(
                 size: 30,
                 iconSize: 18,
-                icon: const Icon(Icons.clear),
+                icon: const Icon(LucideIcons.x),
                 onPressed: () => _reserveCard.value = null,
                 iconColor: theme.colorScheme.onSurfaceVariant,
               ),

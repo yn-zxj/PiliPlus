@@ -9,13 +9,14 @@ import 'package:PiliPlus/utils/login_utils.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart' hide StatefulBuilder;
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 List<SettingsModel> get privacySettings => [
   NormalModel(
     onTap: (context, setState) => Get.toNamed('/blackListPage'),
     title: '黑名单管理',
     subtitle: '已拉黑用户',
-    leading: const Icon(Icons.block),
+    leading: const Icon(LucideIcons.ban),
   ),
   const NormalModel(
     title: 'buvid设置',
@@ -42,7 +43,7 @@ List<SettingsModel> get privacySettings => [
         ),
       );
     },
-    leading: const Icon(Icons.flag_outlined),
+    leading: const Icon(LucideIcons.flag),
     title: '了解账号模式',
     subtitle: '查看各个账号模式作用的API列表',
   ),
@@ -112,7 +113,7 @@ void _showBuvidDialog(BuildContext context, VoidCallback setState) {
                               i.$2.text = LoginUtils.generateBuvid(),
                           iconSize: 24,
                           tooltip: '随机',
-                          icon: const Icon(Icons.casino_outlined),
+                          icon: const Icon(LucideIcons.dices),
                         ),
                       ),
                       inputFormatters: filter,

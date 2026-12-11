@@ -6,6 +6,7 @@ import 'package:PiliPlus/utils/storage.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class BarSetPage extends StatefulWidget {
   const BarSetPage({super.key});
@@ -97,7 +98,7 @@ class _BarSetPageState extends State<BarSetPage> with ReorderMixin {
                   setState(() {});
                 },
                 title: Text(e.first.label),
-                secondary: const Icon(Icons.drag_indicator_rounded),
+                secondary: const Icon(LucideIcons.gripVertical),
               ),
             )
             .toList(),

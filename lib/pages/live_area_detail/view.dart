@@ -10,8 +10,8 @@ import 'package:PiliPlus/pages/live_area_detail/child/view.dart';
 import 'package:PiliPlus/pages/live_area_detail/controller.dart';
 import 'package:PiliPlus/pages/live_search/view.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class LiveAreaDetailPage extends StatefulWidget {
   const LiveAreaDetailPage({
@@ -50,7 +50,7 @@ class _LiveAreaDetailPageState extends State<LiveAreaDetailPage> {
         actions: [
           IconButton(
             onPressed: () => Get.to(const LiveSearchPage()),
-            icon: const Icon(Icons.search),
+            icon: const Icon(LucideIcons.search),
           ),
           const SizedBox(width: 16),
         ],
@@ -106,8 +106,8 @@ class _LiveAreaDetailPageState extends State<LiveAreaDetailPage> {
                         tooltip:
                             '切换${_controller.showFirstFrame ? '封面' : '首帧'}',
                         icon: _controller.showFirstFrame
-                            ? const Icon(MdiIcons.alphaFBox)
-                            : const Icon(MdiIcons.image),
+                            ? const Icon(LucideIcons.square)
+                            : const Icon(LucideIcons.image),
                         onPressed: () {
                           _controller.showFirstFrame =
                               !_controller.showFirstFrame;
@@ -117,7 +117,7 @@ class _LiveAreaDetailPageState extends State<LiveAreaDetailPage> {
                       iconButton(
                         iconSize: 20,
                         tooltip: '显示菜单',
-                        icon: const Icon(Icons.menu),
+                        icon: const Icon(LucideIcons.menu),
                         onPressed: () =>
                             _showTags(context, theme, bottom, response),
                       ),
@@ -211,7 +211,7 @@ class _LiveAreaDetailPageState extends State<LiveAreaDetailPage> {
                   actions: [
                     IconButton(
                       onPressed: Get.back,
-                      icon: const Icon(Icons.clear),
+                      icon: const Icon(LucideIcons.x),
                     ),
                     const SizedBox(width: 12),
                   ],

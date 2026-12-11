@@ -12,6 +12,7 @@ import 'package:PiliPlus/utils/duration_utils.dart';
 import 'package:PiliPlus/utils/scroll_offset_helper.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class ViewPointsPage extends CommonSlidePage {
   const ViewPointsPage({
@@ -99,7 +100,7 @@ class _ViewPointsPageState extends State<ViewPointsPage>
             iconButton(
               context: context,
               size: 30,
-              icon: const Icon(Icons.clear),
+              icon: const Icon(LucideIcons.x),
               tooltip: '关闭',
               onPressed: Get.back,
             ),

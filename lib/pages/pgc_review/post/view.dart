@@ -5,6 +5,7 @@ import 'package:PiliPlus/utils/accounts.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class PgcReviewPostPanel extends StatefulWidget {
   const PgcReviewPostPanel({
@@ -69,7 +70,7 @@ class _PgcReviewPostPanelState extends State<PgcReviewPostPanel> {
             title: Text(widget.name),
             actions: [
               IconButton(
-                icon: const Icon(Icons.clear, size: 20),
+                icon: const Icon(LucideIcons.x, size: 20),
                 onPressed: Get.back,
               ),
               const SizedBox(width: 2),
@@ -169,8 +170,8 @@ class _PgcReviewPostPanelState extends State<PgcReviewPostPanel> {
                       Icon(
                         size: 22,
                         shareFeed
-                            ? Icons.check_box_outlined
-                            : Icons.check_box_outline_blank_outlined,
+                            ? LucideIcons.squareCheck
+                            : LucideIcons.square,
                         color: color,
                       ),
                       Text(' 分享到动态', style: TextStyle(color: color)),

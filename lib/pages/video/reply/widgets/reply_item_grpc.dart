@@ -60,6 +60,7 @@ import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:protobuf/protobuf.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 part 'package:PiliPlus/common/widgets/context_menu/reply_menu_helper.dart';
 
@@ -305,7 +306,7 @@ Widget _replyTranslateButton({
         spacing: 3,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.translate, size: 16, color: color),
+          Icon(LucideIcons.languages, size: 16, color: color),
           Text(label, style: textStyle.copyWith(color: color)),
         ],
       ),
@@ -818,7 +819,7 @@ class ReplyItemGrpc extends StatelessWidget {
             label: '回复',
             textStyle: textStyle,
             icon: Icon(
-              Icons.reply,
+              LucideIcons.reply,
               size: 18,
               color: colorScheme.outline.withValues(alpha: 0.8),
             ),
@@ -1387,7 +1388,7 @@ class ReplyItemGrpc extends StatelessWidget {
               }
             },
             minLeadingWidth: 0,
-            leading: Icon(Icons.delete_outlined, color: errorColor, size: 19),
+            leading: Icon(LucideIcons.trash2, color: errorColor, size: 19),
             title: Text('删除', style: style.copyWith(color: errorColor)),
           ),
         if (ownerMid.isZero)
@@ -1400,7 +1401,7 @@ class ReplyItemGrpc extends StatelessWidget {
               return;
             },
             minLeadingWidth: 0,
-            leading: Icon(Icons.error_outline, color: errorColor, size: 19),
+            leading: Icon(LucideIcons.circleAlert, color: errorColor, size: 19),
             title: Text(
               '屏蔽',
               style: TextStyle(fontSize: 14, color: errorColor),
@@ -1439,7 +1440,7 @@ class ReplyItemGrpc extends StatelessWidget {
               );
             },
             minLeadingWidth: 0,
-            leading: Icon(Icons.error_outline, color: errorColor, size: 19),
+            leading: Icon(LucideIcons.circleAlert, color: errorColor, size: 19),
             title: Text('举报', style: style.copyWith(color: errorColor)),
           ),
         if (replyLevel == 1 && !isSubReply && ownerMid == upMid)
@@ -1449,7 +1450,7 @@ class ReplyItemGrpc extends StatelessWidget {
               onToggleTop?.call(item);
             },
             minLeadingWidth: 0,
-            leading: const Icon(Icons.vertical_align_top, size: 19),
+            leading: const Icon(LucideIcons.arrowUpToLine, size: 19),
             title: Text(
               '${replyItem.replyControl.isUpTop ? '取消' : ''}置顶',
               style: style,
@@ -1461,7 +1462,7 @@ class ReplyItemGrpc extends StatelessWidget {
             Utils.copyText(message);
           },
           minLeadingWidth: 0,
-          leading: const Icon(Icons.copy_all_outlined, size: 19),
+          leading: const Icon(LucideIcons.copy, size: 19),
           title: Text('复制全部', style: style),
         ),
         ListTile(
@@ -1470,7 +1471,7 @@ class ReplyItemGrpc extends StatelessWidget {
             showReplyCopyDialog(context, message, item.content.emotes);
           },
           minLeadingWidth: 0,
-          leading: const Icon(Icons.copy_outlined, size: 19),
+          leading: const Icon(LucideIcons.copy, size: 19),
           title: Text('自由复制', style: style),
         ),
         ListTile(
@@ -1479,7 +1480,7 @@ class ReplyItemGrpc extends StatelessWidget {
             SavePanel.toSavePanel(upMid: upMid, item: item);
           },
           minLeadingWidth: 0,
-          leading: const Icon(Icons.save_alt, size: 19),
+          leading: const Icon(LucideIcons.download, size: 19),
           title: Text('保存评论', style: style),
         ),
         if (getReplyChain != null && item.id != item.root)
@@ -1489,7 +1490,7 @@ class ReplyItemGrpc extends StatelessWidget {
               SavePanel.toSavePanel(upMid: upMid, item: getReplyChain!());
             },
             minLeadingWidth: 0,
-            leading: const Icon(Icons.save_alt, size: 19),
+            leading: const Icon(LucideIcons.download, size: 19),
             title: Text('保存评论链', style: style),
           ),
         if (kDebugMode || item.mid == ownerMid)

@@ -23,6 +23,7 @@ import 'package:PiliPlus/pages/pgc_index/widgets/pgc_card_v_pgc_index.dart';
 import 'package:PiliPlus/utils/grid.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class PgcPage extends StatefulWidget {
   const PgcPage({
@@ -370,7 +371,7 @@ class _PgcPageState extends State<PgcPage> with AutomaticKeepAliveClientMixin {
             ..followEnd = false
             ..queryPgcFollow(),
           icon: const Icon(
-            Icons.refresh,
+            LucideIcons.refreshCw,
             size: 20,
           ),
         ),

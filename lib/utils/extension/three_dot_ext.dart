@@ -6,36 +6,36 @@ import 'package:PiliPlus/pages/contact/view.dart';
 import 'package:PiliPlus/pages/whisper_settings/view.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 extension ThreeDotItemTypeExt on ThreeDotItemType {
   Icon get icon => switch (this) {
     ThreeDotItemType.THREE_DOT_ITEM_TYPE_MSG_SETTING => const Icon(
-      Icons.settings,
+      LucideIcons.settings,
       size: 20,
     ),
     ThreeDotItemType.THREE_DOT_ITEM_TYPE_READ_ALL => const Icon(
-      Icons.cleaning_services,
+      LucideIcons.sparkles,
       size: 20,
     ),
     ThreeDotItemType.THREE_DOT_ITEM_TYPE_CLEAR_LIST => const Icon(
-      Icons.delete_forever_outlined,
+      LucideIcons.trash2,
       size: 20,
     ),
     ThreeDotItemType.THREE_DOT_ITEM_TYPE_UP_HELPER => const Icon(
-      Icons.live_tv,
+      LucideIcons.tv,
       size: 20,
     ),
     ThreeDotItemType.THREE_DOT_ITEM_TYPE_CONTACTS => const Icon(
-      Icons.account_box_outlined,
+      LucideIcons.squareUserRound,
       size: 20,
     ),
     ThreeDotItemType.THREE_DOT_ITEM_TYPE_FANS_GROUP_HELPER => const Icon(
-      Icons.notifications_none,
+      LucideIcons.bell,
       size: 20,
     ),
-    _ => const Icon(MdiIcons.circleMedium, size: 20),
+    _ => const Icon(LucideIcons.dot, size: 20),
   };
 
   void action({

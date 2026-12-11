@@ -14,14 +14,14 @@ import 'package:PiliPlus/utils/extension/num_ext.dart';
 import 'package:PiliPlus/utils/image_utils.dart';
 import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:cached_network_image_ce/cached_network_image.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 Widget noneWidget(ThemeData theme, String? tips) => Row(
   spacing: 5,
   children: [
     Icon(
-      Icons.error,
+      LucideIcons.circleAlert,
       size: 18,
       color: theme.colorScheme.outline,
     ),
@@ -52,7 +52,7 @@ Widget module(
       return Row(
         spacing: 4,
         children: [
-          const Icon(FontAwesomeIcons.ghost, size: 14),
+          const Icon(LucideIcons.ghost, size: 14),
           Text(major!.none!.tips!),
         ],
       );

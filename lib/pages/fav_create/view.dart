@@ -19,6 +19,7 @@ import 'package:get/get.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class CreateFavPage extends StatefulWidget {
   const CreateFavPage({super.key});
@@ -259,7 +260,7 @@ class _CreateFavPageState extends State<CreateFavPage> {
                           ),
                         ),
                       Icon(
-                        Icons.keyboard_arrow_right,
+                        LucideIcons.chevronRight,
                         color: theme.colorScheme.outline,
                       ),
                     ],

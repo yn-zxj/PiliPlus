@@ -8,6 +8,7 @@ import 'package:PiliPlus/utils/bili_utils.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class FollowTagSortPage extends StatefulWidget {
   const FollowTagSortPage({super.key, required this.controller});
@@ -102,10 +103,10 @@ class _FollowTagSortPageState extends State<FollowTagSortPage>
       textColor: enabled ? null : scheme.outline,
       key: ValueKey(item.tagid),
       leading: enabled
-          ? const Icon(Icons.group_outlined)
+          ? const Icon(LucideIcons.usersRound)
           : Icon(
               size: 23,
-              Icons.lock_outline,
+              LucideIcons.lock,
               color: scheme.outline,
             ),
       minLeadingWidth: 0,

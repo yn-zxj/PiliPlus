@@ -26,6 +26,7 @@ import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:super_sliver_list/super_sliver_list.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class VideoReplyReplyPanel extends CommonSlidePage {
   const VideoReplyReplyPanel({
@@ -75,7 +76,7 @@ class VideoReplyReplyPanel extends CommonSlidePage {
               onPressed: uri == null
                   ? null
                   : () => PiliScheme.routePush(uri, businessId: type),
-              icon: const Icon(Icons.open_in_browser),
+              icon: const Icon(LucideIcons.externalLink),
             ),
           ],
         ),
@@ -166,7 +167,7 @@ class _VideoReplyReplyPanelState extends State<VideoReplyReplyPanel>
                         Text(isDialogue ? '对话列表' : '评论详情'),
                         IconButton(
                           tooltip: '关闭',
-                          icon: const Icon(Icons.close, size: 20),
+                          icon: const Icon(LucideIcons.x, size: 20),
                           onPressed: Get.back,
                         ),
                       ],
@@ -297,7 +298,7 @@ class _VideoReplyReplyPanelState extends State<VideoReplyReplyPanel>
                 }
               },
               icon: const Icon(
-                Icons.view_comfortable_outlined,
+                LucideIcons.layoutGrid,
                 size: 22,
               ),
               color: colorScheme.outline,
@@ -317,7 +318,7 @@ class _VideoReplyReplyPanelState extends State<VideoReplyReplyPanel>
             TextButton.icon(
               style: Style.buttonStyle,
               onPressed: controller.queryBySort,
-              icon: Icon(Icons.sort, size: 16, color: colorScheme.secondary),
+              icon: Icon(LucideIcons.arrowDownWideNarrow, size: 16, color: colorScheme.secondary),
               label: Obx(
                 () => Text(
                   controller.sortType.value.label,

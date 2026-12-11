@@ -19,6 +19,7 @@ import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class DynRepostItem extends StatelessWidget {
   const DynRepostItem({
@@ -235,7 +236,7 @@ List<InlineSpan> _parseSummary(
                     alignment: .middle,
                     child: Icon(
                       size: 20,
-                      Icons.bar_chart_rounded,
+                      LucideIcons.chartNoAxesColumn,
                       color: colorScheme.primary,
                     ),
                   ),
@@ -259,7 +260,7 @@ List<InlineSpan> _parseSummary(
                     WidgetSpan(
                       alignment: .middle,
                       child: Icon(
-                        Icons.link,
+                        LucideIcons.link,
                         size: 20,
                         color: colorScheme.primary,
                       ),
@@ -271,7 +272,7 @@ List<InlineSpan> _parseSummary(
                     WidgetSpan(
                       alignment: .middle,
                       child: Icon(
-                        Icons.play_circle_outline_outlined,
+                        LucideIcons.circlePlay,
                         size: 16,
                         color: colorScheme.primary,
                       ),

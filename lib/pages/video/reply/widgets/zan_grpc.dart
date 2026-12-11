@@ -6,8 +6,8 @@ import 'package:PiliPlus/utils/feed_back.dart';
 import 'package:PiliPlus/utils/num_utils.dart';
 import 'package:fixnum/fixnum.dart' as $fixnum;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class ZanButtonGrpc extends StatelessWidget {
   const ZanButtonGrpc({
@@ -137,8 +137,8 @@ class ZanButtonGrpc extends StatelessWidget {
                 : _toastNotLogin,
             child: Icon(
               isDislike
-                  ? FontAwesomeIcons.solidThumbsDown
-                  : FontAwesomeIcons.thumbsDown,
+                  ? LucideIcons.thumbsDown500
+                  : LucideIcons.thumbsDown,
               size: 16,
               color: isDislike ? primary : outline,
               semanticLabel: isDislike ? '已踩' : '点踩',
@@ -157,8 +157,8 @@ class ZanButtonGrpc extends StatelessWidget {
               children: [
                 Icon(
                   isLike
-                      ? FontAwesomeIcons.solidThumbsUp
-                      : FontAwesomeIcons.thumbsUp,
+                      ? LucideIcons.thumbsUp500
+                      : LucideIcons.thumbsUp,
                   size: 16,
                   color: isLike ? primary : outline,
                   semanticLabel: isLike ? '已赞' : '点赞',

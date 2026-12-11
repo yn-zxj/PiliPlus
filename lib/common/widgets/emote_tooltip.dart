@@ -5,6 +5,7 @@ import 'package:PiliPlus/utils/extension/theme_ext.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 bool enableEmoteTooltip = Pref.enableEmoteTooltip;
 
@@ -49,7 +50,7 @@ Widget emoteTooltipBuilder({
                       ? [
                           WidgetSpan(
                             child: Icon(
-                              Icons.keyboard_arrow_right,
+                              LucideIcons.chevronRight,
                               size: 14,
                               color: colorScheme.outline,
                             ),

@@ -9,6 +9,7 @@ import 'package:PiliPlus/utils/utils.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class SubItem extends StatelessWidget {
   final SubItemModel item;
@@ -122,7 +123,7 @@ class SubItem extends StatelessWidget {
                 foregroundColor: theme.colorScheme.outline,
                 padding: EdgeInsets.zero,
               ),
-              icon: const Icon(Icons.delete_outline, size: 18),
+              icon: const Icon(LucideIcons.trash2, size: 18),
             ),
           ),
         ],

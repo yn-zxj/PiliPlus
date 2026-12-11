@@ -12,6 +12,7 @@ import 'package:PiliPlus/models_new/live/live_emote/emoticon.dart';
 import 'package:PiliPlus/pages/live_emote/controller.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class LiveEmotePanel extends StatefulWidget {
   final int roomId;
@@ -164,7 +165,7 @@ class _LiveEmotePanelState extends State<LiveEmotePanel>
   Widget _errorWidget([String? errMsg]) => Center(
     child: TextButton.icon(
       onPressed: _emotePanelController.onReload,
-      icon: const Icon(Icons.refresh),
+      icon: const Icon(LucideIcons.refreshCw),
       label: Text(errMsg ?? '没有数据'),
     ),
   );

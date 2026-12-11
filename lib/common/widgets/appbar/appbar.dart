@@ -1,6 +1,7 @@
 import 'package:PiliPlus/pages/common/multi_select/base.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class MultiSelectAppBarWidget extends StatelessWidget
     implements PreferredSizeWidget {
@@ -27,7 +28,7 @@ class MultiSelectAppBarWidget extends StatelessWidget
         leading: IconButton(
           tooltip: '取消',
           onPressed: ctr.handleSelect,
-          icon: const Icon(Icons.close_outlined),
+          icon: const Icon(LucideIcons.x),
         ),
         title: Obx(() => Text('已选: ${ctr.checkedCount}')),
         actions: [

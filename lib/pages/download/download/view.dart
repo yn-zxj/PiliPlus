@@ -22,6 +22,7 @@ import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart'
     hide SliverGridDelegateWithMaxCrossAxisExtent;
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class DownloadPage extends StatefulWidget {
   const DownloadPage({super.key});
@@ -184,7 +185,7 @@ class _DownloadPageState extends State<DownloadPage>
                     if (!mounted) return;
                     Get.to(DownloadSearchPage(progress: _progress));
                   },
-                  icon: const Icon(Icons.search),
+                  icon: const Icon(LucideIcons.search),
                 ),
                 IconButton(
                   tooltip: '多选',
@@ -195,7 +196,7 @@ class _DownloadPageState extends State<DownloadPage>
                       _controller.enableMultiSelect.value = true;
                     }
                   },
-                  icon: const Icon(Icons.edit_note),
+                  icon: const Icon(LucideIcons.notebookPen),
                 ),
                 const SizedBox(width: 6),
               ],

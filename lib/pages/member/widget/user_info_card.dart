@@ -44,6 +44,7 @@ import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class UserInfoCard extends StatelessWidget {
   const UserInfoCard({
@@ -286,12 +287,12 @@ class UserInfoCard extends StatelessWidget {
                   ),
                   child: card.officialVerify?.type == 0
                       ? const Icon(
-                          Icons.offline_bolt,
+                          LucideIcons.badgeCheck,
                           color: BiliColors.yellow,
                           size: 18,
                         )
                       : const Icon(
-                          Icons.offline_bolt,
+                          LucideIcons.badgeCheck,
                           color: Colors.lightBlueAccent,
                           size: 18,
                         ),
@@ -413,7 +414,7 @@ class UserInfoCard extends StatelessWidget {
             WidgetSpan(
               alignment: .middle,
               child: Icon(
-                Icons.info,
+                LucideIcons.info,
                 size: 17,
                 color: isLight
                     ? colorScheme.onErrorContainer
@@ -480,7 +481,7 @@ class UserInfoCard extends StatelessWidget {
                   );
                 }
               },
-              icon: const Icon(Icons.mail_outline, size: 21),
+              icon: const Icon(LucideIcons.mail, size: 21),
               style: ButtonStyle(
                 side: WidgetStatePropertyAll(
                   BorderSide(
@@ -514,7 +515,7 @@ class UserInfoCard extends StatelessWidget {
                       WidgetSpan(
                         alignment: .middle,
                         child: Icon(
-                          Icons.block,
+                          LucideIcons.ban,
                           size: 16,
                           color: colorScheme.outline,
                         ),
@@ -524,7 +525,7 @@ class UserInfoCard extends StatelessWidget {
                       WidgetSpan(
                         alignment: .middle,
                         child: Icon(
-                          Icons.sort,
+                          LucideIcons.arrowDownWideNarrow,
                           size: 16,
                           color: colorScheme.outline,
                         ),
@@ -806,7 +807,7 @@ class UserInfoCard extends StatelessWidget {
           if (prInfo.url?.isNotEmpty ?? false) ...[
             const SizedBox(width: 10),
             Icon(
-              Icons.keyboard_arrow_right,
+              LucideIcons.chevronRight,
               color: textColor,
             ),
           ],
@@ -900,7 +901,7 @@ class UserInfoCard extends StatelessWidget {
             ),
           ),
           Icon(
-            Icons.keyboard_arrow_right,
+            LucideIcons.chevronRight,
             size: 20,
             color: colorScheme.outline,
           ),
@@ -987,7 +988,7 @@ class UserInfoCard extends StatelessWidget {
             style: TextStyle(fontSize: 13, color: colorScheme.outline),
           ),
           Icon(
-            Icons.keyboard_arrow_right,
+            LucideIcons.chevronRight,
             size: 20,
             color: colorScheme.outline,
           ),

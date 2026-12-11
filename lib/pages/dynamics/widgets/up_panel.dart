@@ -11,6 +11,7 @@ import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class UpPanel extends StatefulWidget {
   const UpPanel({
@@ -71,8 +72,8 @@ class _UpPanelState extends State<UpPanel> {
                         alignment: .middle,
                         child: Icon(
                           controller.showLiveUp
-                              ? Icons.expand_less
-                              : Icons.expand_more,
+                              ? LucideIcons.chevronUp
+                              : LucideIcons.chevronDown,
                           size: 12,
                           color: theme.colorScheme.primary,
                         ),
@@ -82,8 +83,8 @@ class _UpPanelState extends State<UpPanel> {
                         alignment: .middle,
                         child: Icon(
                           controller.showLiveUp
-                              ? Icons.keyboard_arrow_right
-                              : Icons.keyboard_arrow_left,
+                              ? LucideIcons.chevronRight
+                              : LucideIcons.chevronLeft,
                           color: theme.colorScheme.primary,
                           size: 14,
                         ),

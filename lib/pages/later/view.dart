@@ -14,8 +14,8 @@ import 'package:PiliPlus/utils/extension/get_ext.dart';
 import 'package:PiliPlus/utils/extension/scroll_controller_ext.dart';
 import 'package:PiliPlus/utils/request_utils.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class LaterPage extends StatefulWidget {
   const LaterPage({super.key});
@@ -103,7 +103,7 @@ class _LaterPageState extends State<LaterPage>
                               }
                             },
                             label: const Text('播放全部'),
-                            icon: const Icon(Icons.playlist_play),
+                            icon: const Icon(LucideIcons.listVideo),
                           ),
                         ),
                       )
@@ -209,7 +209,7 @@ class _LaterPageState extends State<LaterPage>
                 },
               );
             },
-            icon: const Icon(Icons.search),
+            icon: const Icon(LucideIcons.search),
           ),
           Builder(
             key: _sortKey,
@@ -238,7 +238,7 @@ class _LaterPageState extends State<LaterPage>
                           alignment: .middle,
                           child: Icon(
                             size: 14,
-                            MdiIcons.unfoldMoreHorizontal,
+                            LucideIcons.chevronsUpDown,
                             color: color,
                           ),
                         ),
@@ -279,7 +279,7 @@ class _LaterPageState extends State<LaterPage>
                       alignment: .middle,
                       child: Icon(
                         size: 14,
-                        MdiIcons.unfoldMoreHorizontal,
+                        LucideIcons.chevronsUpDown,
                         color: color,
                       ),
                     ),

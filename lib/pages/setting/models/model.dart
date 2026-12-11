@@ -9,6 +9,7 @@ import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart' hide PopupMenuItemSelected;
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 @immutable
 sealed class SettingsModel {
@@ -214,7 +215,7 @@ SettingsModel getBanWordModel({
 }) {
   String banWord = GStorage.setting.get(key, defaultValue: '');
   return NormalModel(
-    leading: const Icon(Icons.filter_alt_outlined),
+    leading: const Icon(LucideIcons.funnel),
     title: title,
     getSubtitle: () {
       final subtitle = banWord.isEmpty ? "点击添加" : banWord;
@@ -286,7 +287,7 @@ SettingsModel getVideoFilterSelectModel({
   int value = GStorage.setting.get(key, defaultValue: defaultValue);
   return NormalModel(
     title: '$title${isFilter ? '过滤' : ''}',
-    leading: const Icon(Icons.timelapse_outlined),
+    leading: const Icon(LucideIcons.clock),
     subtitle: subtitle,
     getSubtitle: subtitle == null
         ? () {

@@ -1,6 +1,7 @@
 import 'dart:convert' show jsonDecode;
 import 'dart:io' show Platform;
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:PiliPlus/http/browser_ua.dart';
 import 'package:PiliPlus/main.dart';
 import 'package:PiliPlus/plugin/linux_webview.dart';
@@ -155,7 +156,7 @@ class _GeetestWebviewDialogState extends State<GeetestWebviewDialog> {
           left: 8,
           top: 8,
           child: IconButton(
-            icon: const Icon(Icons.close),
+            icon: const Icon(LucideIcons.x),
             onPressed: Get.back,
             tooltip: '关闭',
           ),

@@ -14,8 +14,8 @@ import 'package:PiliPlus/pages/search/widgets/search_text.dart';
 import 'package:PiliPlus/utils/extension/iterable_ext.dart';
 import 'package:flutter_sortable_wrap/sortable_wrap.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class LiveAreaPage extends StatefulWidget {
   const LiveAreaPage({super.key});
@@ -282,8 +282,8 @@ class _LiveAreaPageState extends State<LiveAreaPage> {
                       size: 17,
                       iconSize: 13,
                       icon: isFav
-                          ? const Icon(MdiIcons.check)
-                          : const Icon(MdiIcons.plus),
+                          ? const Icon(LucideIcons.check)
+                          : const Icon(LucideIcons.plus),
                       bgColor: isFav
                           ? theme.colorScheme.onInverseSurface
                           : theme.colorScheme.secondaryContainer,
@@ -348,7 +348,7 @@ class _LiveAreaPageState extends State<LiveAreaPage> {
               return iconButton(
                 size: 16,
                 iconSize: 12,
-                icon: const Icon(Icons.horizontal_rule),
+                icon: const Icon(LucideIcons.minus),
                 bgColor: isDark
                     ? theme.colorScheme.error
                     : theme.colorScheme.errorContainer,

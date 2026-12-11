@@ -10,6 +10,7 @@ import 'package:PiliPlus/pages/member_favorite/widget/item.dart';
 import 'package:PiliPlus/utils/grid.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class MemberFavorite extends StatefulWidget {
   const MemberFavorite({
@@ -136,8 +137,8 @@ class _MemberFavoriteState extends State<MemberFavorite>
                             alignment: .middle,
                             child: Icon(
                               _controller.isExpand(isFav)
-                                  ? Icons.expand_less
-                                  : Icons.expand_more,
+                                  ? LucideIcons.chevronUp
+                                  : LucideIcons.chevronDown,
                               color: theme.colorScheme.outline,
                             ),
                           ),

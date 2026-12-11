@@ -10,6 +10,7 @@ import 'package:PiliPlus/pages/fav/pgc/pgc_layout.dart';
 import 'package:PiliPlus/utils/grid.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class FavNoteChildPage extends StatefulWidget {
   const FavNoteChildPage({super.key, required this.isPublish});
@@ -78,7 +79,7 @@ class _FavNoteChildPageState extends State<FavNoteChildPage>
                   size: 32,
                   tooltip: '取消',
                   context: context,
-                  icon: const Icon(Icons.clear),
+                  icon: const Icon(LucideIcons.x),
                   onPressed: _favNoteController.onDisable,
                 ),
                 const SizedBox(width: 12),

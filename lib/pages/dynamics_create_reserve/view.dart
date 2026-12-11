@@ -199,6 +199,7 @@ class _CreateReservePageState extends State<CreateReservePage> {
             initialValue: initialValue,
             onChanged: onChanged,
             decoration: InputDecoration(
+              filled: false,
               isDense: true,
               border: InputBorder.none,
               contentPadding: EdgeInsets.zero,

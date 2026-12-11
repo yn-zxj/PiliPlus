@@ -34,14 +34,14 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart' hide RefreshIndicator;
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 List<SettingsModel> get extraSettings => [
   if (PlatformUtils.isDesktop) ...[
     SwitchModel(
       title: '退出时最小化',
-      leading: const Icon(Icons.exit_to_app),
+      leading: const Icon(LucideIcons.logOut),
       setKey: SettingBoxKey.minimizeOnExit,
       defaultVal: true,
       onChanged: (value) => WindowController.instance.minimizeOnExit = value,
@@ -49,14 +49,14 @@ List<SettingsModel> get extraSettings => [
     NormalModel(
       title: '缓存路径',
       getSubtitle: () => downloadPath,
-      leading: const Icon(Icons.storage),
+      leading: const Icon(LucideIcons.hardDrive),
       onTap: _showDownPathDialog,
     ),
   ] else if (Platform.isAndroid)
     SwitchModel(
       title: '允许三方APP访问私有存储',
       subtitle: '允许三方APP（例如MT管理器）通过访问外部存储的方式访问私有存储下的文件',
-      leading: const Icon(Icons.storage),
+      leading: const Icon(LucideIcons.hardDrive),
       setKey: SettingBoxKey.enableDocProvider,
       defaultVal: Pref.enableDocProvider,
       onChanged: AndroidHelper.updateDocProvider,
@@ -75,7 +75,7 @@ List<SettingsModel> get extraSettings => [
   ),
   PopupModel<SkipType>(
     title: '番剧片头/片尾跳过类型',
-    leading: const Icon(MdiIcons.debugStepOver),
+    leading: const Icon(LucideIcons.redo2),
     value: () => Pref.pgcSkipType,
     items: SkipType.values,
     onSelected: (value, setState) => GStorage.setting
@@ -85,13 +85,13 @@ List<SettingsModel> get extraSettings => [
   const SwitchModel(
     title: '禁用 SSL 证书验证',
     subtitle: '谨慎开启，禁用容易受到中间人攻击',
-    leading: Icon(Icons.security),
+    leading: Icon(LucideIcons.shieldCheck),
     needReboot: true,
     setKey: SettingBoxKey.badCertificateCallback,
   ),
   const SwitchModel(
     title: '使用外部浏览器打开链接',
-    leading: Icon(Icons.open_in_browser),
+    leading: Icon(LucideIcons.externalLink),
     setKey: SettingBoxKey.openInBrowser,
     defaultVal: false,
   ),
@@ -99,11 +99,11 @@ List<SettingsModel> get extraSettings => [
     title: '横向滑动阈值',
     getSubtitle: () => '当前:「${Pref.touchSlopH}」，系统默认值: $deviceTouchSlop',
     onTap: _showTouchSlopDialog,
-    leading: const Icon(Icons.pan_tool_alt_outlined),
+    leading: const Icon(LucideIcons.hand),
   ),
   NormalModel(
     title: '刷新指示器高度',
-    leading: const Icon(Icons.height),
+    leading: const Icon(LucideIcons.moveVertical),
     getSubtitle: () =>
         '当前指示器高度: ${Pref.refreshDisplacement}, 刷新滑动距离: $refreshDragExtent',
     onTap: _showRefreshDialog,
@@ -111,27 +111,27 @@ List<SettingsModel> get extraSettings => [
   const SwitchModel(
     title: '显示热门推荐',
     subtitle: '热门页面显示每周必看等推荐内容入口',
-    leading: Icon(Icons.local_fire_department_outlined),
+    leading: Icon(LucideIcons.flame),
     setKey: SettingBoxKey.showHotRcmd,
     defaultVal: false,
     needReboot: true,
   ),
   const SwitchModel(
     title: '搜索建议',
-    leading: Icon(Icons.search),
+    leading: Icon(LucideIcons.search),
     setKey: SettingBoxKey.searchSuggestion,
     defaultVal: true,
   ),
   const SwitchModel(
     title: '记录搜索历史',
-    leading: Icon(Icons.history),
+    leading: Icon(LucideIcons.history),
     setKey: SettingBoxKey.recordSearchHistory,
     defaultVal: true,
   ),
   SwitchModel(
     title: '预览 Live Photo',
     subtitle: '开启则以视频形式预览 Live Photo，否则预览静态图片',
-    leading: const Icon(Icons.image_outlined),
+    leading: const Icon(LucideIcons.image),
     setKey: SettingBoxKey.enableLivePhoto,
     defaultVal: true,
     onChanged: (value) => ImageModel.enableLivePhoto = value,
@@ -145,7 +145,7 @@ List<SettingsModel> get extraSettings => [
   ),
   const SwitchModel(
     title: '展示追番时间表',
-    leading: Icon(MdiIcons.chartTimelineVariantShimmer),
+    leading: Icon(LucideIcons.chartSpline),
     setKey: SettingBoxKey.showPgcTimeline,
     defaultVal: true,
     needReboot: true,
@@ -153,14 +153,14 @@ List<SettingsModel> get extraSettings => [
   SwitchModel(
     title: '静默下载图片',
     subtitle: '不显示下载 Loading 弹窗',
-    leading: const Icon(Icons.download_for_offline_outlined),
+    leading: const Icon(LucideIcons.circleArrowDown),
     setKey: SettingBoxKey.silentDownImg,
     defaultVal: false,
     onChanged: (value) => ImageUtils.silentDownImg = value,
   ),
   SwitchModel(
     title: '长按/右键显示图片菜单',
-    leading: const Icon(Icons.menu),
+    leading: const Icon(LucideIcons.menu),
     setKey: SettingBoxKey.enableImgMenu,
     defaultVal: false,
     onChanged: (value) => ImageGridView.enableImgMenu = value,
@@ -171,28 +171,28 @@ List<SettingsModel> get extraSettings => [
       enableFeedback = value;
       feedBack();
     },
-    leading: const Icon(Icons.vibration_outlined),
+    leading: const Icon(LucideIcons.vibrate),
     title: '震动反馈',
     subtitle: '请确定手机设置中已开启震动反馈',
   ),
   const SwitchModel(
     title: '大家都在搜',
     subtitle: '是否展示「大家都在搜」',
-    leading: Icon(Icons.data_thresholding_outlined),
+    leading: Icon(LucideIcons.activity),
     setKey: SettingBoxKey.enableHotKey,
     defaultVal: true,
   ),
   const SwitchModel(
     title: '搜索发现',
     subtitle: '是否展示「搜索发现」',
-    leading: Icon(Icons.search_outlined),
+    leading: Icon(LucideIcons.search),
     setKey: SettingBoxKey.enableSearchRcmd,
     defaultVal: true,
   ),
   SwitchModel(
     title: '搜索默认词',
     subtitle: '是否展示搜索框默认词',
-    leading: const Icon(Icons.whatshot_outlined),
+    leading: const Icon(LucideIcons.flame),
     setKey: SettingBoxKey.enableSearchWord,
     defaultVal: false,
     onChanged: (val) {
@@ -209,7 +209,7 @@ List<SettingsModel> get extraSettings => [
   const SwitchModel(
     title: '快速收藏',
     subtitle: '点击设置默认收藏夹\n点按收藏至默认，长按选择文件夹',
-    leading: Icon(Icons.bookmark_add_outlined),
+    leading: Icon(LucideIcons.bookmarkPlus),
     setKey: SettingBoxKey.enableQuickFav,
     onTap: _showFavDialog,
     defaultVal: false,
@@ -217,20 +217,20 @@ List<SettingsModel> get extraSettings => [
   const SwitchModel(
     title: '启用AI总结',
     subtitle: '视频详情页开启AI总结',
-    leading: Icon(Icons.engineering_outlined),
+    leading: Icon(LucideIcons.wrench),
     setKey: SettingBoxKey.enableAi,
     defaultVal: false,
   ),
   const SwitchModel(
     title: '消息页禁用"收到的赞"功能',
     subtitle: '禁止打开入口，降低网络社交依赖',
-    leading: Icon(Icons.beach_access_outlined),
+    leading: Icon(LucideIcons.umbrella),
     setKey: SettingBoxKey.disableLikeMsg,
     defaultVal: false,
   ),
   const SwitchModel(
     title: '启用HTTP/2',
-    leading: Icon(Icons.swap_horizontal_circle_outlined),
+    leading: Icon(LucideIcons.arrowLeftRight),
     setKey: SettingBoxKey.enableHttp2,
     defaultVal: false,
     needReboot: true,
@@ -238,20 +238,20 @@ List<SettingsModel> get extraSettings => [
   const NormalModel(
     title: '连接重试次数',
     subtitle: '为0时禁用',
-    leading: Icon(Icons.repeat),
+    leading: Icon(LucideIcons.repeat),
     onTap: _showReplyCountDialog,
   ),
   const NormalModel(
     title: '连接重试间隔',
     subtitle: '实际间隔 = 间隔 * 第x次重试',
-    leading: Icon(Icons.more_time_outlined),
+    leading: Icon(LucideIcons.clockPlus),
     onTap: _showReplyDelayDialog,
   ),
   const SplitModel(
     normalModel: NormalModel.split(
       title: '设置代理',
       subtitle: '设置代理 host:port',
-      leading: Icon(Icons.airplane_ticket_outlined),
+      leading: Icon(LucideIcons.ticket),
     ),
     switchModel: SwitchModel.split(
       defaultVal: false,
@@ -262,13 +262,13 @@ List<SettingsModel> get extraSettings => [
   NormalModel(
     title: '最大缓存大小',
     getSubtitle: () => '当前最大缓存大小: 「${Pref.maxCacheSize.formatSize}」',
-    leading: const Icon(Icons.delete_outlined),
+    leading: const Icon(LucideIcons.trash2),
     onTap: _showCacheDialog,
   ),
   SwitchModel(
     title: '检查更新',
     subtitle: '每次启动时检查是否需要更新',
-    leading: const Icon(Icons.system_update_alt),
+    leading: const Icon(LucideIcons.arrowDownToLine),
     setKey: SettingBoxKey.autoUpdate,
     defaultVal: true,
     onChanged: (val) {

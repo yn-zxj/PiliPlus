@@ -35,6 +35,7 @@ import 'package:get/get.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 abstract class CommonRichTextPubPage
     extends CommonPublishPage<List<RichTextItem>> {
@@ -165,7 +166,7 @@ abstract class CommonRichTextPubPageState<T extends CommonRichTextPubPage>
             top: 34,
             right: 5,
             child: iconButton(
-              icon: const Icon(Icons.edit),
+              icon: const Icon(LucideIcons.pencil),
               onPressed: () => onCropImage(index, image),
               size: 24,
               iconSize: 14,
@@ -176,7 +177,7 @@ abstract class CommonRichTextPubPageState<T extends CommonRichTextPubPage>
           top: 5,
           right: 5,
           child: iconButton(
-            icon: const Icon(Icons.clear),
+            icon: const Icon(LucideIcons.x),
             onPressed: onClear,
             size: 24,
             iconSize: 14,
@@ -472,8 +473,8 @@ abstract class CommonRichTextPubPageState<T extends CommonRichTextPubPage>
         tooltip: isEmoji ? '输入' : '表情',
         onPressed: () => updatePanelType(isEmoji ? .keyboard : .emoji),
         icon: isEmoji
-            ? const Icon(Icons.keyboard, size: 22)
-            : const Icon(Icons.emoji_emotions, size: 22),
+            ? const Icon(LucideIcons.keyboard, size: 22)
+            : const Icon(LucideIcons.smile500, size: 22),
         selected: isEmoji,
       );
     },
@@ -481,7 +482,7 @@ abstract class CommonRichTextPubPageState<T extends CommonRichTextPubPage>
 
   Widget get atBtn => ToolbarIconButton(
     onPressed: () => onMention(true),
-    icon: const Icon(Icons.alternate_email, size: 22),
+    icon: const Icon(LucideIcons.atSign, size: 22),
     tooltip: '@',
     selected: false,
   );
@@ -493,8 +494,8 @@ abstract class CommonRichTextPubPageState<T extends CommonRichTextPubPage>
         tooltip: isMore ? '输入' : '更多',
         onPressed: () => updatePanelType(isMore ? .keyboard : .more),
         icon: isMore
-            ? const Icon(Icons.keyboard, size: 22)
-            : const Icon(Icons.add_circle_outline, size: 22),
+            ? const Icon(LucideIcons.keyboard, size: 22)
+            : const Icon(LucideIcons.circlePlus, size: 22),
         selected: isMore,
       );
     },

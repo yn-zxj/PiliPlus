@@ -9,6 +9,7 @@ import 'package:PiliPlus/pages/common/multi_select/base.dart';
 import 'package:PiliPlus/pages/common/search/common_search_controller.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 abstract class CommonSearchPageState<S extends StatefulWidget, R, T>
     extends State<S> {
@@ -60,7 +61,7 @@ abstract class CommonSearchPageState<S extends StatefulWidget, R, T>
         IconButton(
           tooltip: '搜索',
           onPressed: controller.onRefresh,
-          icon: const Icon(Icons.search_outlined, size: 22),
+          icon: const Icon(LucideIcons.search, size: 22),
         ),
         ...?extraActions,
         const SizedBox(width: 10),
@@ -72,12 +73,13 @@ abstract class CommonSearchPageState<S extends StatefulWidget, R, T>
         textInputAction: TextInputAction.search,
         textAlignVertical: TextAlignVertical.center,
         decoration: InputDecoration(
+          filled: false,
           hintText: '搜索',
           visualDensity: .standard,
           border: InputBorder.none,
           suffixIcon: IconButton(
             tooltip: '清空',
-            icon: const Icon(Icons.clear, size: 22),
+            icon: const Icon(LucideIcons.x, size: 22),
             onPressed: () => controller
               ..loadingState.value = LoadingState.loading()
               ..onClear()

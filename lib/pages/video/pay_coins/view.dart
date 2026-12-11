@@ -15,6 +15,7 @@ import 'package:PiliPlus/utils/storage_key.dart';
 import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 typedef OnPayCoin = Function(int coin, bool coinWithLike);
 
@@ -437,8 +438,8 @@ class _PayCoinsPageState extends State<PayCoinsPage>
                         Obx(
                           () => Icon(
                             _coinWithLike.value
-                                ? Icons.check_box_outlined
-                                : Icons.check_box_outline_blank,
+                                ? LucideIcons.squareCheck
+                                : LucideIcons.square,
                             size: 20,
                             color: Colors.white,
                           ),

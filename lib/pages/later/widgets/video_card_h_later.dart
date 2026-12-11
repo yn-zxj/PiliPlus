@@ -11,6 +11,7 @@ import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 // 视频卡片 - 水平布局
 class VideoCardHLater extends StatelessWidget {
@@ -170,7 +171,7 @@ class VideoCardHLater extends StatelessWidget {
             child: iconButton(
               tooltip: '移除',
               onPressed: () => ctr.toViewDel(context, index, videoItem.aid!),
-              icon: const Icon(Icons.clear),
+              icon: const Icon(LucideIcons.x),
               iconColor: theme.colorScheme.outline,
             ),
           ),

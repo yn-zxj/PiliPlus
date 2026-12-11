@@ -1,6 +1,6 @@
 import 'package:PiliPlus/pages/common/page_order/page_order_mixin.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 mixin PageOrderBtnMixin<S extends StatefulWidget, R, T> on State<S> {
   PageOrderMixin<R, T> get controller;
@@ -8,8 +8,8 @@ mixin PageOrderBtnMixin<S extends StatefulWidget, R, T> on State<S> {
   Widget get pageOrderBtn => Builder(
     builder: (context) => PopupMenuButton<bool>(
       icon: controller.pageDesc
-          ? const Icon(MdiIcons.sortNumericDescending)
-          : const Icon(MdiIcons.sortNumericAscending),
+          ? const Icon(LucideIcons.arrowDown10)
+          : const Icon(LucideIcons.arrowUp01),
       initialValue: controller.pageDesc,
       tooltip: '页码顺序',
       onSelected: (value) {

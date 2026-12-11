@@ -46,6 +46,7 @@ import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class UgcIntroController extends CommonIntroController with ReloadMixin {
   late final RxBool expand;
@@ -356,7 +357,7 @@ class UgcIntroController extends CommonIntroController with ReloadMixin {
             trailing: playedTimePos.isNotEmpty
                 ? iconButton(
                     tooltip: '精确分享',
-                    icon: const Icon(Icons.timer_outlined),
+                    icon: const Icon(LucideIcons.timer),
                     onPressed: () {
                       Get.back();
                       Utils.copyText('$videoUrl$playedTimePos');

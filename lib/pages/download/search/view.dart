@@ -11,6 +11,7 @@ import 'package:PiliPlus/utils/grid.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart'
     hide SliverGridDelegateWithMaxCrossAxisExtent;
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class DownloadSearchPage extends StatefulWidget {
   const DownloadSearchPage({
@@ -58,7 +59,7 @@ class _DownloadSearchPageState
           controller.enableMultiSelect.value = true;
         }
       },
-      icon: const Icon(Icons.edit_note),
+      icon: const Icon(LucideIcons.notebookPen),
     ),
   ];
 

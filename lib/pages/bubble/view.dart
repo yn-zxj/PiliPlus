@@ -15,6 +15,7 @@ import 'package:collection/collection.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart'
     hide ListTile, SliverGridDelegateWithMaxCrossAxisExtent;
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class BubblePage extends StatefulWidget {
   const BubblePage({super.key, this.categoryId});
@@ -113,14 +114,14 @@ class _BubblePageState extends State<BubblePage>
                               style: const TextStyle(fontSize: 14),
                             ),
                             trailing: isSelected
-                                ? const Icon(size: 22, Icons.check)
+                                ? const Icon(size: 22, LucideIcons.check)
                                 : null,
                           );
                         },
                       ).toList(),
                     ),
                   ),
-                  icon: const Icon(Icons.sort, size: 20),
+                  icon: const Icon(LucideIcons.arrowDownWideNarrow, size: 20),
                   label: Text(item.text!),
                 );
               }

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 Widget moreTextButton({
   String text = '查看更多',
@@ -17,7 +18,7 @@ Widget moreTextButton({
           child: Icon(
             size: 22,
             color: color,
-            Icons.keyboard_arrow_right,
+            LucideIcons.chevronRight,
           ),
         ),
       ],

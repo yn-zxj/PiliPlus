@@ -9,6 +9,7 @@ import 'package:PiliPlus/pages/common/multi_select/base.dart';
 import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class FavPgcItem extends StatelessWidget {
   const FavPgcItem({
@@ -139,7 +140,7 @@ class FavPgcItem extends StatelessWidget {
             child: iconButton(
               iconSize: 18,
               onPressed: onUpdateStatus,
-              icon: const Icon(Icons.more_vert),
+              icon: const Icon(LucideIcons.ellipsisVertical),
               iconColor: colorScheme.outline,
             ),
           ),

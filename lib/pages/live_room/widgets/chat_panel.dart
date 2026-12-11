@@ -18,6 +18,7 @@ import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class LiveRoomChatPanel extends StatelessWidget {
   const LiveRoomChatPanel({
@@ -215,7 +216,7 @@ class LiveRoomChatPanel extends StatelessWidget {
                             alignment: PlaceholderAlignment.middle,
                             child: Icon(
                               size: 18,
-                              Icons.keyboard_arrow_right,
+                              LucideIcons.chevronRight,
                               color: Colors.white,
                             ),
                           ),
@@ -234,7 +235,7 @@ class LiveRoomChatPanel extends StatelessWidget {
                   bottom: 0,
                   child: ElevatedButton.icon(
                     style: const ButtonStyle(visualDensity: .comfortable),
-                    icon: const Icon(Icons.arrow_downward_rounded, size: 20),
+                    icon: const Icon(LucideIcons.arrowDown, size: 20),
                     label: const Text('回到底部'),
                     onPressed: liveRoomController.handleJumpToBottom,
                   ),

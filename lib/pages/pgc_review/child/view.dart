@@ -21,9 +21,9 @@ import 'package:PiliPlus/utils/bili_utils.dart';
 import 'package:PiliPlus/utils/extension/theme_ext.dart';
 import 'package:PiliPlus/utils/num_utils.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class PgcReviewChildPage extends StatefulWidget {
   const PgcReviewChildPage({
@@ -328,8 +328,8 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
                             ),
                             child: Icon(
                               isDislike
-                                  ? FontAwesomeIcons.solidThumbsDown
-                                  : FontAwesomeIcons.thumbsDown,
+                                  ? LucideIcons.thumbsDown500
+                                  : LucideIcons.thumbsDown,
                               size: 16,
                               color: isDislike ? primary : color,
                             ),
@@ -351,8 +351,8 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
                             children: [
                               Icon(
                                 isLike
-                                    ? FontAwesomeIcons.solidThumbsUp
-                                    : FontAwesomeIcons.thumbsUp,
+                                    ? LucideIcons.thumbsUp500
+                                    : LucideIcons.thumbsUp,
                                 size: 16,
                                 color: isLike ? primary : color,
                               ),
@@ -400,7 +400,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
             style: Style.buttonStyle,
             onPressed: _controller.queryBySort,
             icon: Icon(
-              Icons.sort,
+              LucideIcons.arrowDownWideNarrow,
               size: 16,
               color: theme.colorScheme.secondary,
             ),

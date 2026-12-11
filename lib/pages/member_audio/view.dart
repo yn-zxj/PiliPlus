@@ -10,6 +10,7 @@ import 'package:PiliPlus/pages/member_audio/widgets/item.dart';
 import 'package:PiliPlus/utils/grid.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class MemberAudio extends StatefulWidget {
   const MemberAudio({
@@ -90,7 +91,7 @@ class _MemberAudioState extends State<MemberAudio>
                               style: Style.buttonStyle,
                               onPressed: _controller.toViewPlayAll,
                               icon: Icon(
-                                Icons.play_circle_outline_rounded,
+                                LucideIcons.circlePlay,
                                 size: 16,
                                 color: colorScheme.secondary,
                               ),

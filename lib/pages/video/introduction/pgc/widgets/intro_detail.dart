@@ -13,6 +13,7 @@ import 'package:PiliPlus/utils/extension/scroll_controller_ext.dart';
 import 'package:PiliPlus/utils/utils.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class PgcIntroPanel extends CommonSlidePage {
   final PgcInfoModel item;
@@ -78,7 +79,7 @@ class _IntroDetailState extends State<PgcIntroPanel>
               ),
               IconButton(
                 tooltip: '关闭',
-                icon: const Icon(Icons.close, size: 20),
+                icon: const Icon(LucideIcons.x, size: 20),
                 onPressed: Get.back,
               ),
               const SizedBox(width: 2),

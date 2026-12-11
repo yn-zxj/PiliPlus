@@ -16,6 +16,7 @@ import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart' hide showTimePicker;
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class CreateVotePage extends StatefulWidget {
   const CreateVotePage({super.key, this.voteId});
@@ -159,7 +160,7 @@ class _CreateVotePageState extends State<CreateVotePage> {
                       child: const Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(Icons.add, size: 16),
+                          Icon(LucideIcons.plus, size: 16),
                           Text(
                             ' 添加选项',
                             style: TextStyle(fontSize: 13),
@@ -310,6 +311,7 @@ class _CreateVotePageState extends State<CreateVotePage> {
             initialValue: initialValue,
             onChanged: onChanged,
             decoration: InputDecoration(
+              filled: false,
               isDense: true,
               border: InputBorder.none,
               contentPadding: EdgeInsets.zero,
@@ -339,7 +341,7 @@ class _CreateVotePageState extends State<CreateVotePage> {
             size: 26,
             iconSize: 18,
             tooltip: '移除',
-            icon: const Icon(Icons.clear),
+            icon: const Icon(LucideIcons.x),
             onPressed: onDel,
             iconColor: theme.colorScheme.onSurfaceVariant,
           ),
@@ -408,7 +410,7 @@ class _CreateVotePageState extends State<CreateVotePage> {
                       ),
                       child: Icon(
                         size: 10,
-                        Icons.check,
+                        LucideIcons.check,
                         color: theme.colorScheme.onPrimary,
                       ),
                     ),

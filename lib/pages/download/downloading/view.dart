@@ -14,6 +14,7 @@ import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart'
     hide SliverGridDelegateWithMaxCrossAxisExtent;
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class DownloadingPage extends StatefulWidget {
   const DownloadingPage({super.key});
@@ -57,7 +58,7 @@ class _DownloadingPageState extends State<DownloadingPage>
                       this.enableMultiSelect.value = true;
                     }
                   },
-                  icon: const Icon(Icons.edit_note),
+                  icon: const Icon(LucideIcons.notebookPen),
                 ),
                 const SizedBox(width: 6),
               ],

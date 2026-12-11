@@ -1,5 +1,6 @@
 import 'package:PiliPlus/common/style.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 Widget selectMask(
   ColorScheme colorScheme,
@@ -27,7 +28,7 @@ Widget selectMask(
             shape: BoxShape.circle,
           ),
           child: Icon(
-            Icons.done_all_outlined,
+            LucideIcons.checkCheck,
             color: colorScheme.primary,
             semanticLabel: '取消选择',
           ),

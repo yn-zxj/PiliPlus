@@ -17,8 +17,8 @@ import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:PiliPlus/utils/scroll_offset_helper.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class MediaListPanel extends CommonSlidePage {
   const MediaListPanel({
@@ -106,8 +106,8 @@ class _MediaListPanelState extends State<MediaListPanel>
                   iconSize: 20,
                   tooltip: widget.desc ? '顺序播放' : '倒序播放',
                   icon: widget.desc
-                      ? const Icon(MdiIcons.sortAscending)
-                      : const Icon(MdiIcons.sortDescending),
+                      ? const Icon(LucideIcons.arrowUpNarrowWide)
+                      : const Icon(LucideIcons.arrowDownWideNarrow),
                   onPressed: () {
                     Get.back();
                     widget.onReverse();
@@ -116,7 +116,7 @@ class _MediaListPanelState extends State<MediaListPanel>
                 iconButton(
                   iconSize: 20,
                   tooltip: '关闭',
-                  icon: const Icon(Icons.close),
+                  icon: const Icon(LucideIcons.x),
                   onPressed: Get.back,
                 ),
                 const SizedBox(width: 14),
@@ -315,7 +315,7 @@ class _MediaListPanelState extends State<MediaListPanel>
                       child: Padding(
                         padding: const EdgeInsets.all(9),
                         child: Icon(
-                          Icons.clear,
+                          LucideIcons.x,
                           size: 18,
                           color: theme.colorScheme.outline,
                         ),

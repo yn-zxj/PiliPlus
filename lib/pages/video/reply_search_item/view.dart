@@ -7,6 +7,7 @@ import 'package:PiliPlus/pages/video/reply_search_item/controller.dart';
 import 'package:PiliPlus/utils/utils.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class ReplySearchPage extends StatefulWidget {
   const ReplySearchPage({
@@ -42,7 +43,7 @@ class _ReplySearchPageState extends State<ReplySearchPage> {
           IconButton(
             tooltip: '搜索',
             onPressed: _controller.submit,
-            icon: const Icon(Icons.search, size: 22),
+            icon: const Icon(LucideIcons.search, size: 22),
           ),
           const SizedBox(width: 10),
         ],
@@ -53,12 +54,13 @@ class _ReplySearchPageState extends State<ReplySearchPage> {
           textInputAction: TextInputAction.search,
           textAlignVertical: TextAlignVertical.center,
           decoration: InputDecoration(
+            filled: false,
             hintText: '搜索',
             visualDensity: .standard,
             border: InputBorder.none,
             suffixIcon: IconButton(
               tooltip: '清空',
-              icon: const Icon(Icons.clear, size: 22),
+              icon: const Icon(LucideIcons.x, size: 22),
               onPressed: _controller.onClear,
             ),
           ),

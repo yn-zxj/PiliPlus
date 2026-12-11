@@ -13,8 +13,8 @@ import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class HistoryItem extends StatelessWidget {
   final HistoryItemModel item;
@@ -104,7 +104,7 @@ class HistoryItem extends StatelessWidget {
                 padding: EdgeInsets.zero,
                 tooltip: '功能菜单',
                 icon: Icon(
-                  Icons.more_vert_outlined,
+                  LucideIcons.ellipsisVertical,
                   color: theme.colorScheme.outline,
                   size: 18,
                 ),
@@ -118,7 +118,7 @@ class HistoryItem extends StatelessWidget {
                       child: Row(
                         children: [
                           const Icon(
-                            MdiIcons.accountCircleOutline,
+                            LucideIcons.circleUserRound,
                             size: 16,
                           ),
                           const SizedBox(width: 6),
@@ -140,7 +140,7 @@ class HistoryItem extends StatelessWidget {
                       height: 38,
                       child: const Row(
                         children: [
-                          Icon(Icons.watch_later_outlined, size: 16),
+                          Icon(LucideIcons.clock, size: 16),
                           SizedBox(width: 6),
                           Text('稍后再看', style: TextStyle(fontSize: 13)),
                         ],
@@ -151,7 +151,7 @@ class HistoryItem extends StatelessWidget {
                     height: 38,
                     child: const Row(
                       children: [
-                        Icon(Icons.close_outlined, size: 16),
+                        Icon(LucideIcons.x, size: 16),
                         SizedBox(width: 6),
                         Text('删除记录', style: TextStyle(fontSize: 13)),
                       ],

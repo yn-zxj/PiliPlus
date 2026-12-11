@@ -14,6 +14,7 @@ import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:PiliPlus/utils/utils.dart';
 import 'package:get/route_manager.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 int downloadEntrySort(BiliDownloadEntryInfo a, BiliDownloadEntryInfo b) {
   return a.sortKey.compareTo(b.sortKey);
@@ -104,7 +105,7 @@ class BiliDownloadEntryInfo with MultiSelectData {
       padding: EdgeInsets.zero,
       position: PopupMenuPosition.under,
       icon: Icon(
-        Icons.more_vert_outlined,
+        LucideIcons.ellipsisVertical,
         color: colorScheme.outline,
         size: 18,
       ),

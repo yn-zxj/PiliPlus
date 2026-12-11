@@ -23,6 +23,7 @@ import 'package:PiliPlus/utils/utils.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class FavDetailPage extends StatefulWidget {
   const FavDetailPage({super.key});
@@ -94,7 +95,7 @@ class _FavDetailPageState extends State<FavDetailPage>
                               }
                             },
                             label: const Text('播放全部'),
-                            icon: const Icon(Icons.playlist_play),
+                            icon: const Icon(LucideIcons.listVideo),
                           ),
                         ),
                       )
@@ -141,7 +142,7 @@ class _FavDetailPageState extends State<FavDetailPage>
                 IconButton(
                   tooltip: '取消',
                   onPressed: controller.handleSelect,
-                  icon: const Icon(Icons.close_outlined),
+                  icon: const Icon(LucideIcons.x),
                 ),
                 Obx(
                   () {
@@ -193,7 +194,7 @@ class _FavDetailPageState extends State<FavDetailPage>
             },
           );
         },
-        icon: const Icon(Icons.search_outlined),
+        icon: const Icon(LucideIcons.search),
       ),
       Obx(() {
         final attr = controller.folderInfo.value.attr;
@@ -205,14 +206,14 @@ class _FavDetailPageState extends State<FavDetailPage>
                 onPressed: () => ShareUtils.shareText(
                   'https://www.bilibili.com/medialist/detail/ml${controller.mediaId}',
                 ),
-                icon: const Icon(Icons.share),
+                icon: const Icon(LucideIcons.share2),
               );
       }),
       pageOrderBtn,
       Obx(
         () {
           return PopupMenuButton<FavOrderType>(
-            icon: const Icon(Icons.sort),
+            icon: const Icon(LucideIcons.arrowDownWideNarrow),
             initialValue: controller.order.value,
             tooltip: '排序方式',
             onSelected: (value) => controller
@@ -231,7 +232,7 @@ class _FavDetailPageState extends State<FavDetailPage>
       ),
       if (controller.account.isLogin)
         PopupMenuButton(
-          icon: const Icon(Icons.more_vert),
+          icon: const Icon(LucideIcons.ellipsisVertical),
           itemBuilder: (context) {
             final isOwner = controller.isOwner;
             final folderInfo = controller.folderInfo.value;
@@ -403,8 +404,8 @@ class _FavDetailPageState extends State<FavDetailPage>
                             tooltip: '${isFav ? '取消' : ''}收藏',
                             onPressed: () => controller.onFav(isFav),
                             icon: isFav
-                                ? const Icon(Icons.favorite)
-                                : const Icon(Icons.favorite_border),
+                                ? const Icon(LucideIcons.heart500)
+                                : const Icon(LucideIcons.heart),
                             bgColor: isFav
                                 ? theme.colorScheme.secondaryContainer
                                 : theme.colorScheme.onInverseSurface,

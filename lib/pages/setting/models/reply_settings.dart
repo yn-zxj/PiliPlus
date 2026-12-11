@@ -11,28 +11,27 @@ import 'package:PiliPlus/utils/storage_key.dart';
 import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart' hide RefreshIndicator;
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 List<SettingsModel> get replySettings => [
   const SwitchModel(
     title: '显示视频评论',
-    leading: Icon(MdiIcons.commentTextOutline),
+    leading: Icon(LucideIcons.messageSquareText),
     setKey: SettingBoxKey.showVideoReply,
     defaultVal: true,
   ),
   const SwitchModel(
     title: '显示番剧评论',
-    leading: Icon(MdiIcons.commentTextOutline),
+    leading: Icon(LucideIcons.messageSquareText),
     setKey: SettingBoxKey.showBangumiReply,
     defaultVal: true,
   ),
   NormalModel(
     title: '评论折叠行数',
     subtitle: '0行为不折叠',
-    leading: const Icon(Icons.compress),
+    leading: const Icon(LucideIcons.minimize2),
     getTrailing: (theme) => Text(
       '${ReplyItemGrpc.replyLengthLimit}行',
       style: theme.textTheme.titleSmall,
@@ -41,7 +40,7 @@ List<SettingsModel> get replySettings => [
   ),
   const SwitchModel(
     title: '记录评论',
-    leading: Icon(Icons.message_outlined),
+    leading: Icon(LucideIcons.messageCircle),
     setKey: SettingBoxKey.saveReply,
     defaultVal: true,
     needReboot: true,
@@ -57,7 +56,7 @@ List<SettingsModel> get replySettings => [
     const SwitchModel(
       title: '使用「哔哩发评反诈」检查评论',
       leading: Icon(
-        FontAwesomeIcons.b,
+        LucideIcons.coins,
         size: 22,
       ),
       setKey: SettingBoxKey.biliSendCommAntifraud,
@@ -73,18 +72,18 @@ List<SettingsModel> get replySettings => [
   const NormalModel(
     title: '屏蔽评论@数量',
     getSubtitle: _replyAtBlockSubtitle,
-    leading: Icon(Icons.pin_outlined),
+    leading: Icon(LucideIcons.pin),
     onTap: _showReplyAtBlockDialog,
   ),
   const SwitchModel(
     title: '屏蔽只包含@的评论',
-    leading: Icon(Icons.alternate_email),
+    leading: Icon(LucideIcons.atSign),
     setKey: SettingBoxKey.blockAtOnlyReply,
     onChanged: _onBlockAtOnlyReplyChanged,
   ),
   const SwitchModel(
     title: '屏蔽复制简介评论',
-    leading: Icon(Icons.summarize),
+    leading: Icon(LucideIcons.fileText),
     setKey: SettingBoxKey.filterIntro,
     defaultVal: false,
   ),
@@ -99,13 +98,13 @@ List<SettingsModel> get replySettings => [
   NormalModel(
     title: '线程式评论折叠阈值',
     getSubtitle: () => '当前：「${Pref.foldDepth}」，0为不折叠',
-    leading: const Icon(Icons.compress),
+    leading: const Icon(LucideIcons.minimize2),
     onTap: _showReplyDepthDialog,
   ),
   SwitchModel(
     title: '评论区搜索关键词',
     subtitle: '展示评论区搜索关键词',
-    leading: const Icon(Icons.search_outlined),
+    leading: const Icon(LucideIcons.search),
     setKey: SettingBoxKey.enableWordRe,
     defaultVal: false,
     onChanged: (value) => ReplyItemGrpc.enableWordRe = value,
@@ -113,13 +112,13 @@ List<SettingsModel> get replySettings => [
   const SwitchModel(
     title: '默认展示评论区',
     subtitle: '在视频详情页默认切换至评论区页（仅Tab型布局）',
-    leading: Icon(Icons.mode_comment_outlined),
+    leading: Icon(LucideIcons.messageSquare),
     setKey: SettingBoxKey.defaultShowComment,
     defaultVal: false,
   ),
   PopupModel(
     title: '评论展示',
-    leading: const Icon(Icons.whatshot_outlined),
+    leading: const Icon(LucideIcons.flame),
     value: () => Pref.replySortType,
     items: ReplySortType.values.take(2),
     onSelected: (value, setState) => GStorage.setting
@@ -128,7 +127,7 @@ List<SettingsModel> get replySettings => [
   ),
   PopupModel(
     title: '楼中楼评论展示',
-    leading: const Icon(Icons.subdirectory_arrow_right_outlined),
+    leading: const Icon(LucideIcons.cornerDownRight),
     value: () => Pref.reply2SortType,
     items: ReplySortType.values.take(2),
     onSelected: (value, setState) => GStorage.setting

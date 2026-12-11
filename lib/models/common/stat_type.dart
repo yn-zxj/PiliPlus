@@ -1,13 +1,14 @@
-import 'package:material_ui/material_ui.dart' show IconData, Icons;
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart' show IconData;
 
 enum StatType {
-  view(Icons.remove_red_eye_outlined, '观看'),
-  danmaku(Icons.subtitles_outlined, '弹幕'),
-  like(Icons.thumb_up_outlined, '点赞'),
-  reply(Icons.comment_outlined, '评论'),
-  follow(Icons.favorite_border, '关注'),
-  play(Icons.play_circle_outlined, '播放'),
-  listen(Icons.headset_outlined, '播放'),
+  view(LucideIcons.eye, '观看'),
+  danmaku(LucideIcons.captions, '弹幕'),
+  like(LucideIcons.thumbsUp, '点赞'),
+  reply(LucideIcons.messageCircle, '评论'),
+  follow(LucideIcons.heart, '关注'),
+  play(LucideIcons.circlePlay, '播放'),
+  listen(LucideIcons.headphones, '播放'),
   ;
 
   final IconData iconData;

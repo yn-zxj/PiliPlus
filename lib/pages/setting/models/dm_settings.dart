@@ -10,8 +10,8 @@ import 'package:PiliPlus/utils/storage_key.dart';
 import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart' hide RefreshIndicator;
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 List<SettingsModel> get dmSettings => [
   const SwitchModel(
@@ -25,7 +25,7 @@ List<SettingsModel> get dmSettings => [
     const SwitchModel(
       title: '启用点击弹幕',
       subtitle: '点击弹幕悬停，支持点赞、复制、举报操作',
-      leading: Icon(Icons.touch_app_outlined),
+      leading: Icon(LucideIcons.hand),
       setKey: SettingBoxKey.enableTapDm,
       defaultVal: true,
     ),
@@ -41,14 +41,14 @@ List<SettingsModel> get dmSettings => [
   ),
   const SwitchModel(
     title: '显示会员彩色弹幕',
-    leading: Icon(MdiIcons.gradientHorizontal),
+    leading: Icon(LucideIcons.blend),
     setKey: SettingBoxKey.showVipDanmaku,
     defaultVal: true,
   ),
   const SwitchModel(
     title: '合并弹幕',
     subtitle: '合并一段时间内获取到的相同弹幕',
-    leading: Icon(Icons.merge),
+    leading: Icon(LucideIcons.gitMerge),
     setKey: SettingBoxKey.mergeDanmaku,
     defaultVal: false,
   ),

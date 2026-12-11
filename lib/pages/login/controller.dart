@@ -21,6 +21,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class LoginPageController extends GetxController
     with GetSingleTickerProviderStateMixin {
@@ -335,7 +336,7 @@ class LoginPageController extends GetxController
                     hintText: "请输入短信验证码",
                     hintStyle: const TextStyle(fontSize: 15),
                     suffixIcon: iconButton(
-                      icon: const Icon(Icons.clear),
+                      icon: const Icon(LucideIcons.x),
                       size: 32,
                       onPressed: textFieldController.clear,
                     ),
@@ -751,7 +752,7 @@ class LoginPageController extends GetxController
                   }
                 },
                 iconSize: 18,
-                icon: Icon(Icons.login_outlined, color: colorScheme.secondary),
+                icon: Icon(LucideIcons.logIn, color: colorScheme.secondary),
               ),
             ],
           ),

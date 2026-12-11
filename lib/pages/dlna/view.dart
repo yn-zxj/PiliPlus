@@ -11,6 +11,7 @@ import 'package:PiliPlus/utils/permission_handler.dart';
 import 'package:dlna_dart/dlna.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class DLNAPage extends StatefulWidget {
   const DLNAPage({super.key});
@@ -99,7 +100,7 @@ class _DLNAPageState extends State<DLNAPage> {
           IconButton(
             tooltip: '搜索',
             onPressed: _onSearch,
-            icon: const Icon(Icons.refresh),
+            icon: const Icon(LucideIcons.refreshCw),
           ),
           const SizedBox(width: 6),
         ],

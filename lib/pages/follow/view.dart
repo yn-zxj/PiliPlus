@@ -19,6 +19,7 @@ import 'package:PiliPlus/utils/utils.dart';
 import 'package:flutter/services.dart' show LengthLimitingTextInputFormatter;
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class FollowPage extends StatefulWidget {
   const FollowPage({super.key});
@@ -77,7 +78,7 @@ class _FollowPageState extends State<FollowPage>
                 ),
                 child: FloatingActionButton.extended(
                   onPressed: _followController.toggleOrderType,
-                  icon: const Icon(Icons.format_list_bulleted, size: 20),
+                  icon: const Icon(LucideIcons.list, size: 20),
                   label: Obx(
                     () => Text(_followController.orderType.value.title),
                   ),
@@ -103,7 +104,7 @@ class _FollowPageState extends State<FollowPage>
                 context,
                 _followController.onCreateFavTag,
               ),
-              icon: const Icon(Icons.add),
+              icon: const Icon(LucideIcons.plus),
               tooltip: '新建分组',
             ),
             IconButton(
@@ -113,7 +114,7 @@ class _FollowPageState extends State<FollowPage>
                 }
                 Get.to(FollowTagSortPage(controller: _followController));
               },
-              icon: const Icon(Icons.sort),
+              icon: const Icon(LucideIcons.arrowDownWideNarrow),
               tooltip: '分组排序',
             ),
             IconButton(
@@ -123,11 +124,11 @@ class _FollowPageState extends State<FollowPage>
                   'mid': _followController.mid,
                 },
               ),
-              icon: const Icon(Icons.search_outlined),
+              icon: const Icon(LucideIcons.search),
               tooltip: '搜索',
             ),
             PopupMenuButton(
-              icon: const Icon(Icons.more_vert),
+              icon: const Icon(LucideIcons.ellipsisVertical),
               itemBuilder: (context) => [
                 PopupMenuItem(
                   onTap: () => Get.toNamed('/blackListPage'),
@@ -135,7 +136,7 @@ class _FollowPageState extends State<FollowPage>
                     spacing: 10,
                     mainAxisSize: .min,
                     children: [
-                      Icon(Icons.block, size: 19),
+                      Icon(LucideIcons.ban, size: 19),
                       Text('黑名单管理'),
                     ],
                   ),
@@ -185,7 +186,7 @@ class _FollowPageState extends State<FollowPage>
                             Text(
                               '${item.name}${count != null ? '($count)' : ''} ',
                             ),
-                            const Icon(Icons.menu, size: 18),
+                            const Icon(LucideIcons.menu, size: 18),
                           ],
                         ),
                       ),

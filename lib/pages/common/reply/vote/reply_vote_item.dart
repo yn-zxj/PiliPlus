@@ -3,6 +3,7 @@ import 'package:PiliPlus/grpc/bilibili/main/community/reply/v1.pb.dart'
 import 'package:PiliPlus/pages/dynamics/widgets/vote.dart';
 import 'package:PiliPlus/utils/num_utils.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 Widget buildVoteCard(
   BuildContext context,
@@ -24,7 +25,7 @@ Widget buildVoteCard(
             width: 60,
             height: 42,
             child: Icon(
-              Icons.bar_chart_rounded,
+              LucideIcons.chartNoAxesColumn,
               color: colorScheme.onSurfaceVariant,
             ),
           ),

@@ -6,8 +6,8 @@ import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:PiliPlus/utils/utils.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 typedef ReasonCheck = bool Function(int? reasonType);
 
@@ -57,7 +57,7 @@ Future<void> autoWrapReportDialog(
           tooltip: '网页举报',
           onPressed: () =>
               Get.toNamed('/webview', parameters: {'url': reportUrl}),
-          icon: const Icon(MdiIcons.web, size: 22),
+          icon: const Icon(LucideIcons.globe, size: 22),
         ),
       ],
     );
@@ -234,8 +234,8 @@ class _CheckBoxTextState extends State<CheckBoxText> {
             Icon(
               size: 22,
               _selected
-                  ? Icons.check_box_outlined
-                  : Icons.check_box_outline_blank,
+                  ? LucideIcons.squareCheck
+                  : LucideIcons.square,
               color: _selected
                   ? colorScheme.primary
                   : colorScheme.onSurfaceVariant,

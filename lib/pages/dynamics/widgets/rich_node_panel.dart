@@ -18,6 +18,7 @@ import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 const _linkFoldedText = '网页链接';
 
@@ -143,7 +144,7 @@ TextSpan? richNode(
                 WidgetSpan(
                   alignment: PlaceholderAlignment.middle,
                   child: Icon(
-                    Icons.link,
+                    LucideIcons.link,
                     size: 20,
                     color: theme.colorScheme.primary,
                   ),
@@ -168,7 +169,7 @@ TextSpan? richNode(
                   alignment: PlaceholderAlignment.middle,
                   child: Icon(
                     size: 20,
-                    Icons.bar_chart_rounded,
+                    LucideIcons.chartNoAxesColumn,
                     color: theme.colorScheme.primary,
                   ),
                 ),
@@ -193,7 +194,7 @@ TextSpan? richNode(
                 WidgetSpan(
                   alignment: PlaceholderAlignment.middle,
                   child: Icon(
-                    Icons.redeem_rounded,
+                    LucideIcons.gift,
                     size: 16,
                     color: theme.colorScheme.primary,
                   ),
@@ -220,7 +221,7 @@ TextSpan? richNode(
                 WidgetSpan(
                   alignment: PlaceholderAlignment.middle,
                   child: Icon(
-                    Icons.shopping_bag_outlined,
+                    LucideIcons.shoppingBag,
                     size: 16,
                     color: theme.colorScheme.primary,
                   ),
@@ -244,7 +245,7 @@ TextSpan? richNode(
                 WidgetSpan(
                   alignment: PlaceholderAlignment.middle,
                   child: Icon(
-                    Icons.play_circle_outline_outlined,
+                    LucideIcons.circlePlay,
                     size: 16,
                     color: theme.colorScheme.primary,
                   ),
@@ -345,7 +346,7 @@ TextSpan? richNode(
                 WidgetSpan(
                   alignment: PlaceholderAlignment.middle,
                   child: Icon(
-                    Icons.play_circle_outline_outlined,
+                    LucideIcons.circlePlay,
                     size: 16,
                     color: theme.colorScheme.primary,
                   ),

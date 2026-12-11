@@ -41,6 +41,7 @@ import 'package:flutter/services.dart' show LengthLimitingTextInputFormatter;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 abstract final class RequestUtils {
   static Future<void> syncHistoryStatus() async {
@@ -369,12 +370,12 @@ abstract final class RequestUtils {
                             ? Icon(
                                 size: 22,
                                 color: color,
-                                Icons.check_circle_outline_rounded,
+                                LucideIcons.circleCheck,
                               )
                             : Icon(
                                 size: 22,
                                 color: color,
-                                Icons.highlight_off_outlined,
+                                LucideIcons.circleX,
                               ),
                       ),
                       TextSpan(

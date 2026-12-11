@@ -30,6 +30,7 @@ import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart' hide TextField;
 import 'package:mime/mime.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 const _kMaxExtent = 625.0;
 const _kConstraints = BoxConstraints(maxWidth: _kMaxExtent);
@@ -114,7 +115,7 @@ class _WhisperDetailPageState
             ),
             icon: Icon(
               size: 22,
-              Icons.settings,
+              LucideIcons.settings,
               color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.8),
             ),
           ),
@@ -276,7 +277,7 @@ class _WhisperDetailPageState
           IconButton(
             onPressed: () =>
                 updatePanelType(panelType.value == .emoji ? .keyboard : .emoji),
-            icon: const Icon(Icons.emoji_emotions),
+            icon: const Icon(LucideIcons.smile500),
             tooltip: '表情',
           ),
           Expanded(
@@ -368,8 +369,8 @@ class _WhisperDetailPageState
                 },
                 icon: Icon(
                   enablePublish
-                      ? Icons.send
-                      : Icons.add_photo_alternate_outlined,
+                      ? LucideIcons.sendHorizontal
+                      : LucideIcons.imagePlus,
                 ),
                 tooltip: enablePublish ? '发送' : '图片',
               );

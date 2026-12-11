@@ -21,6 +21,7 @@ import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 enum _BlockType implements EnumWithLabel {
   local('本地'),
@@ -179,12 +180,12 @@ class _BlackListPageState extends State<BlackListPage>
             FloatingActionButton(
               tooltip: '导入/导出',
               onPressed: _showImportExportDialog,
-              child: const Icon(Icons.swap_vert, size: 26),
+              child: const Icon(LucideIcons.arrowUpDown, size: 26),
             ),
             FloatingActionButton(
               tooltip: '添加',
               onPressed: _showAddMidDialog,
-              child: const Icon(Icons.add),
+              child: const Icon(LucideIcons.plus),
             ),
           ],
         ),

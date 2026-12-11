@@ -37,10 +37,9 @@ import 'package:PiliPlus/utils/storage.dart';
 import 'package:PiliPlus/utils/storage_key.dart';
 import 'package:PiliPlus/utils/utils.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart' hide DraggableScrollableSheet;
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class AudioPage extends StatefulWidget {
   const AudioPage({super.key});
@@ -107,7 +106,7 @@ class _AudioPageState extends State<AudioPage> {
                 return IconButton(
                   tooltip: '片段信息',
                   onPressed: _controller.showSBDetail,
-                  icon: const Icon(MdiIcons.advertisements, size: 22),
+                  icon: const Icon(LucideIcons.megaphoneOff, size: 22),
                 );
               }
               return const SizedBox.shrink();
@@ -116,7 +115,7 @@ class _AudioPageState extends State<AudioPage> {
             builder: (context) {
               return PopupMenuButton<ListOrder>(
                 tooltip: '排序',
-                icon: const Icon(Icons.sort, size: 22),
+                icon: const Icon(LucideIcons.arrowDownWideNarrow, size: 22),
                 initialValue: _controller.order,
                 onSelected: (value) {
                   _controller.onChangeOrder(value);
@@ -137,13 +136,13 @@ class _AudioPageState extends State<AudioPage> {
                 context,
                 isFullScreen: false,
               ),
-            icon: const Icon(Icons.schedule, size: 22),
+            icon: const Icon(LucideIcons.clock, size: 22),
           ),
           if (_controller.isUgc)
             IconButton(
               tooltip: '更多',
               onPressed: _showMore,
-              icon: const Icon(Icons.more_vert, size: 22),
+              icon: const Icon(LucideIcons.ellipsisVertical, size: 22),
             ),
           const SizedBox(width: 5),
         ],
@@ -252,7 +251,7 @@ class _AudioPageState extends State<AudioPage> {
                         trailing: isCurr
                             ? null
                             : iconButton(
-                                icon: const Icon(Icons.clear),
+                                icon: const Icon(LucideIcons.x),
                                 onPressed: () {
                                   if (index < _controller.index!) {
                                     _controller.index -= 1;
@@ -365,7 +364,7 @@ class _AudioPageState extends State<AudioPage> {
                       trailing: isCurr
                           ? null
                           : iconButton(
-                              icon: const Icon(Icons.clear),
+                              icon: const Icon(LucideIcons.x),
                               onPressed: () {
                                 if (index < _controller.index!) {
                                   _controller.index -= 1;
@@ -620,7 +619,7 @@ class _AudioPageState extends State<AudioPage> {
               ),
               ListTile(
                 dense: true,
-                leading: const Icon(Icons.warning_amber_rounded, size: 20),
+                leading: const Icon(LucideIcons.triangleAlert, size: 20),
                 title: const Text('举报', style: TextStyle(fontSize: 14)),
                 onTap: () {
                   Get.back();
@@ -630,7 +629,7 @@ class _AudioPageState extends State<AudioPage> {
               if (_controller.player case final player?) ...[
                 ListTile(
                   dense: true,
-                  leading: const Icon(Icons.info_outline, size: 20),
+                  leading: const Icon(LucideIcons.info, size: 20),
                   title: const Text('播放信息', style: TextStyle(fontSize: 14)),
                   onTap: () {
                     Get.back();
@@ -640,7 +639,7 @@ class _AudioPageState extends State<AudioPage> {
                 if (PlatformUtils.isMobile)
                   ListTile(
                     dense: true,
-                    leading: const Icon(Icons.volume_up, size: 20),
+                    leading: const Icon(LucideIcons.volume2, size: 20),
                     title: Text(
                       '播放器音量: ${player.getProperty('volume').subLength(3)}%',
                       style: const TextStyle(fontSize: 14),
@@ -671,9 +670,9 @@ class _AudioPageState extends State<AudioPage> {
           Obx(
             () => ActionItem(
               animation: _controller.tripleAnimation,
-              icon: const Icon(FontAwesomeIcons.thumbsUp),
+              icon: const Icon(LucideIcons.thumbsUp),
               selectIcon: const Icon(
-                FontAwesomeIcons.solidThumbsUp,
+                LucideIcons.thumbsUp500,
               ),
               selectStatus: _controller.hasLike.value,
               semanticsLabel: '点赞',
@@ -685,8 +684,8 @@ class _AudioPageState extends State<AudioPage> {
           Obx(
             () => ActionItem(
               animation: _controller.tripleAnimation,
-              icon: const Icon(FontAwesomeIcons.b),
-              selectIcon: const Icon(FontAwesomeIcons.b),
+              icon: const Icon(LucideIcons.coins),
+              selectIcon: const Icon(LucideIcons.coins),
               onTap: _controller.actionCoinVideo,
               selectStatus: _controller.hasCoin,
               semanticsLabel: '投币',
@@ -698,9 +697,9 @@ class _AudioPageState extends State<AudioPage> {
           Obx(
             () => ActionItem(
               animation: _controller.tripleAnimation,
-              icon: const Icon(FontAwesomeIcons.star),
+              icon: const Icon(LucideIcons.star),
               selectIcon: const Icon(
-                FontAwesomeIcons.solidStar,
+                LucideIcons.star500,
               ),
               onTap: () => _controller.showFavBottomSheet(context),
               onLongPress: () => _controller.showFavBottomSheet(
@@ -715,7 +714,7 @@ class _AudioPageState extends State<AudioPage> {
             ),
           ),
           ActionItem(
-            icon: const Icon(FontAwesomeIcons.comment),
+            icon: const Icon(LucideIcons.messageCircle),
             onTap: _controller.showReply,
             semanticsLabel: '评论',
             text: NumUtils.numFormat(
@@ -724,7 +723,7 @@ class _AudioPageState extends State<AudioPage> {
           ),
           ActionItem(
             icon: const Icon(
-              FontAwesomeIcons.shareFromSquare,
+              LucideIcons.share2,
             ),
             onTap: () => _controller.actionShareVideo(context),
             selectStatus: false,
@@ -736,7 +735,7 @@ class _AudioPageState extends State<AudioPage> {
           if (audioItem.associatedItem.hasOid() &&
               audioItem.associatedItem.subId.isNotEmpty)
             ActionItem(
-              icon: const Icon(FontAwesomeIcons.circlePlay),
+              icon: const Icon(LucideIcons.circlePlay),
               onTap: () {
                 _controller.onPause();
                 PageUtils.toVideoPage(
@@ -875,7 +874,7 @@ class _AudioPageState extends State<AudioPage> {
           onPressed: _controller.playPrev,
           icon: const Icon(
             size: 40,
-            Icons.skip_previous_rounded,
+            LucideIcons.skipBack,
           ),
         ),
         IconButton(
@@ -890,14 +889,14 @@ class _AudioPageState extends State<AudioPage> {
           onPressed: _controller.playNext,
           icon: const Icon(
             size: 40,
-            Icons.skip_next_rounded,
+            LucideIcons.skipForward,
           ),
         ),
         IconButton(
           onPressed: _showPlaylist,
           icon: const Icon(
             size: 26,
-            Icons.menu_rounded,
+            LucideIcons.menu,
           ),
         ),
       ],
@@ -971,7 +970,7 @@ class _AudioPageState extends State<AudioPage> {
                       children: [
                         Icon(
                           size: 14,
-                          Icons.headphones_outlined,
+                          LucideIcons.headphones,
                           color: colorScheme.outline,
                         ),
                         Text.rich(
@@ -1021,10 +1020,10 @@ class _AudioPageState extends State<AudioPage> {
 
 extension _PlayReatExt on PlayRepeat {
   IconData get icon => switch (this) {
-    PlayRepeat.pause => Icons.pause_rounded,
-    PlayRepeat.listOrder => Icons.keyboard_double_arrow_right_rounded,
-    PlayRepeat.singleCycle => Icons.play_circle_outline_rounded,
-    PlayRepeat.listCycle => Icons.sync_rounded,
+    PlayRepeat.pause => LucideIcons.pause,
+    PlayRepeat.listOrder => LucideIcons.chevronsRight,
+    PlayRepeat.singleCycle => LucideIcons.circlePlay,
+    PlayRepeat.listCycle => LucideIcons.refreshCw,
     PlayRepeat.autoPlayRelated => throw UnimplementedError(),
   };
 }

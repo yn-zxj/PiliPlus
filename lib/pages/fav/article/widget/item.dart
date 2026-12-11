@@ -6,6 +6,7 @@ import 'package:PiliPlus/models/common/stat_type.dart';
 import 'package:PiliPlus/models_new/fav/fav_article/item.dart';
 import 'package:PiliPlus/pages/article/view.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class FavArticleItem extends StatelessWidget {
   const FavArticleItem({
@@ -111,7 +112,7 @@ class FavArticleItem extends StatelessWidget {
             child: iconButton(
               iconSize: 18,
               onPressed: onDelete,
-              icon: const Icon(Icons.clear),
+              icon: const Icon(LucideIcons.x),
               iconColor: theme.colorScheme.outline,
             ),
           ),

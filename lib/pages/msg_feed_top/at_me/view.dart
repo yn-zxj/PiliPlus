@@ -18,6 +18,7 @@ import 'package:PiliPlus/utils/date_utils.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart' hide ListTile;
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class AtMePage extends StatefulWidget {
   const AtMePage({super.key});
@@ -44,7 +45,7 @@ class _AtMePageState extends State<AtMePage> {
             ),
             icon: Icon(
               size: 20,
-              Icons.settings,
+              LucideIcons.settings,
               color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.8),
             ),
           ),

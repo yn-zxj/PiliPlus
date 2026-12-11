@@ -19,8 +19,8 @@ import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:hive_ce/hive.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class SponsorBlockPage extends StatefulWidget {
   const SponsorBlockPage({super.key});
@@ -613,7 +613,7 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
                               alignment: .middle,
                               child: Icon(
                                 size: 14,
-                                MdiIcons.unfoldMoreHorizontal,
+                                LucideIcons.chevronsUpDown,
                                 color: isDisable
                                     ? theme.colorScheme.outline.withValues(
                                         alpha: 0.7,

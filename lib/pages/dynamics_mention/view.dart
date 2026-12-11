@@ -16,6 +16,7 @@ import 'package:PiliPlus/utils/extension/iterable_ext.dart';
 import 'package:PiliPlus/utils/extension/scroll_controller_ext.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class DynMentionPanel extends StatefulWidget {
   const DynMentionPanel({
@@ -125,7 +126,7 @@ class _DynMentionPanelState
               hintStyle: const TextStyle(fontSize: 14),
               prefixIcon: const Padding(
                 padding: EdgeInsets.only(left: 12, right: 4),
-                child: Icon(Icons.search, size: 20),
+                child: Icon(LucideIcons.search, size: 20),
               ),
               prefixIconConstraints: const .new(minHeight: 0, minWidth: 0),
               contentPadding: const EdgeInsets.symmetric(
@@ -144,7 +145,7 @@ class _DynMentionPanelState
                               color: theme.colorScheme.secondaryContainer,
                             ),
                             child: Icon(
-                              Icons.clear,
+                              LucideIcons.x,
                               size: 16,
                               color: theme.colorScheme.onSecondaryContainer,
                             ),
@@ -213,7 +214,7 @@ class _DynMentionPanelState
                         Get.back(result: _controller.mentionList);
                         _controller.showBtn.value = false;
                       },
-                      child: const Icon(Icons.check),
+                      child: const Icon(LucideIcons.check),
                     ),
                   ),
                 ),

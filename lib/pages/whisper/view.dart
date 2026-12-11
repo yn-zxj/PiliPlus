@@ -13,6 +13,7 @@ import 'package:PiliPlus/utils/theme_utils.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class WhisperPage extends StatefulWidget {
   const WhisperPage({super.key});
@@ -41,7 +42,7 @@ class _WhisperPageState extends State<WhisperPage> {
                     'https://www.bilibili.com/h5/follow/newFans?navhide=1&${ThemeUtils.themeUrl(theme.isDark)}',
               },
             ),
-            icon: const Icon(Icons.account_circle_outlined),
+            icon: const Icon(LucideIcons.circleUserRound),
           ),
           Obx(() {
             final outsideItem = _controller.outsideItem.value;

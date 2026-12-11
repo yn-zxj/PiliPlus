@@ -17,6 +17,7 @@ import 'package:PiliPlus/utils/grid.dart';
 import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class PopularSeriesPage extends StatefulWidget {
   const PopularSeriesPage({super.key});
@@ -158,7 +159,7 @@ class _PopularSeriesPageState extends State<PopularSeriesPage> with GridMixin {
                       item.name!,
                       style: const TextStyle(fontSize: 14),
                     ),
-                    trailing: isCurr ? const Icon(Icons.check, size: 20) : null,
+                    trailing: isCurr ? const Icon(LucideIcons.check, size: 20) : null,
                     contentPadding: const EdgeInsetsGeometry.symmetric(
                       horizontal: 16,
                     ),
@@ -183,7 +184,7 @@ class _PopularSeriesPageState extends State<PopularSeriesPage> with GridMixin {
               alignment: PlaceholderAlignment.middle,
               child: Icon(
                 size: 18,
-                Icons.keyboard_arrow_down,
+                LucideIcons.chevronDown,
                 color: colorScheme.onSurfaceVariant,
               ),
             ),

@@ -18,6 +18,7 @@ import 'package:cached_network_image_ce/cached_network_image.dart';
 import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart' hide ListTile;
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class SearchTrendingPage extends StatefulWidget {
   const SearchTrendingPage({super.key});
@@ -152,7 +153,7 @@ class _SearchTrendingPageState extends State<SearchTrendingPage> {
                 leading: index < _controller.topCount
                     ? const Icon(
                         size: 17,
-                        Icons.vertical_align_top_outlined,
+                        LucideIcons.arrowUpToLine,
                         color: Color(0xFFd1403e),
                       )
                     : Text(

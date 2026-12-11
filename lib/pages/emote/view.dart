@@ -13,6 +13,7 @@ import 'package:PiliPlus/utils/extension/theme_ext.dart';
 import 'package:PiliPlus/utils/theme_utils.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class EmotePanel extends StatefulWidget {
   final Function(Emote emote, double? width, double? height) onChoose;
@@ -152,7 +153,7 @@ class _EmotePanelState extends State<EmotePanel>
                                   'https://www.bilibili.com/h5/mall/emoji-package/home?navhide=1&${ThemeUtils.themeUrl(theme.isDark)}',
                             },
                           ),
-                          icon: const Icon(Icons.settings),
+                          icon: const Icon(LucideIcons.settings),
                         ),
                       ),
                       Expanded(
@@ -190,7 +191,7 @@ class _EmotePanelState extends State<EmotePanel>
   Widget _errorWidget([String? errMsg]) => Center(
     child: TextButton.icon(
       onPressed: _emotePanelController.onReload,
-      icon: const Icon(Icons.refresh),
+      icon: const Icon(LucideIcons.refreshCw),
       label: Text(errMsg ?? '没有数据'),
     ),
   );

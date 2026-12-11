@@ -15,6 +15,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class DanmakuBlockPage extends StatefulWidget {
   const DanmakuBlockPage({super.key});
@@ -93,7 +94,7 @@ class _DanmakuBlockPageState extends State<DanmakuBlockPage> {
           onPressed: () => _showAddDialog(
             DmBlockType.values[_controller.tabController.index],
           ),
-          child: const Icon(Icons.add),
+          child: const Icon(LucideIcons.plus),
         ),
       ),
     );
@@ -111,7 +112,7 @@ class _DanmakuBlockPageState extends State<DanmakuBlockPage> {
         final child = iconButton(
           iconSize: 20,
           tooltip: '删除',
-          icon: const Icon(Icons.delete_outlined),
+          icon: const Icon(LucideIcons.trash2),
           onPressed: () => showConfirmDialog(
             context: context,
             title: const Text('确定删除该规则？'),
@@ -135,7 +136,7 @@ class _DanmakuBlockPageState extends State<DanmakuBlockPage> {
                     iconButton(
                       iconSize: 20,
                       tooltip: '编辑',
-                      icon: const Icon(Icons.edit_outlined),
+                      icon: const Icon(LucideIcons.pencil),
                       onPressed: () => _showAddDialog(
                         DmBlockType.values[_controller.tabController.index],
                         initFilter: item.filter,

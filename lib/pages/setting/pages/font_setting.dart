@@ -14,6 +14,7 @@ import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class FontSettingPage extends StatefulWidget {
   const FontSettingPage({super.key});
@@ -139,7 +140,7 @@ class _FontSettingPageState extends State<FontSettingPage> {
                 _customFonts.remove(font);
                 setState(() {});
               },
-              icon: const Icon(Icons.clear),
+              icon: const Icon(LucideIcons.x),
             ),
           );
         },
@@ -247,7 +248,7 @@ class _FontSettingPageState extends State<FontSettingPage> {
                                   setState(() {});
                                 }
                               },
-                              icon: const Icon(Icons.add),
+                              icon: const Icon(LucideIcons.plus),
                             ),
                           ),
                         ],

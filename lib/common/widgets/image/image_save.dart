@@ -10,6 +10,7 @@ import 'package:PiliPlus/utils/utils.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 const _iconSize = 20.0;
 
@@ -95,7 +96,7 @@ void imageSaveDialog({
                             Get.back(),
                             UserHttp.toViewLater(aid: aid, bvid: bvid),
                           },
-                          icon: const Icon(Icons.watch_later_outlined),
+                          icon: const Icon(LucideIcons.clock),
                         ),
                       if (cover != null && cover.isNotEmpty) ...[
                         if (PlatformUtils.isMobile)
@@ -106,7 +107,7 @@ void imageSaveDialog({
                               Get.back();
                               ImageUtils.onShareImg(cover);
                             },
-                            icon: const Icon(Icons.share),
+                            icon: const Icon(LucideIcons.share2),
                           )
                         else
                           iconButton(
@@ -116,7 +117,7 @@ void imageSaveDialog({
                               Get.back();
                               Utils.copyText(cover);
                             },
-                            icon: const Icon(Icons.copy),
+                            icon: const Icon(LucideIcons.copy),
                           ),
                         iconButton(
                           iconSize: _iconSize,
@@ -129,7 +130,7 @@ void imageSaveDialog({
                               Get.back();
                             }
                           },
-                          icon: const Icon(Icons.download),
+                          icon: const Icon(LucideIcons.download),
                         ),
                       ],
                     ],

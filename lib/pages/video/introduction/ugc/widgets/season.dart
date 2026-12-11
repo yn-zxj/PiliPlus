@@ -4,6 +4,7 @@ import 'package:PiliPlus/models_new/video/video_detail/ugc_season.dart';
 import 'package:PiliPlus/pages/video/introduction/ugc/controller.dart';
 import 'package:PiliPlus/utils/extension/num_ext.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class SeasonPanel extends StatefulWidget {
   const SeasonPanel({
@@ -100,7 +101,7 @@ class _SeasonPanelState extends State<SeasonPanel> {
                 ),
                 const SizedBox(width: 6),
                 const Icon(
-                  Icons.arrow_forward_ios_outlined,
+                  LucideIcons.chevronRight,
                   size: 13,
                   semanticLabel: '查看',
                 ),

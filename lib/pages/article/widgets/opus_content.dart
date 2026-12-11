@@ -25,15 +25,14 @@ import 'package:PiliPlus/utils/parse_string.dart';
 import 'package:cached_network_image_ce/cached_network_image.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:re_highlight/languages/all.dart';
 import 'package:re_highlight/re_highlight.dart';
 import 'package:re_highlight/styles/github-dark.dart';
 import 'package:re_highlight/styles/github.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class OpusContent extends StatelessWidget {
   final List<ArticleContentModel> opus;
@@ -91,7 +90,7 @@ class OpusContent extends StatelessWidget {
                 icon = WidgetSpan(
                   alignment: .middle,
                   child: Icon(
-                    Icons.link,
+                    LucideIcons.link,
                     color: color,
                     size: iconSize,
                   ),
@@ -100,7 +99,7 @@ class OpusContent extends StatelessWidget {
                 icon = WidgetSpan(
                   alignment: .middle,
                   child: Icon(
-                    Icons.play_circle_outline_rounded,
+                    LucideIcons.circlePlay,
                     color: color,
                     size: iconSize,
                   ),
@@ -109,7 +108,7 @@ class OpusContent extends StatelessWidget {
                 icon = WidgetSpan(
                   alignment: .middle,
                   child: Icon(
-                    Icons.bar_chart_rounded,
+                    LucideIcons.chartNoAxesColumn,
                     size: iconSize,
                     color: colorScheme.primary,
                   ),
@@ -118,7 +117,7 @@ class OpusContent extends StatelessWidget {
                 icon = WidgetSpan(
                   alignment: .middle,
                   child: Icon(
-                    Icons.redeem_rounded,
+                    LucideIcons.gift,
                     size: iconSize,
                     color: colorScheme.primary,
                   ),
@@ -127,7 +126,7 @@ class OpusContent extends StatelessWidget {
                 icon = WidgetSpan(
                   alignment: .middle,
                   child: Icon(
-                    Icons.live_tv,
+                    LucideIcons.tv,
                     color: color,
                     size: iconSize,
                   ),
@@ -136,7 +135,7 @@ class OpusContent extends StatelessWidget {
                 icon = WidgetSpan(
                   alignment: .middle,
                   child: Icon(
-                    FontAwesomeIcons.comment,
+                    LucideIcons.messageCircle,
                     color: color,
                     size: 16,
                   ),
@@ -145,7 +144,7 @@ class OpusContent extends StatelessWidget {
                 icon = WidgetSpan(
                   alignment: .middle,
                   child: Icon(
-                    Icons.sports_esports_outlined,
+                    LucideIcons.gamepad2,
                     color: color,
                     size: 19,
                   ),
@@ -154,7 +153,7 @@ class OpusContent extends StatelessWidget {
                 icon = WidgetSpan(
                   alignment: .middle,
                   child: Icon(
-                    MdiIcons.musicCircleOutline,
+                    LucideIcons.disc3,
                     color: color,
                     size: iconSize,
                   ),
@@ -163,7 +162,7 @@ class OpusContent extends StatelessWidget {
                 icon = WidgetSpan(
                   alignment: .middle,
                   child: Icon(
-                    Icons.shopping_bag_outlined,
+                    LucideIcons.shoppingBag,
                     color: color,
                     size: iconSize,
                   ),
@@ -172,7 +171,7 @@ class OpusContent extends StatelessWidget {
                 icon = WidgetSpan(
                   alignment: .middle,
                   child: Icon(
-                    Icons.newspaper,
+                    LucideIcons.newspaper,
                     color: color,
                     size: iconSize,
                   ),
@@ -428,7 +427,7 @@ class OpusContent extends StatelessWidget {
                     return TextSpan(
                       children: [
                         const WidgetSpan(
-                          child: Icon(MdiIcons.circleMedium),
+                          child: Icon(LucideIcons.dot),
                           alignment: .middle,
                         ),
                         ...?e.children?.map((child) {
@@ -459,7 +458,7 @@ class OpusContent extends StatelessWidget {
                     return TextSpan(
                       children: [
                         const WidgetSpan(
-                          child: Icon(MdiIcons.circleMedium),
+                          child: Icon(LucideIcons.dot),
                           alignment: .middle,
                         ),
                         ...e.nodes!.map((item) {
@@ -547,7 +546,7 @@ class OpusContent extends StatelessWidget {
                         WidgetSpan(
                           alignment: .bottom,
                           child: Icon(
-                            Icons.error,
+                            LucideIcons.circleAlert,
                             size: 18,
                             color: colorScheme.outline,
                           ),
@@ -714,7 +713,7 @@ class OpusContent extends StatelessWidget {
                         height: 50,
                         alignment: .center,
                         child: Icon(
-                          Icons.bar_chart_rounded,
+                          LucideIcons.chartNoAxesColumn,
                           color: colorScheme.onSurfaceVariant,
                         ),
                       ),
@@ -1073,7 +1072,7 @@ class OpusContent extends StatelessWidget {
                         width: 60,
                         height: 42,
                         child: Icon(
-                          Icons.bar_chart_rounded,
+                          LucideIcons.chartNoAxesColumn,
                           color: colorScheme.onSurfaceVariant,
                         ),
                       ),
@@ -1450,7 +1449,7 @@ Widget opusCollection(ColorScheme colorScheme, ModuleCollection item) {
                             alignment: .middle,
                             child: Icon(
                               size: 18,
-                              Icons.article_outlined,
+                              LucideIcons.fileText,
                               color: colorScheme.outline,
                             ),
                           ),
@@ -1468,7 +1467,7 @@ Widget opusCollection(ColorScheme colorScheme, ModuleCollection item) {
                 ),
               ),
               Icon(
-                Icons.keyboard_arrow_right,
+                LucideIcons.chevronRight,
                 color: colorScheme.outline,
               ),
             ],

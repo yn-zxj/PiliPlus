@@ -16,6 +16,7 @@ import 'package:PiliPlus/utils/waterfall.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class MemberOpus extends StatefulWidget {
   const MemberOpus({
@@ -126,7 +127,7 @@ class _MemberOpusState extends State<MemberOpus>
                           .toList(),
                     ),
                   ),
-                  icon: const Icon(size: 20, Icons.sort),
+                  icon: const Icon(size: 20, LucideIcons.arrowDownWideNarrow),
                   label: Obx(
                     () {
                       final type = _controller.type.value;

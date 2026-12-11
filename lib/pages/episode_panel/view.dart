@@ -38,8 +38,8 @@ import 'package:easy_debounce/easy_debounce.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class EpisodePanel extends CommonSlidePage {
   const EpisodePanel({
@@ -724,8 +724,8 @@ class _EpisodePanelState extends State<EpisodePanel>
       iconSize: 22,
       tooltip: isFav ? '取消订阅' : '订阅',
       icon: isFav
-          ? const Icon(Icons.notifications_off_outlined)
-          : const Icon(Icons.notifications_active_outlined),
+          ? const Icon(LucideIcons.bellOff)
+          : const Icon(LucideIcons.bellRing),
       onPressed: () => _onFavSeason(isFav),
     );
   }
@@ -742,8 +742,8 @@ class _EpisodePanelState extends State<EpisodePanel>
       iconSize: 22,
       tooltip: isReversed ? '正序播放' : '倒序播放',
       icon: isReversed
-          ? const Icon(MdiIcons.sortDescending)
-          : const Icon(MdiIcons.sortAscending),
+          ? const Icon(LucideIcons.arrowDownWideNarrow)
+          : const Icon(LucideIcons.arrowUpNarrowWide),
       onPressed: () => {_popIfNeeded(), widget.onReverse!()},
     );
   });
@@ -756,8 +756,8 @@ class _EpisodePanelState extends State<EpisodePanel>
         iconSize: 22,
         tooltip: reversed ? '顺序' : '倒序',
         icon: reversed
-            ? const Icon(MdiIcons.sortNumericDescending)
-            : const Icon(MdiIcons.sortNumericAscending),
+            ? const Icon(LucideIcons.arrowDown10)
+            : const Icon(LucideIcons.arrowUp01),
         onPressed: () => setState(() => _setReverse(tabIndex, !reversed)),
       );
     },
@@ -782,19 +782,19 @@ class _EpisodePanelState extends State<EpisodePanel>
         iconButton(
           iconSize: 22,
           tooltip: '跳至顶部',
-          icon: const Icon(Icons.vertical_align_top),
+          icon: const Icon(LucideIcons.arrowUpToLine),
           onPressed: _jumpToTop,
         ),
         iconButton(
           iconSize: 22,
           tooltip: '跳至底部',
-          icon: const Icon(Icons.vertical_align_bottom),
+          icon: const Icon(LucideIcons.arrowDownToLine),
           onPressed: _jumpToBottom,
         ),
         iconButton(
           iconSize: 22,
           tooltip: '跳至当前',
-          icon: const Icon(Icons.my_location),
+          icon: const Icon(LucideIcons.locateFixed),
           onPressed: _jumpToCurrent,
         ),
         if (_isUgc) _buildDataReverseBtn,
@@ -804,7 +804,7 @@ class _EpisodePanelState extends State<EpisodePanel>
           iconButton(
             iconSize: 22,
             tooltip: '关闭',
-            icon: const Icon(Icons.close),
+            icon: const Icon(LucideIcons.x),
             onPressed: Get.back,
           ),
       ],

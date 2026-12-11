@@ -18,6 +18,7 @@ import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 // 收藏视频卡片 - 水平布局
 class FavVideoCardH extends StatelessWidget {
@@ -215,7 +216,7 @@ class FavVideoCardH extends StatelessWidget {
               right: 0,
               bottom: -8,
               child: iconButton(
-                icon: const Icon(Icons.clear),
+                icon: const Icon(LucideIcons.x),
                 tooltip: '取消收藏',
                 iconColor: colorScheme.outline,
                 onPressed: () => showDialog(

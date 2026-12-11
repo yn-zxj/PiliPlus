@@ -10,6 +10,7 @@ import 'package:PiliPlus/utils/request_utils.dart';
 import 'package:PiliPlus/utils/utils.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class FavSearchPage extends StatefulWidget {
   const FavSearchPage({super.key});
@@ -65,7 +66,7 @@ class _FavSearchPageState
     Obx(
       () {
         return PopupMenuButton<FavOrderType>(
-          icon: const Icon(Icons.sort),
+          icon: const Icon(LucideIcons.arrowDownWideNarrow),
           requestFocus: false,
           initialValue: controller.order.value,
           tooltip: '排序方式',

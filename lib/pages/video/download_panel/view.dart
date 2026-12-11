@@ -28,10 +28,10 @@ import 'package:PiliPlus/utils/utils.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:super_sliver_list/super_sliver_list.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class DownloadPanel extends StatefulWidget {
   const DownloadPanel({
@@ -173,8 +173,8 @@ class _DownloadPanelState extends State<DownloadPanel> {
               },
               icon: Icon(
                 _downloadService.cachePlayInfo
-                    ? Icons.subtitles_outlined
-                    : Icons.subtitles_off_outlined,
+                    ? LucideIcons.captions
+                    : LucideIcons.captionsOff,
                 color: _downloadService.cachePlayInfo
                     ? colorScheme.onSurfaceVariant
                     : colorScheme.outline,
@@ -190,8 +190,8 @@ class _DownloadPanelState extends State<DownloadPanel> {
                     padding: const .only(left: 6),
                     child: Icon(
                       data.contains(ConnectivityResult.wifi)
-                          ? Icons.wifi
-                          : Icons.signal_cellular_alt,
+                          ? LucideIcons.wifi
+                          : LucideIcons.signal,
                       size: 20,
                       color: colorScheme.primary,
                     ),
@@ -204,7 +204,7 @@ class _DownloadPanelState extends State<DownloadPanel> {
             Padding(
               padding: const .only(left: 6),
               child: Icon(
-                Icons.wifi,
+                LucideIcons.wifi,
                 size: 20,
                 color: colorScheme.primary,
               ),
@@ -227,7 +227,7 @@ class _DownloadPanelState extends State<DownloadPanel> {
           ),
           Icon(
             size: 18,
-            Icons.keyboard_arrow_down,
+            LucideIcons.chevronDown,
             color: colorScheme.onSurfaceVariant,
           ),
         ],
@@ -566,7 +566,7 @@ class _DownloadPanelState extends State<DownloadPanel> {
                                   color: colorScheme.secondary.withValues(
                                     alpha: 0.8,
                                   ),
-                                  FontAwesomeIcons.circleDown,
+                                  LucideIcons.circleArrowDown,
                                 ),
                               ),
                           ],

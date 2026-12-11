@@ -33,6 +33,7 @@ import 'package:PiliPlus/utils/utils.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class HorizontalMemberPage extends StatefulWidget {
   const HorizontalMemberPage({
@@ -201,7 +202,7 @@ class _HorizontalMemberPageState extends State<HorizontalMemberPage> {
         ..lastAid = widget.videoDetailController.aid.toString()
         ..queryBySort(),
       icon: Icon(
-        Icons.sort,
+        LucideIcons.arrowDownWideNarrow,
         size: 16,
         color: colorScheme.secondary,
       ),

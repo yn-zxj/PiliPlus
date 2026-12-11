@@ -9,6 +9,7 @@ import 'package:PiliPlus/utils/extension/theme_ext.dart';
 import 'package:PiliPlus/utils/utils.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class WhisperLinkSettingPage extends StatefulWidget {
   const WhisperLinkSettingPage({
@@ -80,7 +81,7 @@ class _WhisperLinkSettingPageState extends State<WhisperLinkSettingPage> {
             onTap: _controller.report,
             title: const Text('举报', style: TextStyle(fontSize: 14)),
             trailing: Icon(
-              Icons.keyboard_arrow_right,
+              LucideIcons.chevronRight,
               color: theme.colorScheme.outline,
             ),
           ),
@@ -155,7 +156,7 @@ class _WhisperLinkSettingPageState extends State<WhisperLinkSettingPage> {
                         ),
                         trailing: Icon(
                           size: 22,
-                          Icons.keyboard_arrow_right,
+                          LucideIcons.chevronRight,
                           color: theme.colorScheme.outline,
                         ),
                       );

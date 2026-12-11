@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class ForwardSeekIndicator extends StatefulWidget {
   final ValueChanged<Duration> onSubmitted;
@@ -70,7 +71,7 @@ class ForwardSeekIndicatorState extends State<ForwardSeekIndicator> {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               const Icon(
-                Icons.fast_forward,
+                LucideIcons.fastForward,
                 size: 24.0,
                 color: Colors.white,
               ),

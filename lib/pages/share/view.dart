@@ -10,6 +10,7 @@ import 'package:flutter/services.dart' show LengthLimitingTextInputFormatter;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class UserModel {
   UserModel({
@@ -93,7 +94,7 @@ class _SharePanelState extends State<SharePanel> {
                   size: 32,
                   iconSize: 18,
                   tooltip: '关闭',
-                  icon: const Icon(Icons.clear),
+                  icon: const Icon(LucideIcons.x),
                   onPressed: Get.back,
                 ),
               ],
@@ -159,7 +160,7 @@ class _SharePanelState extends State<SharePanel> {
                                         ),
                                       ),
                                       child: const Icon(
-                                        Icons.check,
+                                        LucideIcons.check,
                                         size: 20,
                                         color: Colors.white,
                                       ),
@@ -205,7 +206,7 @@ class _SharePanelState extends State<SharePanel> {
                               color: theme.colorScheme.onInverseSurface,
                             ),
                             child: Icon(
-                              Icons.person_add_alt,
+                              LucideIcons.userPlus,
                               color: theme.colorScheme.onSurfaceVariant,
                             ),
                           ),

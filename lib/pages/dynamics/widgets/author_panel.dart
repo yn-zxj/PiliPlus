@@ -31,6 +31,7 @@ import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class AuthorPanel extends StatelessWidget {
   final DynamicItemModel item;
@@ -151,7 +152,7 @@ class AuthorPanel extends StatelessWidget {
                 padding: WidgetStatePropertyAll(EdgeInsets.zero),
               ),
               onPressed: () => morePanel(context),
-              icon: const Icon(Icons.more_vert_outlined, size: 18),
+              icon: const Icon(LucideIcons.ellipsisVertical, size: 18),
             ),
           );
     final moduleTagText = !isDetail ? item.modules.moduleTag?.text : null;
@@ -301,7 +302,7 @@ class AuthorPanel extends StatelessWidget {
                     UserHttp.toViewLater(bvid: bvid);
                   },
                   minLeadingWidth: 0,
-                  leading: const Icon(Icons.watch_later_outlined, size: 19),
+                  leading: const Icon(LucideIcons.clock, size: 19),
                   title: Text(
                     '稍后再看',
                     style: theme.textTheme.titleSmall,
@@ -313,7 +314,7 @@ class AuthorPanel extends StatelessWidget {
                   SavePanel.toSavePanel(item: item);
                 },
                 minLeadingWidth: 0,
-                leading: const Icon(Icons.save_alt, size: 19),
+                leading: const Icon(LucideIcons.download, size: 19),
                 title: Text('保存动态', style: theme.textTheme.titleSmall!),
               ),
               ListTile(
@@ -321,7 +322,7 @@ class AuthorPanel extends StatelessWidget {
                   '分享动态',
                   style: theme.textTheme.titleSmall,
                 ),
-                leading: const Icon(Icons.share_outlined, size: 19),
+                leading: const Icon(LucideIcons.share2, size: 19),
                 onTap: () {
                   Get.back();
                   ShareUtils.shareText(
@@ -334,7 +335,7 @@ class AuthorPanel extends StatelessWidget {
                   item.modules.moduleDynamic?.major?.blocked == null)
                 ListTile(
                   title: Text('分享至消息', style: theme.textTheme.titleSmall),
-                  leading: const Icon(Icons.forward_to_inbox, size: 19),
+                  leading: const Icon(LucideIcons.mailPlus, size: 19),
                   onTap: () {
                     Get.back();
                     try {
@@ -376,7 +377,7 @@ class AuthorPanel extends StatelessWidget {
                   '临时屏蔽：${moduleAuthor.name}',
                   style: theme.textTheme.titleSmall,
                 ),
-                leading: const Icon(Icons.visibility_off_outlined, size: 19),
+                leading: const Icon(LucideIcons.eyeOff, size: 19),
                 onTap: () {
                   Get.back();
                   onBlock?.call();
@@ -411,7 +412,7 @@ class AuthorPanel extends StatelessWidget {
                       onSetTop!(moduleAuthor.isTop ?? false, item.idStr);
                     },
                     minLeadingWidth: 0,
-                    leading: const Icon(Icons.vertical_align_top, size: 19),
+                    leading: const Icon(LucideIcons.arrowUpToLine, size: 19),
                     title: Text(
                       '${moduleAuthor.isTop == true ? '取消' : ''}置顶',
                       style: theme.textTheme.titleSmall!,
@@ -477,7 +478,7 @@ class AuthorPanel extends StatelessWidget {
                     },
                     minLeadingWidth: 0,
                     leading: const Icon(
-                      Icons.mark_unread_chat_alt_outlined,
+                      LucideIcons.messageCircleMore,
                       size: 19,
                     ),
                     title: Text(
@@ -532,7 +533,7 @@ class AuthorPanel extends StatelessWidget {
                       );
                     },
                     minLeadingWidth: 0,
-                    leading: const Icon(Icons.visibility, size: 19),
+                    leading: const Icon(LucideIcons.eye, size: 19),
                     title: Text('可见范围', style: theme.textTheme.titleSmall!),
                   ),
                 if (onEdit != null)
@@ -542,7 +543,7 @@ class AuthorPanel extends StatelessWidget {
                       onEdit!();
                     },
                     minLeadingWidth: 0,
-                    leading: const Icon(Icons.edit_note, size: 19),
+                    leading: const Icon(LucideIcons.notebookPen, size: 19),
                     title: Text('编辑动态', style: theme.textTheme.titleSmall!),
                   ),
                 if (onRemove != null)
@@ -576,7 +577,7 @@ class AuthorPanel extends StatelessWidget {
                     },
                     minLeadingWidth: 0,
                     leading: Icon(
-                      Icons.delete_outline,
+                      LucideIcons.trash2,
                       color: theme.colorScheme.error,
                       size: 19,
                     ),
@@ -598,7 +599,7 @@ class AuthorPanel extends StatelessWidget {
                     ),
                   ),
                   leading: Icon(
-                    Icons.error_outline_outlined,
+                    LucideIcons.circleAlert,
                     size: 19,
                     color: theme.colorScheme.error,
                   ),
@@ -618,7 +619,7 @@ class AuthorPanel extends StatelessWidget {
                     ),
                   ),
                   leading: Icon(
-                    Icons.error_outline_outlined,
+                    LucideIcons.circleAlert,
                     size: 19,
                     color: theme.colorScheme.error,
                   ),

@@ -8,6 +8,7 @@ import 'package:PiliPlus/utils/date_utils.dart';
 import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class MemberCheeseItem extends StatelessWidget {
   const MemberCheeseItem({
@@ -64,7 +65,7 @@ class MemberCheeseItem extends StatelessWidget {
             child: iconButton(
               tooltip: '移除',
               onPressed: onRemove,
-              icon: const Icon(Icons.clear),
+              icon: const Icon(LucideIcons.x),
               iconColor: theme.colorScheme.outline,
             ),
           ),

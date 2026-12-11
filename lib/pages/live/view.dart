@@ -23,8 +23,8 @@ import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:PiliPlus/utils/theme_utils.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class LivePage extends StatefulWidget {
   const LivePage({super.key});
@@ -146,8 +146,8 @@ class _LivePageState extends State<LivePage>
             context: context,
             tooltip: '切换${controller.showFirstFrame ? '封面' : '首帧'}',
             icon: controller.showFirstFrame
-                ? const Icon(MdiIcons.alphaFBox)
-                : const Icon(MdiIcons.image),
+                ? const Icon(LucideIcons.square)
+                : const Icon(LucideIcons.image),
             onPressed: () {
               controller.showFirstFrame = !controller.showFirstFrame;
               setState(() {});
@@ -159,7 +159,7 @@ class _LivePageState extends State<LivePage>
             iconSize: 16,
             context: context,
             tooltip: '游戏赛事',
-            icon: const Icon(Icons.gamepad),
+            icon: const Icon(LucideIcons.gamepad2),
             onPressed: () => Get.toNamed(
               '/webview',
               parameters: {
@@ -175,7 +175,7 @@ class _LivePageState extends State<LivePage>
             iconSize: 16,
             context: context,
             tooltip: '全部标签',
-            icon: const Icon(Icons.widgets),
+            icon: const Icon(LucideIcons.layoutGrid),
             onPressed: () => Get.to(const LiveAreaPage()),
           ),
         ],
@@ -346,7 +346,7 @@ class _LivePageState extends State<LivePage>
                         color: colorScheme.onInverseSurface,
                       ),
                       child: Icon(
-                        Icons.keyboard_arrow_right,
+                        LucideIcons.chevronRight,
                         color: colorScheme.onSurfaceVariant,
                       ),
                     ),
