@@ -466,6 +466,13 @@ class _LiveRoomPageState extends State<LiveRoomPage>
           ScaffoldLayout(
             appBar: isWindowMode && isFullScreen && !isPortrait
                 ? null
+                : !isFullScreen &&
+                      Platform.isMacOS &&
+                      !Pref.showWindowTitleBar
+                ? Padding(
+                    padding: const EdgeInsets.only(left: 72),
+                    child: _buildAppBar(isFullScreen),
+                  )
                 : _buildAppBar(isFullScreen),
             body: isPortrait
                 ? Obx(

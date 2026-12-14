@@ -152,30 +152,55 @@ class _PagePanelState extends State<PagePanel> {
         : null;
 
     if (widget.showEpisodes != null) {
+      final surface = context.surfaceColors;
       final header = Padding(
-        padding: const .only(top: 8, bottom: 2),
+        padding: EdgeInsets.only(
+          top: widget.showList ? 8 : 2,
+          bottom: widget.showList ? 4 : 2,
+        ),
         child: Row(
-          mainAxisAlignment: .spaceBetween,
           children: [
-            const Text('视频选集 '),
+            const Text(
+              '视频选集',
+              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+            ),
+            const SizedBox(width: 8),
             Expanded(
               child: Text(
-                ' 正在播放：${_parts[_index].part}',
+                '正在播放：${_parts[_index].part}',
                 overflow: .ellipsis,
-                style: TextStyle(fontSize: 12, color: colorScheme.outline),
+                style: TextStyle(
+                  fontSize: 12,
+                  color: surface.mutedForeground,
+                ),
               ),
             ),
-            const SizedBox(width: 10),
+            const SizedBox(width: 8),
             SizedBox(
-              height: 34,
+              height: 30,
               child: TextButton(
                 style: const ButtonStyle(
-                  padding: WidgetStatePropertyAll(.zero),
+                  padding: WidgetStatePropertyAll(
+                    EdgeInsets.symmetric(horizontal: 10),
+                  ),
+                  minimumSize: WidgetStatePropertyAll(Size.zero),
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  shape: WidgetStatePropertyAll(AppShape.pill),
                 ),
                 onPressed: () => widget.showEpisodes!(type: .part),
-                child: Text(
-                  '共${_parts.length}集',
-                  style: const TextStyle(fontSize: 13),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  spacing: 2,
+                  children: [
+                    Text(
+                      '共${_parts.length}集',
+                      style: const TextStyle(
+                        fontSize: 12.5,
+                        fontFeatures: [FontFeature.tabularFigures()],
+                      ),
+                    ),
+                    const Icon(LucideIcons.chevronRight, size: 14),
+                  ],
                 ),
               ),
             ),

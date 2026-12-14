@@ -9,6 +9,8 @@ import 'package:PiliPlus/common/widgets/elastic_press.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/keep_alive_wrapper.dart';
+import 'package:PiliPlus/common/widgets/scroll_behavior.dart'
+    show NoOverscrollIndicator;
 import 'package:PiliPlus/common/widgets/scroll_physics.dart'
     show tabBarScrollPhysics;
 import 'package:PiliPlus/common/widgets/stat/stat.dart';
@@ -27,7 +29,6 @@ import 'package:PiliPlus/pages/common/common_intro_controller.dart';
 import 'package:PiliPlus/pages/common/slide/common_slide_page.dart';
 import 'package:PiliPlus/pages/video/introduction/pgc/controller.dart';
 import 'package:PiliPlus/pages/video/introduction/ugc/controller.dart';
-import 'package:PiliPlus/pages/video/introduction/ugc/widgets/page.dart';
 import 'package:PiliPlus/utils/accounts.dart';
 import 'package:PiliPlus/utils/date_utils.dart';
 import 'package:PiliPlus/utils/duration_utils.dart';
@@ -97,6 +98,48 @@ class _EpisodePanelState extends State<EpisodePanel>
   late final _rxTabIndex = Rx(_tabIndex());
   late bool _reverse;
   late final List<bool> _reverseList;
+
+  // expand state for multi-part collection episodes (keyed by tab + bvid/aid)
+  final Map<String, bool> _expandedEpisodes = {};
+
+  String _episodeExpandKey(
+    int tabIndex,
+    ugc.BaseEpisodeItem episode,
+    int index,
+  ) {
+    if (episode is ugc.EpisodeItem) {
+      return '$tabIndex:${episode.bvid ?? episode.aid ?? index}';
+    }
+    return '$tabIndex:$index';
+  }
+
+  bool _isEpisodeExpanded(
+    int tabIndex,
+    ugc.BaseEpisodeItem episode,
+    int index,
+  ) {
+    if (episode is! ugc.EpisodeItem ||
+        episode.pages == null ||
+        episode.pages!.length <= 1) {
+      return false;
+    }
+    final key = _episodeExpandKey(tabIndex, episode, index);
+    final manual = _expandedEpisodes[key];
+    if (manual != null) return manual;
+    return tabIndex == _tabIndex() && index == _itemIndex();
+  }
+
+  void _toggleEpisodeExpanded(
+    int tabIndex,
+    ugc.EpisodeItem episode,
+    int index,
+  ) {
+    final key = _episodeExpandKey(tabIndex, episode, index);
+    final current = _isEpisodeExpanded(tabIndex, episode, index);
+    setState(() {
+      _expandedEpisodes[key] = !current;
+    });
+  }
 
   bool _isReversed(int tabIndex) {
     if (_hasSections) {
@@ -320,6 +363,7 @@ class _EpisodePanelState extends State<EpisodePanel>
       episodes: episodes,
       isReversed: isReversed,
       bottomPadding: padding.bottom + 100,
+      isExpanded: (ep, i) => _isEpisodeExpanded(tabIndex, ep, i),
     );
 
     final position = _hasSections
@@ -419,21 +463,41 @@ class _EpisodePanelState extends State<EpisodePanel>
           length: episodes.length,
           isCurrItem: isCurrItem,
         );
-        if (episode is ugc.EpisodeItem && episode.pages!.length > 1) {
+        if (episode is ugc.EpisodeItem &&
+            episode.pages != null &&
+            episode.pages!.length > 1) {
+          final isExpanded = _isEpisodeExpanded(tabIndex, episode, index);
+          final boxHeight =
+              calcSubPartsBoxHeight(
+                episode.pages!.length,
+                expanded: isExpanded,
+              ) -
+              kSubPartsBottomMargin;
           return Column(
             mainAxisSize: .min,
             crossAxisAlignment: .start,
             children: [
-              episodeItem, // 110
+              episodeItem, // 112
               Padding(
-                padding: const .symmetric(horizontal: 12, vertical: 5), // 10
-                child: PagePanel(
-                  // 45
-                  onBack: _isSidePanel ? null : _pop,
-                  parts: isCurrItem ? null : episode.pages,
-                  cover: episode.arc?.pic,
-                  bvid: episode.bvid ?? IdUtils.av2bv(episode.aid!),
-                  ugcIntroController: _ugcController,
+                padding: const EdgeInsets.fromLTRB(
+                  12,
+                  0,
+                  12,
+                  kSubPartsBottomMargin,
+                ),
+                child: SizedBox(
+                  height: boxHeight,
+                  child: _CollapsibleSubParts(
+                    isCurrEpisode: isCurrItem,
+                    isExpanded: isExpanded,
+                    onToggleExpand: () =>
+                        _toggleEpisodeExpanded(tabIndex, episode, index),
+                    onBack: _isSidePanel ? null : _pop,
+                    parts: episode.pages!,
+                    cover: episode.arc?.pic,
+                    bvid: episode.bvid ?? IdUtils.av2bv(episode.aid!),
+                    ugcIntroController: _ugcController,
+                  ),
                 ),
               ),
             ],
@@ -441,7 +505,10 @@ class _EpisodePanelState extends State<EpisodePanel>
         }
         return episodeItem;
       },
-      itemExtentBuilder: (index, _) => calcItemHeight(episodes[index]),
+      itemExtentBuilder: (index, _) => calcItemHeight(
+        episodes[index],
+        isExpanded: _isEpisodeExpanded(tabIndex, episodes[index], index),
+      ),
     );
 
     child = CustomScrollView(
@@ -829,12 +896,18 @@ class _EpisodePanelState extends State<EpisodePanel>
   Widget _buildToolbar() {
     final surface = context.surfaceColors;
     return Container(
-      height: 52,
-      padding: EdgeInsets.symmetric(horizontal: !_isSidePanel ? 14 : 8),
+      height: _isSidePanel ? 44 : 52,
+      padding: _isSidePanel
+          ? const EdgeInsets.fromLTRB(4, 2, 10, 6)
+          : const EdgeInsets.symmetric(horizontal: 14),
       decoration: BoxDecoration(
-        color: surface.card,
+        color: _isSidePanel ? Colors.transparent : surface.card,
         border: Border(
-          bottom: BorderSide(color: surface.border),
+          bottom: BorderSide(
+            color: _isSidePanel
+                ? surface.border.withValues(alpha: .7)
+                : surface.border,
+          ),
         ),
       ),
       child: Row(
@@ -875,6 +948,311 @@ class _EpisodePanelState extends State<EpisodePanel>
             ),
           ],
         ],
+      ),
+    );
+  }
+}
+
+class _CollapsibleSubParts extends StatefulWidget {
+  const _CollapsibleSubParts({
+    required this.isCurrEpisode,
+    required this.isExpanded,
+    required this.onToggleExpand,
+    required this.ugcIntroController,
+    required this.parts,
+    this.bvid,
+    this.cover,
+    this.onBack,
+  });
+
+  final bool isCurrEpisode;
+  final bool isExpanded;
+  final VoidCallback onToggleExpand;
+  final UgcIntroController ugcIntroController;
+  final List<Part> parts;
+  final String? bvid;
+  final String? cover;
+  final VoidCallback? onBack;
+
+  @override
+  State<_CollapsibleSubParts> createState() => _CollapsibleSubPartsState();
+}
+
+class _CollapsibleSubPartsState extends State<_CollapsibleSubParts> {
+  late final ScrollController _scrollController;
+  late List<Part> _parts;
+  String? _bvid;
+
+  UgcIntroController get _ugcController => widget.ugcIntroController;
+  int get _partIndex => _ugcController.partIndex;
+
+  @override
+  void initState() {
+    super.initState();
+    _scrollController = ScrollController(keepScrollOffset: false);
+    _reset();
+    if (widget.isExpanded && widget.isCurrEpisode && _partIndex > 0) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _jumpToCurrent());
+    }
+  }
+
+  @override
+  void didUpdateWidget(_CollapsibleSubParts oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.parts != oldWidget.parts ||
+        widget.isCurrEpisode != oldWidget.isCurrEpisode) {
+      _reset();
+    }
+    if (widget.isExpanded && !oldWidget.isExpanded && widget.isCurrEpisode) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _jumpToCurrent());
+    }
+  }
+
+  @override
+  void dispose() {
+    _ugcController.indexNotifier.removeListener(_listener);
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  void _reset() {
+    _parts = widget.parts;
+    if (widget.isCurrEpisode) {
+      _initIfNeeded();
+      _ugcController.indexNotifier.addListener(_listener);
+    } else {
+      _ugcController.indexNotifier.removeListener(_listener);
+    }
+  }
+
+  (bool bvidChanged, bool dispose) _initIfNeeded() {
+    final videoDetail = _ugcController.videoDetail.rawValue;
+    if (!videoDetail.hasParts) return const (true, true);
+    final currBvid = _ugcController.videoDetailCtr.bvid;
+    final bvidChanged = _bvid != currBvid;
+    _bvid = currBvid;
+    _parts = videoDetail.pages!;
+    return (bvidChanged, false);
+  }
+
+  void _listener() {
+    final (bool bvidChanged, bool dispose) = _initIfNeeded();
+    if (dispose || !mounted) return;
+    setState(() {});
+    if (widget.isExpanded) {
+      _jumpToCurrent(anim: !bvidChanged);
+    }
+  }
+
+  void _jumpToCurrent({bool anim = false}) {
+    if (!mounted || !_scrollController.hasClients) return;
+    final idx = _partIndex;
+    if (idx < 0 || idx >= _parts.length) return;
+    final position = _scrollController.position;
+    if (position.maxScrollExtent <= 0) return;
+    final target = (idx * kSubPartRowHeight - position.viewportDimension * 0.35)
+        .clamp(0.0, position.maxScrollExtent);
+    if (anim) {
+      position.animateTo(
+        target,
+        duration: const Duration(milliseconds: 280),
+        curve: Curves.easeOutCubic,
+      );
+    } else {
+      position.jumpTo(target);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    final surface = context.surfaceColors;
+    final primary = colorScheme.primary;
+    final currIdx = widget.isCurrEpisode ? _partIndex : -1;
+    final hasValidCurr = currIdx >= 0 && currIdx < _parts.length;
+
+    return Material(
+      color: surface.isDark
+          ? surface.muted.withValues(alpha: .72)
+          : surface.card,
+      shape: AppShape.all(
+        AppCorner.md,
+        border: widget.isCurrEpisode
+            ? primary.withValues(alpha: surface.isDark ? .35 : .24)
+            : surface.border,
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        children: [
+          SizedBox(
+            height: kSubPartsHeaderHeight,
+            child: InkWell(
+              onTap: widget.onToggleExpand,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                child: Row(
+                  spacing: 6,
+                  children: [
+                    Icon(
+                      LucideIcons.listVideo,
+                      size: 14,
+                      color: widget.isCurrEpisode
+                          ? primary
+                          : surface.mutedForeground,
+                    ),
+                    Expanded(
+                      child: Text(
+                        hasValidCurr
+                            ? '正在播放 P${currIdx + 1} · ${_parts[currIdx].part ?? ''}'
+                            : '视频分P',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color: widget.isCurrEpisode
+                              ? primary
+                              : colorScheme.onSurface,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
+                      ),
+                    ),
+                    Text(
+                      '共${_parts.length}集',
+                      style: TextStyle(
+                        fontSize: 11.5,
+                        color: surface.mutedForeground,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
+                    ),
+                    Icon(
+                      widget.isExpanded
+                          ? LucideIcons.chevronUp
+                          : LucideIcons.chevronDown,
+                      size: 15,
+                      color: surface.mutedForeground,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          if (widget.isExpanded) ...[
+            Divider(height: 1, thickness: 1, color: surface.border),
+            Expanded(
+              child: ScrollConfiguration(
+                behavior: const NoOverscrollIndicator(),
+                child: Scrollbar(
+                  controller: _scrollController,
+                  child: ListView.builder(
+                    controller: _scrollController,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 6,
+                      vertical: 4,
+                    ),
+                    itemExtent: kSubPartRowHeight,
+                    itemCount: _parts.length,
+                    itemBuilder: (context, index) => _buildPartRow(
+                      context,
+                      index,
+                      isCurrPart: currIdx == index,
+                      primary: primary,
+                      colorScheme: colorScheme,
+                      surface: surface,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPartRow(
+    BuildContext context,
+    int index, {
+    required bool isCurrPart,
+    required Color primary,
+    required ColorScheme colorScheme,
+    required PiliSurfaceColors surface,
+  }) {
+    final item = _parts[index];
+    final duration = item.duration;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 2),
+      child: Material(
+        color: isCurrPart
+            ? primary.withValues(alpha: surface.isDark ? .20 : .11)
+            : Colors.transparent,
+        shape: AppShape.all(
+          AppCorner.sm,
+          border: isCurrPart ? primary.withValues(alpha: .32) : null,
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: () {
+            widget.onBack?.call();
+            if (isCurrPart) return;
+            _ugcController.onChangeEpisode(
+              item
+                ..bvid ??= widget.bvid
+                ..cover ??= widget.cover,
+            );
+          },
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            child: Row(
+              spacing: 8,
+              children: [
+                if (isCurrPart)
+                  Image.asset(
+                    Assets.livingStatic,
+                    color: primary,
+                    height: 11,
+                    cacheHeight: 11.cacheSize(context),
+                    semanticLabel: '正在播放：',
+                  ),
+                Text(
+                  'P${index + 1}',
+                  style: TextStyle(
+                    fontSize: 11.5,
+                    fontWeight: isCurrPart ? FontWeight.w700 : FontWeight.w600,
+                    color: isCurrPart ? primary : surface.mutedForeground,
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
+                ),
+                Expanded(
+                  child: Text(
+                    item.part ?? '',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: isCurrPart
+                          ? FontWeight.w600
+                          : FontWeight.w400,
+                      color: isCurrPart ? primary : colorScheme.onSurface,
+                    ),
+                  ),
+                ),
+                if (duration != null && duration > 0)
+                  Text(
+                    DurationUtils.formatDuration(duration),
+                    style: TextStyle(
+                      fontSize: 11,
+                      color: isCurrPart
+                          ? primary.withValues(alpha: .85)
+                          : surface.mutedForeground,
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

@@ -1,6 +1,7 @@
 import 'dart:io' show Platform;
 import 'dart:math' as math;
 
+import 'package:PiliPlus/common/widgets/simple_app_bar.dart';
 import 'package:PiliPlus/common/widgets/slotted_layout_helper.dart';
 import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:flutter/rendering.dart' show ChildLayoutHelper;
@@ -24,6 +25,7 @@ class SimpleScaffold extends StatelessWidget {
   Widget build(BuildContext context) {
     Widget? effectiveAppBar = appBar;
     if (effectiveAppBar != null &&
+        effectiveAppBar is! SimpleAppBar &&
         Platform.isMacOS &&
         !Pref.showWindowTitleBar &&
         (ModalRoute.of(context)?.canPop ?? false)) {

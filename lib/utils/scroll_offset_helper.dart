@@ -7,7 +7,23 @@ const double _kTopPadding = 7;
 const double _kBottomPadding = 100;
 
 const double _kItemHeight = 112;
-const double _kMultiItemHeight = 167;
+const double kSubPartsHeaderHeight = 36;
+const double kSubPartRowHeight = 38;
+const double kSubPartsListVerticalPadding = 8;
+const double kSubPartsBottomMargin = 8;
+const int kSubPartsMaxVisibleRows = 6;
+
+double calcSubPartsBoxHeight(int partCount, {required bool expanded}) {
+  if (!expanded) {
+    return kSubPartsHeaderHeight + kSubPartsBottomMargin;
+  }
+  final visibleRows = math.min(partCount, kSubPartsMaxVisibleRows);
+  return kSubPartsHeaderHeight +
+      1 +
+      visibleRows * kSubPartRowHeight +
+      kSubPartsListVerticalPadding +
+      kSubPartsBottomMargin;
+}
 
 double adjustScrollOffset({
   double extent = _kItemHeight,
@@ -31,9 +47,15 @@ double adjustScrollOffset({
   return offset;
 }
 
-double calcItemHeight(ugc.BaseEpisodeItem episode) {
-  if (episode is ugc.EpisodeItem && episode.pages!.length > 1) {
-    return _kMultiItemHeight; // 110 + 2 + 10 + 45
+double calcItemHeight(
+  ugc.BaseEpisodeItem episode, {
+  bool isExpanded = false,
+}) {
+  if (episode is ugc.EpisodeItem &&
+      episode.pages != null &&
+      episode.pages!.length > 1) {
+    return _kItemHeight +
+        calcSubPartsBoxHeight(episode.pages!.length, expanded: isExpanded);
   }
   return _kItemHeight;
 }
@@ -44,14 +66,22 @@ double calcItemHeight(ugc.BaseEpisodeItem episode) {
   bool isReversed = false,
   double topPadding = _kTopPadding,
   double bottomPadding = _kBottomPadding,
+  bool Function(ugc.BaseEpisodeItem episode, int index)? isExpanded,
 }) {
+  double heightOf(int i) => calcItemHeight(
+    episodes[i],
+    isExpanded: isExpanded?.call(episodes[i], i) ?? false,
+  );
   double offset = 0;
   for (var i = 0; i < index; i++) {
-    offset += calcItemHeight(episodes[i]);
+    offset += heightOf(i);
   }
-  final remain = (episodes.length - index - 1) * _kItemHeight /* min */;
+  double remain = 0;
+  for (var i = index + 1; i < episodes.length; i++) {
+    remain += heightOf(i);
+  }
   return (
-    calcItemHeight(episodes[index]),
+    heightOf(index),
     offset + (isReversed ? bottomPadding : topPadding),
     remain + (isReversed ? topPadding : bottomPadding),
   );

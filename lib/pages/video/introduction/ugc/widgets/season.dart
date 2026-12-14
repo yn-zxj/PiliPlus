@@ -12,11 +12,13 @@ class SeasonPanel extends StatefulWidget {
   const SeasonPanel({
     super.key,
     this.canTap = true,
+    this.padding = const EdgeInsets.only(top: 10),
     required this.showEpisodes,
     required this.ugcIntroController,
   });
 
   final bool canTap;
+  final EdgeInsetsGeometry padding;
   final ShowEpisodes showEpisodes;
   final UgcIntroController ugcIntroController;
 
@@ -67,63 +69,63 @@ class _SeasonPanelState extends State<SeasonPanel> {
   @override
   Widget build(BuildContext context) {
     final surface = context.surfaceColors;
-    return Padding(
-      padding: const .only(top: 10),
-      child: ElasticPress(
-        maxGrowth: 4,
-        child: Material(
-          color: surface.card,
-          shape: AppShape.all(AppCorner.md, border: surface.border),
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: widget.canTap
-                ? () => widget.showEpisodes(type: .season)
-                : null,
-            child: Padding(
-              padding: const .symmetric(horizontal: 12, vertical: 11),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      '合集：${_ugcSeason.title}',
-                      style: const TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                      ),
-                      maxLines: 1,
-                      overflow: .ellipsis,
-                    ),
+    final card = Material(
+      color: surface.card,
+      shape: AppShape.all(AppCorner.md, border: surface.border),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: widget.canTap
+            ? () => widget.showEpisodes(type: .season)
+            : null,
+        child: Padding(
+          padding: const .symmetric(horizontal: 12, vertical: 11),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  '合集：${_ugcSeason.title}',
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
                   ),
-                  const SizedBox(width: 12),
-                  Image.asset(
-                    Assets.livingStatic,
-                    color: colorScheme.primary,
-                    height: 12,
-                    cacheHeight: 12.cacheSize(context),
-                    semanticLabel: "正在播放：",
-                  ),
-                  const SizedBox(width: 8),
-                  Text(
-                    '${_seasonIndex + 1}/${_ugcSeason.sections![_sectionIndex].episodes!.length}',
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: surface.mutedForeground,
-                      fontFeatures: const [FontFeature.tabularFigures()],
-                    ),
-                  ),
-                  const SizedBox(width: 4),
-                  Icon(
-                    LucideIcons.chevronRight,
-                    size: 15,
-                    color: surface.mutedForeground,
-                    semanticLabel: '查看',
-                  ),
-                ],
+                  maxLines: 1,
+                  overflow: .ellipsis,
+                ),
               ),
-            ),
+              const SizedBox(width: 12),
+              Image.asset(
+                Assets.livingStatic,
+                color: colorScheme.primary,
+                height: 12,
+                cacheHeight: 12.cacheSize(context),
+                semanticLabel: "正在播放：",
+              ),
+              const SizedBox(width: 8),
+              Text(
+                '${_seasonIndex + 1}/${_ugcSeason.sections![_sectionIndex].episodes!.length}',
+                style: TextStyle(
+                  fontSize: 12,
+                  color: surface.mutedForeground,
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                ),
+              ),
+              if (widget.canTap) ...[
+                const SizedBox(width: 4),
+                Icon(
+                  LucideIcons.chevronRight,
+                  size: 15,
+                  color: surface.mutedForeground,
+                  semanticLabel: '查看',
+                ),
+              ],
+            ],
           ),
         ),
       ),
+    );
+    return Padding(
+      padding: widget.padding,
+      child: widget.canTap ? ElasticPress(maxGrowth: 4, child: card) : card,
     );
   }
 }

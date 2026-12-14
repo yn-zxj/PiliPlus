@@ -483,6 +483,15 @@ abstract final class ThemeUtils {
         dividerHeight: 0,
         labelColor: scheme.primary,
         unselectedLabelColor: mutedForeground,
+        splashBorderRadius: const BorderRadius.all(
+          Radius.circular(AppCorner.full),
+        ),
+        overlayColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.hovered)) {
+            return foreground.withValues(alpha: isDark ? .08 : .05);
+          }
+          return Colors.transparent;
+        }),
         labelStyle: TextStyle(
           fontSize: 14,
           fontWeight: resolveWeight(FontWeight.w700),

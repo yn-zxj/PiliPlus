@@ -69,6 +69,7 @@ import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:PiliPlus/utils/storage.dart';
 import 'package:PiliPlus/utils/storage_key.dart';
+import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:PiliPlus/utils/theme_utils.dart';
 import 'package:extended_nested_scroll_view/extended_nested_scroll_view.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, clampDouble;
@@ -487,6 +488,22 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
         : Theme.of(context);
   }
 
+  static const double _kMacTopBarHeight = 32.0;
+
+  double _macTopInset(bool isFullScreen) =>
+      !isFullScreen &&
+          Platform.isMacOS &&
+          !Pref.showWindowTitleBar &&
+          !videoDetailController.plPlayerController.isDesktopPip
+      ? _kMacTopBarHeight
+      : 0.0;
+
+  Widget _buildMacTopBar() => SimpleAppBar(
+    height: _kMacTopBarHeight,
+    brightness: colorScheme.brightness,
+    backgroundColor: colorScheme.surface,
+  );
+
   bool removeAppBar(bool isFullScreen) =>
       PlatformUtils.isDesktop ||
       videoDetailController.removeSafeArea ||
@@ -496,8 +513,12 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
     return Obx(
       () {
         final isFullScreen = this.isFullScreen;
+        final macTopInset = _macTopInset(isFullScreen);
+        final availHeight = maxHeight - macTopInset;
         return SimpleScaffold(
-          appBar: removeAppBar(isFullScreen)
+          appBar: macTopInset > 0
+              ? _buildMacTopBar()
+              : removeAppBar(isFullScreen)
               ? null
               : Obx(
                   () {
@@ -536,7 +557,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
             scrollBehavior: const NoOverscrollIndicator(),
             pinnedHeaderSliverHeightBuilder: () {
               double pinnedHeight = this.isFullScreen || !isPortrait
-                  ? maxHeight - (isWindowMode && !isPortrait ? 0 : padding.top)
+                  ? availHeight - (isWindowMode && !isPortrait ? 0 : padding.top)
                   : videoDetailController.isExpanding ||
                         videoDetailController.isCollapsing
                   ? videoDetailController.animHeight
@@ -562,7 +583,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
             },
             headerSliverBuilder: (context, innerBoxIsScrolled) {
               final height = isFullScreen || !isPortrait
-                  ? maxHeight - (isWindowMode && !isPortrait ? 0 : padding.top)
+                  ? availHeight - (isWindowMode && !isPortrait ? 0 : padding.top)
                   : videoDetailController.isExpanding ||
                         videoDetailController.isCollapsing
                   ? videoDetailController.animHeight
@@ -759,8 +780,12 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
   Widget get childWhenDisabledLandscape => Obx(
     () {
       final isFullScreen = this.isFullScreen;
+      final macTopInset = _macTopInset(isFullScreen);
+      final availHeight = maxHeight - macTopInset;
       return SimpleScaffold(
-        appBar: removeAppBar(isFullScreen)
+        appBar: macTopInset > 0
+            ? _buildMacTopBar()
+            : removeAppBar(isFullScreen)
             ? null
             : SimpleAppBar(
                 height: padding.top,
@@ -770,14 +795,14 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
           padding: isFullScreen
               ? EdgeInsets.zero
               : padding.copyWith(top: 0, bottom: 0),
-          child: childWhenDisabledLandscapeInner(isFullScreen),
+          child: childWhenDisabledLandscapeInner(isFullScreen, availHeight),
         ),
       );
     },
   );
 
-  Widget childSplit(double ratio) {
-    final double videoHeight = maxHeight - padding.vertical;
+  Widget childSplit(double ratio, double availHeight) {
+    final double videoHeight = availHeight - padding.vertical;
     final double width = videoHeight * ratio;
     final videoWidth = isFullScreen ? maxWidth : width;
     final introWidth = maxWidth - width - padding.horizontal;
@@ -796,7 +821,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
           offstage: isFullScreen,
           child: SizedBox(
             width: introWidth,
-            height: maxHeight - padding.top,
+            height: availHeight - padding.top,
             child: MiniScaffold(
               key: videoDetailController.childKey,
               body: Column(
@@ -809,7 +834,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                       children: [
                         videoIntro(
                           width: introWidth,
-                          height: maxHeight,
+                          height: availHeight,
                         ),
                         if (videoDetailController.showReply) videoReplyPanel(),
                         if (_shouldShowSeasonPanel) seasonPanel,
@@ -825,15 +850,18 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
     );
   }
 
-  Widget childWhenDisabledLandscapeInner(bool isFullScreen) {
+  Widget childWhenDisabledLandscapeInner(
+    bool isFullScreen,
+    double availHeight,
+  ) {
     if (enableVerticalExpand) {
       return Obx(() {
         if (videoDetailController.isVertical.value && !isPortrait) {
-          final double videoHeight = maxHeight - padding.vertical;
+          final double videoHeight = availHeight - padding.vertical;
           final double width = videoHeight / Style.aspectRatio16x9;
           final videoWidth = isFullScreen ? maxWidth : width;
           final introWidth = (maxWidth - padding.horizontal - width) / 2;
-          final introHeight = maxHeight - padding.top;
+          final introHeight = availHeight - padding.top;
           return Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -885,27 +913,30 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
           );
         }
 
-        return _childWhenDisabledLandscapeInner(isFullScreen);
+        return _childWhenDisabledLandscapeInner(isFullScreen, availHeight);
       });
     }
-    return _childWhenDisabledLandscapeInner(isFullScreen);
+    return _childWhenDisabledLandscapeInner(isFullScreen, availHeight);
   }
 
-  Widget _childWhenDisabledLandscapeInner(bool isFullScreen) {
+  Widget _childWhenDisabledLandscapeInner(
+    bool isFullScreen,
+    double availHeight,
+  ) {
     double width =
-        clampDouble(maxHeight / maxWidth * 1.08, 0.5, 0.7) * maxWidth;
+        clampDouble(availHeight / maxWidth * 1.08, 0.5, 0.7) * maxWidth;
     if (maxWidth >= 560) {
       width = maxWidth - clampDouble(maxWidth - width, 280, 425);
     }
     final videoWidth = isFullScreen ? maxWidth : width;
     final double height = width / Style.aspectRatio16x9;
     final videoHeight = isFullScreen
-        ? maxHeight - (isWindowMode && !isPortrait ? 0 : padding.top)
+        ? availHeight - (isWindowMode && !isPortrait ? 0 : padding.top)
         : height;
-    if (height > maxHeight) {
-      return childSplit(Style.aspectRatio16x9);
+    if (height > availHeight) {
+      return childSplit(Style.aspectRatio16x9, availHeight);
     }
-    final introHeight = maxHeight - height - padding.top;
+    final introHeight = availHeight - height - padding.top;
     final showIntro =
         videoDetailController.isUgc && videoDetailController.showRelatedVideo;
     return Row(
@@ -942,7 +973,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
           offstage: isFullScreen,
           child: SizedBox(
             width: maxWidth - width - padding.horizontal,
-            height: maxHeight - padding.top,
+            height: availHeight - padding.top,
             child: MiniScaffold(
               key: videoDetailController.childKey,
               body: Column(
@@ -990,8 +1021,12 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
 
   Widget get childWhenDisabledAlmostSquare => Obx(() {
     final isFullScreen = this.isFullScreen;
+    final macTopInset = _macTopInset(isFullScreen);
+    final availHeight = maxHeight - macTopInset;
     return SimpleScaffold(
-      appBar: removeAppBar(isFullScreen)
+      appBar: macTopInset > 0
+          ? _buildMacTopBar()
+          : removeAppBar(isFullScreen)
           ? null
           : SimpleAppBar(
               height: padding.top,
@@ -1001,34 +1036,40 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
         padding: isFullScreen
             ? EdgeInsets.zero
             : padding.copyWith(top: 0, bottom: 0),
-        child: childWhenDisabledAlmostSquareInner(isFullScreen),
+        child: childWhenDisabledAlmostSquareInner(isFullScreen, availHeight),
       ),
     );
   });
 
-  Widget childWhenDisabledAlmostSquareInner(bool isFullScreen) {
+  Widget childWhenDisabledAlmostSquareInner(
+    bool isFullScreen,
+    double availHeight,
+  ) {
     if (enableVerticalExpand) {
       return Obx(
         () {
           if (videoDetailController.isVertical.value && !isPortrait) {
-            return childSplit(9 / 16);
+            return childSplit(9 / 16, availHeight);
           }
 
-          return _childWhenDisabledAlmostSquareInner(isFullScreen);
+          return _childWhenDisabledAlmostSquareInner(isFullScreen, availHeight);
         },
       );
     }
 
-    return _childWhenDisabledAlmostSquareInner(isFullScreen);
+    return _childWhenDisabledAlmostSquareInner(isFullScreen, availHeight);
   }
 
-  Widget _childWhenDisabledAlmostSquareInner(bool isFullScreen) {
+  Widget _childWhenDisabledAlmostSquareInner(
+    bool isFullScreen,
+    double availHeight,
+  ) {
     final shouldShowSeasonPanel = _shouldShowSeasonPanel;
-    final double height = maxHeight / 2.5;
+    final double height = availHeight / 2.5;
     final videoHeight = isFullScreen
-        ? maxHeight - (isWindowMode && !isPortrait ? 0 : padding.top)
+        ? availHeight - (isWindowMode && !isPortrait ? 0 : padding.top)
         : height;
-    final bottomHeight = maxHeight - height - padding.top;
+    final bottomHeight = availHeight - height - padding.top;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -1320,13 +1361,28 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
     Widget tabBar() {
       final flag = !needIndicator || tabs.length == 1;
       final surface = context.surfaceColors;
+      final scrollable = needIndicator;
       return TabBar(
-        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+        isScrollable: scrollable,
+        tabAlignment: scrollable ? TabAlignment.start : TabAlignment.fill,
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
         dividerHeight: 0,
-        labelPadding: const EdgeInsets.symmetric(horizontal: 4),
+        labelPadding: const EdgeInsets.symmetric(horizontal: 3),
+        indicatorPadding: const EdgeInsets.symmetric(horizontal: 2),
         dividerColor: Colors.transparent,
         controller: videoDetailController.tabCtr,
         indicatorSize: TabBarIndicatorSize.tab,
+        splashBorderRadius: const BorderRadius.all(
+          Radius.circular(AppCorner.full),
+        ),
+        overlayColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.hovered)) {
+            return colorScheme.onSurface.withValues(
+              alpha: surface.isDark ? .08 : .05,
+            );
+          }
+          return Colors.transparent;
+        }),
         indicator: flag
             ? const BoxDecoration()
             : ShapeDecoration(
@@ -1340,6 +1396,11 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
         labelStyle:
             TabBarTheme.of(context).labelStyle?.copyWith(fontSize: 13.5) ??
             const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700),
+        unselectedLabelStyle:
+            TabBarTheme.of(context).unselectedLabelStyle?.copyWith(
+              fontSize: 13.5,
+            ) ??
+            const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w500),
         onTap: (value) {
           void animToTop() {
             if (onTap != null) {
@@ -1369,11 +1430,10 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
               return Tab(
                 height: 32,
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
                   child: Text(
                     '评论${count == -1 ? '' : ' ${NumUtils.numFormat(count)}'}',
                     softWrap: false,
-                    overflow: .visible,
                     style: const TextStyle(
                       fontFeatures: [FontFeature.tabularFigures()],
                     ),
@@ -1385,8 +1445,8 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
             return Tab(
               height: 32,
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 10),
-                child: Text(text, softWrap: false, overflow: .visible),
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                child: Text(text, softWrap: false),
               ),
             );
           }
@@ -1403,7 +1463,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
         ),
       ),
       child: SizedBox(
-        height: 45,
+        height: 46,
         child: Row(
           children: [
             if (tabs.isEmpty)
@@ -1412,30 +1472,34 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
               Expanded(
                 child: Align(
                   alignment: .centerLeft,
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(maxWidth: 96.0 * tabs.length),
-                    child: tabBar(),
-                  ),
+                  child: tabBar(),
                 ),
               ),
+            const SizedBox(width: 4),
             SizedBox(
               height: 32,
               child: TextButton(
                 style: const ButtonStyle(
-                  padding: WidgetStatePropertyAll(.zero),
+                  padding: WidgetStatePropertyAll(
+                    EdgeInsets.symmetric(horizontal: 10),
+                  ),
+                  minimumSize: WidgetStatePropertyAll(Size.zero),
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  shape: WidgetStatePropertyAll(AppShape.pill),
                 ),
                 onPressed: videoDetailController.showShootDanmakuSheet,
                 child: Text(
                   '发弹幕',
                   style: TextStyle(
-                    fontSize: 12,
+                    fontSize: 12.5,
                     color: colorScheme.onSurfaceVariant,
                   ),
                 ),
               ),
             ),
+            const SizedBox(width: 2),
             SizedBox.square(
-              dimension: 38,
+              dimension: 36,
               child: Obx(
                 () {
                   final ctr = videoDetailController.plPlayerController;
@@ -1452,7 +1516,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                       }
                     },
                     icon: Icon(
-                      size: 22,
+                      size: 20,
                       enableShowDanmaku
                           ? CustomIcons.dm_on
                           : CustomIcons.dm_off,
@@ -1464,7 +1528,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                 },
               ),
             ),
-            const SizedBox(width: 14),
+            const SizedBox(width: 10),
           ],
         ),
       ),
@@ -1805,7 +1869,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
           if (videoDetail.hasParts)
             if (videoDetail.ugcSeason != null)
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 14),
+                padding: const EdgeInsets.fromLTRB(12, 10, 12, 4),
                 child: PagePanel(
                   showList: false,
                   showEpisodes: showEpisodes,
@@ -1823,20 +1887,16 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                 ),
               ),
           if (videoDetail.ugcSeason != null) ...[
-            if (videoDetail.hasParts) ...[
-              const SizedBox(height: 8),
-              Divider(
-                height: 1,
-                color: colorScheme.outline.withValues(alpha: 0.1),
+            ugc.SeasonPanel(
+              canTap: false,
+              padding: EdgeInsets.fromLTRB(
+                12,
+                videoDetail.hasParts ? 6 : 12,
+                12,
+                8,
               ),
-            ],
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              child: ugc.SeasonPanel(
-                canTap: false,
-                showEpisodes: showEpisodes,
-                ugcIntroController: ugcIntroController,
-              ),
+              showEpisodes: showEpisodes,
+              ugcIntroController: ugcIntroController,
             ),
             Expanded(
               child: EpisodePanel(

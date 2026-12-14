@@ -6,6 +6,9 @@ import 'package:PiliPlus/common/widgets/floating_navigation_bar.dart';
 import 'package:PiliPlus/common/widgets/scroll_behavior.dart';
 import 'package:PiliPlus/common/widgets/staggered_entry.dart';
 import 'package:PiliPlus/models/common/theme/theme_color_type.dart';
+import 'package:PiliPlus/models_new/video/video_detail/episode.dart' as ugc;
+import 'package:PiliPlus/models_new/video/video_detail/page.dart';
+import 'package:PiliPlus/utils/scroll_offset_helper.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -176,6 +179,42 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.byType(ScrollEdgeFade), findsNothing);
         expect(find.text('Video Player Header'), findsOneWidget);
+      },
+    );
+
+    test(
+      'Collapsible sub-parts height and scroll offset cap at max visible rows',
+      () {
+        expect(
+          calcSubPartsBoxHeight(2, expanded: false),
+          kSubPartsHeaderHeight + kSubPartsBottomMargin,
+        );
+        expect(
+          calcSubPartsBoxHeight(3, expanded: true),
+          kSubPartsHeaderHeight +
+              1 +
+              3 * kSubPartRowHeight +
+              kSubPartsListVerticalPadding +
+              kSubPartsBottomMargin,
+        );
+        expect(
+          calcSubPartsBoxHeight(199, expanded: true),
+          calcSubPartsBoxHeight(kSubPartsMaxVisibleRows, expanded: true),
+        );
+
+        final epSingle = ugc.EpisodeItem(pages: [Part(cid: 1)]);
+        final epMulti = ugc.EpisodeItem(
+          pages: List.generate(10, (i) => Part(cid: i + 1)),
+        );
+        final episodes = [epSingle, epMulti, epSingle];
+        final (height, offset, remain) = calcItemOffset(
+          index: 1,
+          episodes: episodes,
+          isExpanded: (_, i) => i == 1,
+        );
+        expect(height, calcItemHeight(epMulti, isExpanded: true));
+        expect(offset, 112 + 7);
+        expect(remain, 112 + 100);
       },
     );
   });
