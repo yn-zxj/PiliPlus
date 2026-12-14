@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/theme/app_design_tokens.dart';
 import 'package:PiliPlus/common/widgets/avatars.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
 import 'package:PiliPlus/http/loading_state.dart';
@@ -61,82 +62,97 @@ class DynamicPanel extends StatelessWidget {
 
     void showMore() => _imageSaveDialog(context, authorWidget.morePanel);
 
-    final child = Material(
-      type: MaterialType.transparency,
-      child: InkWell(
-        onTap:
-            isDetail &&
-                !const {
-                  'DYNAMIC_TYPE_AV',
-                  'DYNAMIC_TYPE_UGC_SEASON',
-                  'DYNAMIC_TYPE_PGC_UNION',
-                  'DYNAMIC_TYPE_PGC',
-                  'DYNAMIC_TYPE_LIVE',
-                  'DYNAMIC_TYPE_LIVE_RCMD',
-                  'DYNAMIC_TYPE_MEDIALIST',
-                  'DYNAMIC_TYPE_COURSES_SEASON',
-                }.contains(item.type)
-            ? null
-            : () => PageUtils.pushDynDetail(item),
-        onLongPress: showMore,
-        onSecondaryTap: PlatformUtils.isMobile ? null : showMore,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(12, 12, 12, 6),
-              child: authorWidget,
-            ),
-            if (item.modules.moduleDispute case final moduleDispute?)
-              _buildDispute(theme, moduleDispute),
-            ...dynContent(
-              context,
-              theme: theme,
-              isSave: isSave,
-              isDetail: isDetail,
-              item: item,
-              floor: 1,
-            ),
-            const SizedBox(height: 2),
-            if (!isDetail) ...[
-              if (item.modules.moduleInteraction case ModuleInteraction(
-                :final items,
-              ))
-                if (items != null && items.isNotEmpty)
-                  dynInteraction(
-                    theme: theme,
-                    items: items,
-                  ),
-              ActionPanel(item: item),
-              if (item.modules.moduleFold case final moduleFold?) ...[
-                Divider(
-                  height: 1,
-                  color: theme.dividerColor.withValues(alpha: 0.1),
+    final surface = context.surfaceColors;
+    const cardRadius = BorderRadius.all(Radius.circular(AppCorner.lg));
+    final inkWell = InkWell(
+      borderRadius: cardRadius,
+      onTap:
+          isDetail &&
+              !const {
+                'DYNAMIC_TYPE_AV',
+                'DYNAMIC_TYPE_UGC_SEASON',
+                'DYNAMIC_TYPE_PGC_UNION',
+                'DYNAMIC_TYPE_PGC',
+                'DYNAMIC_TYPE_LIVE',
+                'DYNAMIC_TYPE_LIVE_RCMD',
+                'DYNAMIC_TYPE_MEDIALIST',
+                'DYNAMIC_TYPE_COURSES_SEASON',
+              }.contains(item.type)
+          ? null
+          : () => PageUtils.pushDynDetail(item),
+      onLongPress: showMore,
+      onSecondaryTap: PlatformUtils.isMobile ? null : showMore,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 12, 12, 6),
+            child: authorWidget,
+          ),
+          if (item.modules.moduleDispute case final moduleDispute?)
+            _buildDispute(theme, moduleDispute),
+          ...dynContent(
+            context,
+            theme: theme,
+            isSave: isSave,
+            isDetail: isDetail,
+            item: item,
+            floor: 1,
+          ),
+          const SizedBox(height: 2),
+          if (!isDetail) ...[
+            if (item.modules.moduleInteraction case ModuleInteraction(
+              :final items,
+            ))
+              if (items != null && items.isNotEmpty)
+                dynInteraction(
+                  theme: theme,
+                  items: items,
                 ),
-                _buildFoldItem(theme, moduleFold),
-              ],
-            ] else if (!isSave)
-              const SizedBox(height: 12),
-          ],
-        ),
+            ActionPanel(item: item),
+            if (item.modules.moduleFold case final moduleFold?) ...[
+              Divider(
+                height: 1,
+                color: surface.border.withValues(alpha: .75),
+              ),
+              _buildFoldItem(theme, moduleFold),
+            ],
+          ] else if (!isSave)
+            const SizedBox(height: 12),
+        ],
       ),
     );
-    if (isSave || (isDetail && !isDetailPortraitW)) {
-      return child;
-    }
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        border: Border(
-          bottom: BorderSide(
-            width: 8,
-            color: theme.dividerColor.withValues(alpha: 0.05),
+    if (isSave || isDetail) {
+      final detailChild = Material(
+        type: MaterialType.transparency,
+        child: inkWell,
+      );
+      if (isSave || !isDetailPortraitW) {
+        return detailChild;
+      }
+      return DecoratedBox(
+        decoration: BoxDecoration(
+          border: Border(
+            bottom: BorderSide(
+              width: 8,
+              color: theme.dividerColor.withValues(alpha: 0.05),
+            ),
           ),
         ),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.only(bottom: 8),
-        child: child,
+        child: Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: detailChild,
+        ),
+      );
+    }
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(6, 4, 6, 6),
+      child: Material(
+        color: surface.card,
+        shape: AppShape.all(AppCorner.lg, border: surface.border),
+        clipBehavior: Clip.antiAlias,
+        child: inkWell,
       ),
     );
   }

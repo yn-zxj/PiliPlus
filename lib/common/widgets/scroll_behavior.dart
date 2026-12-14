@@ -3,8 +3,13 @@ import 'dart:io' show Platform;
 import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:material_ui/material_ui.dart';
 
-/// Standard edge-fade extent mirroring Assetly's `edgeFadeExtent`.
-const double edgeFadeExtent = 16.0;
+/// Standard edge-fade extent (logical pixels) for scrollable boundaries.
+const double edgeFadeExtent = 20.0;
+
+/// Peak opacity of the edge fade at the outermost pixel (0.0 = off, 1.0 = full
+/// erase). Keeping this subtle prevents harsh washed-out bands while still
+/// easing smoothly from 100% to 0% fade strength.
+const double edgeFadeMaxOpacity = 0.45;
 
 const Set<PointerDeviceKind> desktopDragDevices = {
   .touch,
@@ -84,36 +89,48 @@ class ScrollEdgeFade extends StatelessWidget {
     required this.axis,
     required this.child,
     this.extent = edgeFadeExtent,
+    this.maxOpacity = edgeFadeMaxOpacity,
   });
 
   final Axis axis;
   final Widget child;
   final double extent;
+  final double maxOpacity;
+
+  // Normalized ease-out fade strength curve from 100% at the edge down to 0%.
+  static const List<double> _curvePositions = [0.0, 0.25, 0.55, 0.82, 1.0];
+  static const List<double> _curveStrengths = [1.0, 0.65, 0.30, 0.08, 0.0];
 
   @override
   Widget build(BuildContext context) {
     final vertical = axis == Axis.vertical;
     final start = vertical ? Alignment.topCenter : Alignment.centerLeft;
+    final peak = maxOpacity.clamp(0.0, 1.0);
     return ShaderMask(
       blendMode: BlendMode.dstIn,
       shaderCallback: (bounds) {
         final size = vertical ? bounds.height : bounds.width;
-        if (size <= 0) {
+        if (size <= 0 || peak <= 0) {
           return const LinearGradient(
             colors: [Colors.black, Colors.black],
           ).createShader(bounds);
         }
         final stop = (extent / size).clamp(0.0, .45);
+        final colors = <Color>[
+          for (final s in _curveStrengths)
+            Colors.black.withValues(alpha: 1.0 - peak * s),
+          for (final s in _curveStrengths.reversed)
+            Colors.black.withValues(alpha: 1.0 - peak * s),
+        ];
+        final stops = <double>[
+          for (final p in _curvePositions) p * stop,
+          for (final p in _curvePositions.reversed) 1.0 - p * stop,
+        ];
         return LinearGradient(
           begin: start,
           end: -start,
-          colors: const [
-            Colors.transparent,
-            Colors.black,
-            Colors.black,
-            Colors.transparent,
-          ],
-          stops: [0, stop, 1 - stop, 1],
+          colors: colors,
+          stops: stops,
         ).createShader(bounds);
       },
       child: child,

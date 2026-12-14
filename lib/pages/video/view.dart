@@ -928,8 +928,14 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
     if (maxWidth >= 560) {
       width = maxWidth - clampDouble(maxWidth - width, 280, 425);
     }
-    final videoWidth = isFullScreen ? maxWidth : width;
-    final double height = width / Style.aspectRatio16x9;
+    final double desktopLeftPad =
+        !isFullScreen &&
+            PlatformUtils.isDesktop &&
+            !videoDetailController.plPlayerController.isDesktopPip
+        ? 12.0
+        : 0.0;
+    final videoWidth = isFullScreen ? maxWidth : width - desktopLeftPad;
+    final double height = videoWidth / Style.aspectRatio16x9;
     final videoHeight = isFullScreen
         ? availHeight - (isWindowMode && !isPortrait ? 0 : padding.top)
         : height;
@@ -945,12 +951,15 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(
-              width: videoWidth,
-              height: videoHeight,
-              child: videoPlayer(
+            Padding(
+              padding: EdgeInsets.only(left: desktopLeftPad),
+              child: SizedBox(
                 width: videoWidth,
                 height: videoHeight,
+                child: videoPlayer(
+                  width: videoWidth,
+                  height: videoHeight,
+                ),
               ),
             ),
             if (!videoDetailController.isFileSource)
@@ -1537,7 +1546,11 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
 
   Widget videoPlayer({required double width, required double height}) {
     final isFullScreen = this.isFullScreen;
-    return Stack(
+    final useRoundedCorners =
+        !isFullScreen &&
+        !videoDetailController.plPlayerController.isDesktopPip &&
+        PlatformUtils.isDesktop;
+    final Widget content = Stack(
       clipBehavior: Clip.none,
       children: [
         const Positioned.fill(
@@ -1691,6 +1704,13 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
         ),
       ],
     );
+    if (useRoundedCorners) {
+      return ClipRRect(
+        borderRadius: const BorderRadius.all(Radius.circular(10)),
+        child: content,
+      );
+    }
+    return content;
   }
 
   Widget localIntroPanel({

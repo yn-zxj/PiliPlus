@@ -316,7 +316,7 @@ Widget userAvatar({
   );
 }
 
-Widget msgBadge(MainController mainController) {
+Widget msgBadge(MainController mainController, {Color? color}) {
   return Obx(
     () {
       if (mainController.accountService.isLogin.value) {
@@ -324,6 +324,8 @@ Widget msgBadge(MainController mainController) {
         final isNumBadge = mainController.msgBadgeMode == .number;
         return IconButton(
           tooltip: '消息',
+          iconSize: 20,
+          color: color,
           onPressed: () {
             mainController
               ..clearUnreadMsg()
@@ -337,7 +339,7 @@ Widget msgBadge(MainController mainController) {
                 ? const Alignment(0.0, -0.85)
                 : const Alignment(1.0, -0.85),
             label: isNumBadge && count != null ? Text(count) : null,
-            child: const Icon(LucideIcons.bell, size: 20),
+            child: Icon(LucideIcons.bell, size: 20, color: color),
           ),
         );
       }

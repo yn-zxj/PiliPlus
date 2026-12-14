@@ -95,7 +95,8 @@ class _PopupListTileState<T> extends State<PopupListTile<T>> {
         : theme.disabledColor;
     final desc = Text(
       descStr,
-      style: (widget.descStyle ?? theme.textTheme.labelMedium!).copyWith(
+      style: (widget.descStyle ?? theme.textTheme.bodySmall!).copyWith(
+        fontSize: widget.descStyle?.fontSize ?? 12,
         color: descColor,
       ),
     );
@@ -120,8 +121,10 @@ class _PopupListTileState<T> extends State<PopupListTile<T>> {
       title: title,
       titleTextStyle:
           widget.titleStyle ??
-          theme.listTileTheme.titleTextStyle ??
-          theme.textTheme.titleMedium,
+          theme.textTheme.titleMedium?.copyWith(
+            fontSize: 14.5,
+            fontWeight: FontWeight.w600,
+          ),
       subtitle: subtitle,
       trailing: trailing,
     );

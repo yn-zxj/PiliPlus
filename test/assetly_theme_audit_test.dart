@@ -182,6 +182,12 @@ void main() {
       },
     );
 
+    test('ScrollEdgeFade defaults use subtle peak opacity and gentle extent', () {
+      expect(edgeFadeExtent, greaterThanOrEqualTo(16.0));
+      expect(edgeFadeMaxOpacity, greaterThan(0.0));
+      expect(edgeFadeMaxOpacity, lessThanOrEqualTo(0.6));
+    });
+
     test(
       'Collapsible sub-parts height and scroll offset cap at max visible rows',
       () {

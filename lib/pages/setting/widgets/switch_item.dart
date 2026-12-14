@@ -83,11 +83,14 @@ class _SetSwitchItemState extends State<SetSwitchItem> {
     final titleStyle =
         widget.titleStyle ??
         theme.textTheme.titleMedium!.copyWith(
+          fontSize: 14.5,
+          fontWeight: FontWeight.w600,
           color: widget.onTap != null && !val
               ? theme.colorScheme.outline
               : null,
         );
-    final subTitleStyle = theme.textTheme.labelMedium!.copyWith(
+    final subTitleStyle = theme.textTheme.bodySmall!.copyWith(
+      fontSize: 12,
       color: theme.colorScheme.outline,
     );
 

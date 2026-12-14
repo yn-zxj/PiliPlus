@@ -202,6 +202,7 @@ class _MediaPageState extends CommonPageState<MinePage>
     const iconSize = 20.0;
     const padding = EdgeInsets.all(8);
     const style = ButtonStyle(tapTargetSize: .shrinkWrap);
+    final iconColor = context.surfaceColors.mutedForeground;
     return PlayerBar(
       left: widget.showBackBtn
           ? const Padding(
@@ -216,49 +217,56 @@ class _MediaPageState extends CommonPageState<MinePage>
           if (!_mainController.hasHome) ...[
             IconButton(
               iconSize: iconSize,
+              color: iconColor,
               padding: padding,
               style: style,
               tooltip: '搜索',
               onPressed: () => Get.toNamed('/search'),
-              icon: const Icon(LucideIcons.search),
+              icon: const Icon(LucideIcons.search, size: iconSize),
             ),
-            msgBadge(_mainController),
+            msgBadge(_mainController, color: iconColor),
           ],
           if (GStorage.reply != null)
             IconButton(
               iconSize: iconSize,
+              color: iconColor,
               padding: padding,
               style: style,
               tooltip: '评论记录',
               onPressed: () => Get.toNamed('/myReply'),
-              icon: const Icon(LucideIcons.messageCircle),
+              icon: const Icon(LucideIcons.messageCircle, size: iconSize),
             ),
           Obx(
             () {
               final anonymity = MineController.anonymity.value;
               return IconButton(
                 iconSize: iconSize,
+                color: anonymity ? theme.colorScheme.primary : iconColor,
                 padding: padding,
                 style: style,
                 tooltip: "${anonymity ? '退出' : '进入'}无痕模式",
                 onPressed: MineController.onChangeAnonymity,
+                // Eye glyph has a wider aspect ratio (shorter height) in Lucide,
+                // so +2dp optical compensation balances it with circular neighbors.
                 icon: anonymity
-                    ? const Icon(LucideIcons.eyeOff)
-                    : const Icon(LucideIcons.eye),
+                    ? const Icon(LucideIcons.eyeOff, size: 21)
+                    : const Icon(LucideIcons.eye, size: 22),
               );
             },
           ),
           IconButton(
             iconSize: iconSize,
+            color: iconColor,
             padding: padding,
             style: style,
             tooltip: '切换账号',
             onPressed: () => LoginPageController.switchAccountDialog(context),
-            icon: const Icon(LucideIcons.usersRound),
+            icon: const Icon(LucideIcons.usersRound, size: iconSize),
           ),
           Obx(
             () => IconButton(
               iconSize: iconSize,
+              color: iconColor,
               padding: padding,
               style: style,
               tooltip: '切换至${controller.nextThemeType.label}主题',
@@ -268,11 +276,12 @@ class _MediaPageState extends CommonPageState<MinePage>
           ),
           IconButton(
             iconSize: iconSize,
+            color: iconColor,
             padding: padding,
             style: style,
             tooltip: '设置',
             onPressed: () => Get.toNamed('/setting', preventDuplicates: false),
-            icon: const Icon(LucideIcons.settings),
+            icon: const Icon(LucideIcons.settings, size: iconSize),
           ),
           const SizedBox(width: 14),
         ],

@@ -1,6 +1,8 @@
 import 'dart:async';
 
+import 'package:PiliPlus/common/theme/app_design_tokens.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
+import 'package:PiliPlus/common/widgets/scroll_behavior.dart' show edgeFadeExtent;
 import 'package:PiliPlus/utils/storage.dart';
 import 'package:PiliPlus/utils/storage_key.dart';
 import 'package:collection/collection.dart';
@@ -62,46 +64,67 @@ class _SetDisplayModeState extends State<SetDisplayMode> {
 
   @override
   Widget build(BuildContext context) {
+    final surface = context.surfaceColors;
+    final viewPad = MediaQuery.viewPaddingOf(context);
     return SimpleScaffold(
       appBar: AppBar(title: const Text('屏幕帧率设置')),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding:
-                MediaQuery.viewPaddingOf(context).copyWith(top: 0, bottom: 0) +
-                const EdgeInsets.only(left: 25, top: 10, bottom: 5),
-            child: Text(
-              '没有生效？重启app试试',
-              style: TextStyle(color: Theme.of(context).colorScheme.outline),
-            ),
+      body: RadioGroup(
+        onChanged: (newMode) {
+          FlutterDisplayMode.setPreferredMode(newMode!).whenComplete(
+            () => Timer(const Duration(milliseconds: 100), fetchAll),
+          );
+        },
+        groupValue: preferred,
+        child: ListView(
+          padding: EdgeInsets.fromLTRB(
+            viewPad.left + 16,
+            edgeFadeExtent,
+            viewPad.right + 16,
+            viewPad.bottom + 40,
           ),
-          Expanded(
-            child: RadioGroup(
-              onChanged: (newMode) {
-                FlutterDisplayMode.setPreferredMode(newMode!).whenComplete(
-                  () => Timer(const Duration(milliseconds: 100), fetchAll),
-                );
-              },
-              groupValue: preferred,
-              child: ListView.builder(
-                itemCount: modes.length,
-                padding: .only(
-                  bottom: MediaQuery.viewPaddingOf(context).bottom,
-                ),
-                itemBuilder: (context, index) {
-                  final DisplayMode mode = modes[index];
-                  return RadioListTile<DisplayMode>(
-                    value: mode,
-                    title: mode == DisplayMode.auto
-                        ? const Text('自动')
-                        : Text('$mode${mode == active ? '  [系统]' : ''}'),
-                  );
-                },
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
+              child: Text(
+                '没有生效？重启 App 试试',
+                style: TextStyle(fontSize: 12.5, color: surface.mutedForeground),
               ),
             ),
-          ),
-        ],
+            if (modes.isNotEmpty)
+              Material(
+                color: surface.card,
+                shape: AppShape.all(AppCorner.xl, border: surface.border),
+                clipBehavior: Clip.antiAlias,
+                child: Column(
+                  children: [
+                    for (var i = 0; i < modes.length; i++) ...[
+                      if (i > 0)
+                        Divider(
+                          height: 1,
+                          thickness: 1,
+                          indent: 16,
+                          endIndent: 16,
+                          color: surface.border.withValues(alpha: .75),
+                        ),
+                      RadioListTile<DisplayMode>(
+                        value: modes[i],
+                        title: Text(
+                          modes[i] == DisplayMode.auto
+                              ? '自动'
+                              : '${modes[i]}${modes[i] == active ? '  [系统]' : ''}',
+                          style: const TextStyle(
+                            fontSize: 14.5,
+                            fontWeight: FontWeight.w600,
+                            fontFeatures: [FontFeature.tabularFigures()],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }

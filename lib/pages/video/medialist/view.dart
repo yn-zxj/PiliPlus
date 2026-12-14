@@ -200,12 +200,13 @@ class _MediaListPanelState extends State<MediaListPanel>
       bvid: item.bvid,
     );
     return Padding(
-      padding: const EdgeInsets.only(bottom: 2),
+      padding: const EdgeInsets.fromLTRB(6, 0, 6, 2),
       child: SizedBox(
         height: 110,
         child: Material(
           type: MaterialType.transparency,
           child: InkWell(
+            borderRadius: const BorderRadius.all(Radius.circular(AppCorner.md)),
             onTap: () {
               if (item.type != 2) {
                 SmartDialog.showToast('不支持播放该类型视频');
@@ -221,7 +222,7 @@ class _MediaListPanelState extends State<MediaListPanel>
               children: [
                 Padding(
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
+                    horizontal: 6,
                     vertical: 5,
                   ),
                   child: Row(

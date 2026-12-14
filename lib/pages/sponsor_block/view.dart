@@ -1,5 +1,7 @@
+import 'package:PiliPlus/common/theme/app_design_tokens.dart';
 import 'package:PiliPlus/common/widgets/pair.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
+import 'package:PiliPlus/common/widgets/scroll_behavior.dart' show edgeFadeExtent;
 import 'package:PiliPlus/http/constants.dart';
 import 'package:PiliPlus/http/loading_state.dart';
 import 'package:PiliPlus/http/sponsor_block.dart';
@@ -76,7 +78,6 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
   ) => Builder(
     builder: (context) {
       return ListTile(
-        dense: true,
         onTap: () {
           _textController.text = _blockLimit.toString();
           showDialog(
@@ -120,16 +121,29 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
           '忽略短于此时长的片段',
           style: subTitleStyle,
         ),
-        trailing: Text(
-          '${_blockLimit}s',
-          style: const TextStyle(fontSize: 13),
+        trailing: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+          decoration: ShapeDecoration(
+            color: context.surfaceColors.muted,
+            shape: AppShape.pill.copyWith(
+              side: BorderSide(color: context.surfaceColors.border),
+            ),
+          ),
+          child: Text(
+            '${_blockLimit}s',
+            style: TextStyle(
+              fontSize: 12.5,
+              fontWeight: FontWeight.w600,
+              color: theme.colorScheme.onSurface,
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          ),
         ),
       );
     },
   );
 
   Widget _aboutItem(TextStyle titleStyle, TextStyle subTitleStyle) => ListTile(
-    dense: true,
     title: Text('关于空降助手', style: titleStyle),
     subtitle: Text(_url, style: subTitleStyle),
     onTap: () => PageUtils.launchURL(_url),
@@ -142,7 +156,6 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
   ) => Builder(
     builder: (context) {
       return ListTile(
-        dense: true,
         title: Text('用户ID', style: titleStyle),
         subtitle: Text(_userId, style: subTitleStyle),
         onTap: () {
@@ -220,7 +233,6 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
       }
 
       return ListTile(
-        dense: true,
         onTap: update,
         title: Text(
           '显示跳过Toast',
@@ -250,7 +262,6 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
       }
 
       return ListTile(
-        dense: true,
         onTap: update,
         title: Text(
           '跳过次数统计跟踪',
@@ -280,7 +291,6 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
   ) => Obx(
     () {
       return ListTile(
-        dense: true,
         onTap: () {
           _userInfo.value = LoadingState.loading();
           _getUserInfo();
@@ -311,7 +321,6 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
   ) => Builder(
     builder: (context) {
       return ListTile(
-        dense: true,
         onTap: () {
           _textController.text = _blockServer;
           showDialog(
@@ -373,28 +382,48 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
 
   Widget _serverStatusItem(ThemeData theme, TextStyle titleStyle) => Obx(
     () {
+      final surface = context.surfaceColors;
       String status;
-      Color? color;
+      Color badgeFg;
+      Color badgeBg;
       switch (_serverStatus.value) {
         case null:
-          status = '——';
+          status = '检测中';
+          badgeFg = surface.mutedForeground;
+          badgeBg = surface.muted;
         case true:
           status = '正常';
-          color = theme.colorScheme.primary;
+          badgeFg = theme.colorScheme.primary;
+          badgeBg = theme.colorScheme.primary.withValues(
+            alpha: surface.isDark ? .20 : .12,
+          );
         case false:
           status = '错误';
-          color = theme.colorScheme.error;
+          badgeFg = theme.colorScheme.error;
+          badgeBg = theme.colorScheme.error.withValues(
+            alpha: surface.isDark ? .20 : .12,
+          );
       }
       return ListTile(
-        dense: true,
         onTap: () {
           _serverStatus.value = null;
           _checkServerStatus();
         },
         title: Text('服务器状态', style: titleStyle),
-        trailing: Text(
-          status,
-          style: TextStyle(fontSize: 13, color: color),
+        trailing: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+          decoration: ShapeDecoration(
+            color: badgeBg,
+            shape: AppShape.pill,
+          ),
+          child: Text(
+            status,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: badgeFg,
+            ),
+          ),
         ),
       );
     },
@@ -455,71 +484,117 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
     );
   }
 
+  Widget _buildSection({
+    required IconData icon,
+    required String label,
+    required List<Widget> children,
+  }) {
+    final surface = context.surfaceColors;
+    final rows = <Widget>[];
+    for (var i = 0; i < children.length; i++) {
+      if (i > 0) {
+        rows.add(
+          Divider(
+            height: 1,
+            thickness: 1,
+            indent: 16,
+            endIndent: 16,
+            color: surface.border.withValues(alpha: .75),
+          ),
+        );
+      }
+      rows.add(children[i]);
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(4, 16, 4, 8),
+          child: Row(
+            children: [
+              Icon(icon, size: 15, color: surface.mutedForeground),
+              const SizedBox(width: 7),
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  letterSpacing: .1,
+                  color: surface.mutedForeground,
+                ),
+              ),
+            ],
+          ),
+        ),
+        Material(
+          color: surface.card,
+          shape: AppShape.all(AppCorner.xl, border: surface.border),
+          clipBehavior: Clip.antiAlias,
+          child: Column(children: rows),
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final surface = context.surfaceColors;
+    final viewPadding = MediaQuery.viewPaddingOf(context);
 
-    const titleStyle = TextStyle(fontSize: 15);
-
-    final subTitleStyle = TextStyle(
-      fontSize: 13,
-      color: theme.colorScheme.outline,
+    final titleStyle = theme.textTheme.titleMedium!.copyWith(
+      fontSize: 14.5,
+      fontWeight: FontWeight.w600,
     );
 
-    final divider = Divider(
-      height: 1,
-      color: theme.colorScheme.outline.withValues(alpha: 0.1),
-    );
-
-    final sliverDivider = SliverToBoxAdapter(child: divider);
-
-    final dividerL = SliverToBoxAdapter(
-      child: Divider(
-        thickness: 16,
-        color: theme.colorScheme.outline.withValues(alpha: 0.1),
-      ),
+    final subTitleStyle = theme.textTheme.bodySmall!.copyWith(
+      fontSize: 12,
+      color: surface.mutedForeground,
     );
 
     return SimpleScaffold(
       appBar: AppBar(title: const Text('空降助手')),
-      body: CustomScrollView(
-        slivers: [
-          dividerL,
-          SliverToBoxAdapter(child: _serverStatusItem(theme, titleStyle)),
-          dividerL,
-          SliverToBoxAdapter(
-            child: _blockLimitItem(theme, titleStyle, subTitleStyle),
+      body: ListView(
+        padding: EdgeInsets.fromLTRB(
+          viewPadding.left + 16,
+          edgeFadeExtent - 8,
+          viewPadding.right + 16,
+          viewPadding.bottom + 80,
+        ),
+        children: [
+          _buildSection(
+            icon: LucideIcons.server,
+            label: '服务与统计',
+            children: [
+              _serverStatusItem(theme, titleStyle),
+              _blockUserInfo(theme, titleStyle, subTitleStyle),
+            ],
           ),
-          sliverDivider,
-          SliverToBoxAdapter(child: _blockToastItem(titleStyle)),
-          sliverDivider,
-          SliverToBoxAdapter(child: _blockTrackItem(titleStyle, subTitleStyle)),
-          sliverDivider,
-          SliverToBoxAdapter(
-            child: _blockUserInfo(theme, titleStyle, subTitleStyle),
+          _buildSection(
+            icon: LucideIcons.slidersHorizontal,
+            label: '跳过规则',
+            children: [
+              _blockLimitItem(theme, titleStyle, subTitleStyle),
+              _blockToastItem(titleStyle),
+              _blockTrackItem(titleStyle, subTitleStyle),
+            ],
           ),
-          dividerL,
-          SliverList.separated(
-            itemCount: _blockSettings.length,
-            itemBuilder: (context, index) =>
-                _buildItem(theme, index, _blockSettings[index]),
-            separatorBuilder: (context, index) => divider,
-          ),
-          dividerL,
-          SliverToBoxAdapter(
-            child: _userIdItem(theme, titleStyle, subTitleStyle),
-          ),
-          sliverDivider,
-          SliverToBoxAdapter(
-            child: _blockServerItem(theme, titleStyle, subTitleStyle),
-          ),
-          dividerL,
-          SliverToBoxAdapter(child: _aboutItem(titleStyle, subTitleStyle)),
-          dividerL,
-          SliverToBoxAdapter(
-            child: SizedBox(
-              height: 55 + MediaQuery.viewPaddingOf(context).bottom,
+          _buildSection(
+            icon: LucideIcons.shieldCheck,
+            label: '片段类型与策略',
+            children: List.generate(
+              _blockSettings.length,
+              (index) => _buildItem(theme, index, _blockSettings[index]),
             ),
+          ),
+          _buildSection(
+            icon: LucideIcons.wrench,
+            label: '高级配置',
+            children: [
+              _userIdItem(theme, titleStyle, subTitleStyle),
+              _blockServerItem(theme, titleStyle, subTitleStyle),
+              _aboutItem(titleStyle, subTitleStyle),
+            ],
           ),
         ],
       ),
@@ -533,39 +608,50 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
   ) {
     return Builder(
       builder: (context) {
-        Color color = _blockColor[index];
+        final surface = context.surfaceColors;
+        final color = _blockColor[index];
         final isDisable = item.second == SkipType.disable;
         return ListTile(
-          dense: true,
-          enabled: item.second != SkipType.disable,
+          enabled: !isDisable,
           onTap: () => onSelectColor(context, index, color, item),
           title: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text.rich(
-                TextSpan(
+              Expanded(
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  spacing: 8,
                   children: [
-                    WidgetSpan(
-                      alignment: PlaceholderAlignment.middle,
-                      child: Container(
-                        height: 10,
-                        width: 10,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: color,
+                    Container(
+                      height: 10,
+                      width: 10,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: color,
+                      ),
+                    ),
+                    Flexible(
+                      child: Text(
+                        item.first.title,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 14.5,
+                          fontWeight: FontWeight.w600,
+                          color: isDisable
+                              ? surface.mutedForeground
+                              : theme.colorScheme.onSurface,
                         ),
                       ),
-                      style: const TextStyle(fontSize: 14, height: 1),
-                    ),
-                    TextSpan(
-                      text: ' ${item.first.title}',
-                      style: const TextStyle(fontSize: 14, height: 1),
                     ),
                   ],
                 ),
               ),
+              const SizedBox(width: 8),
               Builder(
                 builder: (btnContext) {
+                  final pillFg = isDisable
+                      ? surface.mutedForeground
+                      : theme.colorScheme.primary;
                   return PopupMenuButton<SkipType>(
                     initialValue: item.second,
                     onSelected: (e) {
@@ -589,40 +675,45 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
                           ),
                         )
                         .toList(),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 8),
-                      child: Text.rich(
-                        style: TextStyle(
-                          height: 1,
-                          fontSize: 14,
-                          color: isDisable
-                              ? theme.colorScheme.outline.withValues(
-                                  alpha: 0.7,
-                                )
-                              : theme.colorScheme.secondary,
-                        ),
-                        strutStyle: const StrutStyle(
-                          height: 1,
-                          leading: 0,
-                          fontSize: 14,
-                        ),
-                        TextSpan(
-                          children: [
-                            TextSpan(text: item.second.label),
-                            WidgetSpan(
-                              alignment: .middle,
-                              child: Icon(
-                                size: 14,
-                                LucideIcons.chevronsUpDown,
-                                color: isDisable
-                                    ? theme.colorScheme.outline.withValues(
-                                        alpha: 0.7,
-                                      )
-                                    : theme.colorScheme.secondary,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 4,
+                      ),
+                      decoration: ShapeDecoration(
+                        color: isDisable
+                            ? surface.muted
+                            : theme.colorScheme.primary.withValues(
+                                alpha: surface.isDark ? .18 : .10,
                               ),
-                            ),
-                          ],
+                        shape: AppShape.pill.copyWith(
+                          side: BorderSide(
+                            color: isDisable
+                                ? surface.border
+                                : theme.colorScheme.primary.withValues(
+                                    alpha: .28,
+                                  ),
+                          ),
                         ),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        spacing: 3,
+                        children: [
+                          Text(
+                            item.second.label,
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                              color: pillFg,
+                            ),
+                          ),
+                          Icon(
+                            LucideIcons.chevronsUpDown,
+                            size: 13,
+                            color: pillFg,
+                          ),
+                        ],
                       ),
                     ),
                   );
@@ -630,11 +721,16 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
               ),
             ],
           ),
-          subtitle: Text(
-            item.first.description,
-            style: TextStyle(
-              fontSize: 12,
-              color: isDisable ? null : theme.colorScheme.outline,
+          subtitle: Padding(
+            padding: const EdgeInsets.only(top: 3),
+            child: Text(
+              item.first.description,
+              style: TextStyle(
+                fontSize: 12,
+                color: isDisable
+                    ? surface.mutedForeground.withValues(alpha: .7)
+                    : surface.mutedForeground,
+              ),
             ),
           ),
         );

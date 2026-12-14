@@ -254,11 +254,11 @@ class _MainAppState extends PopScopeState<MainApp>
           ),
           selectedIconTheme: IconThemeData(
             color: _colorScheme.primary,
-            size: 21,
+            size: 20,
           ),
           unselectedIconTheme: IconThemeData(
             color: surface.mutedForeground,
-            size: 21,
+            size: 20,
           ),
           selectedLabelTextStyle: TextStyle(
             fontSize: 11.5,
@@ -426,15 +426,19 @@ class _MainAppState extends PopScopeState<MainApp>
   }
 
   Widget userAndSearchVertical() {
+    final iconColor = context.surfaceColors.mutedForeground;
     return Column(
       children: [
         userAvatar(colorScheme: _colorScheme, mainController: _mainController),
         const SizedBox(height: 8),
-        msgBadge(_mainController),
+        msgBadge(_mainController, color: iconColor),
         IconButton(
           tooltip: '搜索',
+          iconSize: 20,
+          color: iconColor,
           icon: const Icon(
             LucideIcons.search,
+            size: 20,
             semanticLabel: '搜索',
           ),
           onPressed: () => Get.toNamed('/search'),

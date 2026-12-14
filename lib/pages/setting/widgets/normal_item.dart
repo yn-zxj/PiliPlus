@@ -37,7 +37,8 @@ class _NormalItemState extends State<NormalItem> {
     if ((widget.subtitle ?? widget.getSubtitle?.call()) case final text?) {
       subtitle = Text(
         text,
-        style: theme.textTheme.labelMedium!.copyWith(
+        style: theme.textTheme.bodySmall!.copyWith(
+          fontSize: 12,
           color: theme.colorScheme.outline,
         ),
       );
@@ -49,7 +50,12 @@ class _NormalItemState extends State<NormalItem> {
           : () => widget.onTap!(context, refresh),
       title: Text(
         widget.title ?? widget.getTitle!(),
-        style: widget.titleStyle ?? theme.textTheme.titleMedium!,
+        style:
+            widget.titleStyle ??
+            theme.textTheme.titleMedium!.copyWith(
+              fontSize: 14.5,
+              fontWeight: FontWeight.w600,
+            ),
       ),
       subtitle: subtitle,
       leading: widget.leading,

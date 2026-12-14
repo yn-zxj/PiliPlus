@@ -1,6 +1,8 @@
+import 'package:PiliPlus/common/theme/app_design_tokens.dart';
 import 'package:PiliPlus/common/widgets/pair.dart';
 import 'package:PiliPlus/common/widgets/reorder_mixin.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
+import 'package:PiliPlus/common/widgets/scroll_behavior.dart' show edgeFadeExtent;
 import 'package:PiliPlus/models/common/enum_with_label.dart';
 import 'package:PiliPlus/utils/storage.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
@@ -19,7 +21,6 @@ class _BarSetPageState extends State<BarSetPage> with ReorderMixin {
   late final String key;
   late final String title;
   late final List<Pair<EnumWithLabel, bool>> list;
-  late EdgeInsets padding;
 
   @override
   void initState() {
@@ -39,13 +40,6 @@ class _BarSetPageState extends State<BarSetPage> with ReorderMixin {
         return indexA.compareTo(indexB);
       });
     }
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    final viewPad = MediaQuery.viewPaddingOf(context);
-    padding = .only(top: 10, right: viewPad.right + 34, bottom: viewPad.bottom);
   }
 
   void saveEdit() {
@@ -69,6 +63,8 @@ class _BarSetPageState extends State<BarSetPage> with ReorderMixin {
 
   @override
   Widget build(BuildContext context) {
+    final surface = context.surfaceColors;
+    final viewPad = MediaQuery.viewPaddingOf(context);
     return SimpleScaffold(
       appBar: AppBar(
         title: Text('$title编辑'),
@@ -79,26 +75,53 @@ class _BarSetPageState extends State<BarSetPage> with ReorderMixin {
         ],
       ),
       body: ReorderableListView(
+        padding: EdgeInsets.fromLTRB(
+          viewPad.left + 16,
+          edgeFadeExtent,
+          viewPad.right + 16,
+          viewPad.bottom + 40,
+        ),
         onReorderItem: onReorderItem,
         proxyDecorator: proxyDecorator,
         footer: Padding(
-          padding: padding,
-          child: const Align(
+          padding: const EdgeInsets.only(top: 10, right: 4),
+          child: Align(
             alignment: Alignment.centerRight,
-            child: Text('*长按拖动排序'),
+            child: Text(
+              '*长按拖动排序',
+              style: TextStyle(fontSize: 12, color: surface.mutedForeground),
+            ),
           ),
         ),
         children: list
             .map(
-              (e) => CheckboxListTile(
+              (e) => Padding(
                 key: ValueKey(e.hashCode),
-                value: e.second,
-                onChanged: (bool? value) {
-                  e.second = value!;
-                  setState(() {});
-                },
-                title: Text(e.first.label),
-                secondary: const Icon(LucideIcons.gripVertical),
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Material(
+                  color: surface.card,
+                  shape: AppShape.all(AppCorner.lg, border: surface.border),
+                  clipBehavior: Clip.antiAlias,
+                  child: CheckboxListTile(
+                    value: e.second,
+                    onChanged: (bool? value) {
+                      e.second = value!;
+                      setState(() {});
+                    },
+                    title: Text(
+                      e.first.label,
+                      style: const TextStyle(
+                        fontSize: 14.5,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    secondary: Icon(
+                      LucideIcons.gripVertical,
+                      size: 18,
+                      color: surface.mutedForeground,
+                    ),
+                  ),
+                ),
               ),
             )
             .toList(),

@@ -97,6 +97,7 @@ class PopupModel<T extends EnumWithLabel> extends SettingsModel {
     safeArea: false,
     leading: leading,
     title: Text(title),
+    titleStyle: titleStyle,
     value: () {
       final v = value();
       return (v, v.label);

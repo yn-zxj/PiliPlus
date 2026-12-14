@@ -628,12 +628,13 @@ class _EpisodePanelState extends State<EpisodePanel>
     }
 
     return Padding(
-      padding: const .only(bottom: 2),
+      padding: const EdgeInsets.fromLTRB(6, 0, 6, 2),
       child: SizedBox(
         height: 110,
         child: Material(
           type: .transparency,
           child: InkWell(
+            borderRadius: const BorderRadius.all(Radius.circular(AppCorner.md)),
             onTap: () {
               if (isCurrItem) return;
               EasyDebounce.debounce(
@@ -645,8 +646,8 @@ class _EpisodePanelState extends State<EpisodePanel>
             onLongPress: onLongPress,
             onSecondaryTap: PlatformUtils.isMobile ? null : onLongPress,
             child: Padding(
-              padding: const .symmetric(
-                horizontal: Style.safeSpace,
+              padding: const EdgeInsets.symmetric(
+                horizontal: 6,
                 vertical: 10,
               ),
               child: Row(
@@ -792,11 +793,13 @@ class _EpisodePanelState extends State<EpisodePanel>
     required IconData icon,
     required VoidCallback onPressed,
     bool active = false,
+    double size = 30,
+    double iconSize = 16,
   }) {
     final surface = context.surfaceColors;
     return iconButton(
-      size: 34,
-      iconSize: 17,
+      size: size,
+      iconSize: iconSize,
       tooltip: tooltip,
       bgColor: active
           ? colorScheme.primary.withValues(alpha: surface.isDark ? .20 : .12)
@@ -813,7 +816,7 @@ class _EpisodePanelState extends State<EpisodePanel>
     final accent = colorScheme.primary;
     final fg = isFav ? accent : colorScheme.onSurface;
     return Padding(
-      padding: const EdgeInsets.only(left: 8),
+      padding: EdgeInsets.only(left: _isSidePanel ? 8 : 6),
       child: ElasticPress(
         maxGrowth: 4,
         child: Tooltip(
@@ -832,8 +835,8 @@ class _EpisodePanelState extends State<EpisodePanel>
               onTap: () => _onFavSeason(isFav),
               child: Padding(
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 5,
+                  horizontal: 8,
+                  vertical: 4,
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -841,7 +844,7 @@ class _EpisodePanelState extends State<EpisodePanel>
                   children: [
                     Icon(
                       isFav ? LucideIcons.bellCheck : LucideIcons.bellPlus,
-                      size: 14,
+                      size: 13.5,
                       color: fg,
                     ),
                     Text(
@@ -899,7 +902,7 @@ class _EpisodePanelState extends State<EpisodePanel>
       height: _isSidePanel ? 44 : 52,
       padding: _isSidePanel
           ? const EdgeInsets.fromLTRB(4, 2, 10, 6)
-          : const EdgeInsets.symmetric(horizontal: 14),
+          : const EdgeInsets.fromLTRB(12, 0, 6, 0),
       decoration: BoxDecoration(
         color: _isSidePanel ? Colors.transparent : surface.card,
         border: Border(
@@ -916,34 +919,50 @@ class _EpisodePanelState extends State<EpisodePanel>
             Text(
               _type.title,
               style: const TextStyle(
-                fontSize: 15.5,
+                fontSize: 15,
                 fontWeight: FontWeight.w700,
               ),
             ),
           if (_favState != null) Obx(() => _buildFavBtn(_favState!.value)),
-          const Spacer(),
-          _toolbarIconBtn(
-            tooltip: '跳至顶部',
-            icon: LucideIcons.arrowUpToLine,
-            onPressed: _jumpToTop,
+          const SizedBox(width: 4),
+          Expanded(
+            child: Align(
+              alignment: Alignment.centerRight,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerRight,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    _toolbarIconBtn(
+                      tooltip: '跳至顶部',
+                      icon: LucideIcons.arrowUpToLine,
+                      onPressed: _jumpToTop,
+                    ),
+                    _toolbarIconBtn(
+                      tooltip: '跳至底部',
+                      icon: LucideIcons.arrowDownToLine,
+                      onPressed: _jumpToBottom,
+                    ),
+                    _toolbarIconBtn(
+                      tooltip: '定位当前',
+                      icon: LucideIcons.locateFixed,
+                      onPressed: _jumpToCurrent,
+                    ),
+                    if (_isUgc) _buildDataReverseBtn,
+                    _buildUiReverseBtn,
+                  ],
+                ),
+              ),
+            ),
           ),
-          _toolbarIconBtn(
-            tooltip: '跳至底部',
-            icon: LucideIcons.arrowDownToLine,
-            onPressed: _jumpToBottom,
-          ),
-          _toolbarIconBtn(
-            tooltip: '定位当前',
-            icon: LucideIcons.locateFixed,
-            onPressed: _jumpToCurrent,
-          ),
-          if (_isUgc) _buildDataReverseBtn,
-          _buildUiReverseBtn,
           if (!_isSidePanel) ...[
             const SizedBox(width: 2),
             _toolbarIconBtn(
               tooltip: '关闭',
               icon: LucideIcons.x,
+              size: 32,
+              iconSize: 17,
               onPressed: Get.back,
             ),
           ],

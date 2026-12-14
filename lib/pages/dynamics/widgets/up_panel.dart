@@ -1,4 +1,5 @@
 import 'package:PiliPlus/common/assets.dart';
+import 'package:PiliPlus/common/theme/app_design_tokens.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/models/common/dynamic/up_panel_position.dart';
 import 'package:PiliPlus/models/dynamics/up.dart';
@@ -45,51 +46,57 @@ class _UpPanelState extends State<UpPanel> {
       controller: controller.scrollController,
       slivers: [
         SliverToBoxAdapter(
-          child: InkWell(
-            onTap: () => setState(() {
-              controller.showLiveUp = !controller.showLiveUp;
-            }),
-            onLongPress: toFollowPage,
-            onSecondaryTap: PlatformUtils.isMobile ? null : toFollowPage,
-            child: Container(
-              alignment: .center,
-              height: isTop ? 76 : 60,
-              padding: isTop ? const .only(left: 12, right: 6) : null,
-              child: Text.rich(
-                textAlign: .center,
-                style: TextStyle(
-                  fontSize: 13,
-                  color: theme.colorScheme.primary,
-                ),
-                TextSpan(
-                  children: [
-                    TextSpan(
-                      text: 'Live(${upData.liveUsers?.count ?? 0})',
-                    ),
-                    if (!isTop) ...[
-                      const TextSpan(text: '\n'),
-                      WidgetSpan(
-                        alignment: .middle,
-                        child: Icon(
-                          controller.showLiveUp
-                              ? LucideIcons.chevronUp
-                              : LucideIcons.chevronDown,
-                          size: 12,
-                          color: theme.colorScheme.primary,
-                        ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+            child: InkWell(
+              borderRadius: const BorderRadius.all(
+                Radius.circular(AppCorner.md),
+              ),
+              onTap: () => setState(() {
+                controller.showLiveUp = !controller.showLiveUp;
+              }),
+              onLongPress: toFollowPage,
+              onSecondaryTap: PlatformUtils.isMobile ? null : toFollowPage,
+              child: Container(
+                alignment: .center,
+                height: isTop ? 76 : 56,
+                padding: isTop ? const .only(left: 12, right: 6) : null,
+                child: Text.rich(
+                  textAlign: .center,
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: theme.colorScheme.primary,
+                  ),
+                  TextSpan(
+                    children: [
+                      TextSpan(
+                        text: 'Live(${upData.liveUsers?.count ?? 0})',
                       ),
-                    ] else
-                      WidgetSpan(
-                        alignment: .middle,
-                        child: Icon(
-                          controller.showLiveUp
-                              ? LucideIcons.chevronRight
-                              : LucideIcons.chevronLeft,
-                          color: theme.colorScheme.primary,
-                          size: 14,
+                      if (!isTop) ...[
+                        const TextSpan(text: '\n'),
+                        WidgetSpan(
+                          alignment: .middle,
+                          child: Icon(
+                            controller.showLiveUp
+                                ? LucideIcons.chevronUp
+                                : LucideIcons.chevronDown,
+                            size: 12,
+                            color: theme.colorScheme.primary,
+                          ),
                         ),
-                      ),
-                  ],
+                      ] else
+                        WidgetSpan(
+                          alignment: .middle,
+                          child: Icon(
+                            controller.showLiveUp
+                                ? LucideIcons.chevronRight
+                                : LucideIcons.chevronLeft,
+                            color: theme.colorScheme.primary,
+                            size: 14,
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -203,46 +210,52 @@ class _UpPanelState extends State<UpPanel> {
       }
     }
 
-    return SizedBox(
-      height: 76,
-      width: isTop ? 70 : null,
-      child: InkWell(
-        onTap: () {
-          feedBack();
-          if (isLive) {
-            PageUtils.toLiveRoom(item.roomId);
-          } else {
-            _onSelect(item);
-          }
-        },
-        // onDoubleTap: isLive ? () => _onSelect(data) : null,
-        onLongPress: !isAll ? toMemberPage : null,
-        onSecondaryTap: !isAll && !PlatformUtils.isMobile ? toMemberPage : null,
-        child: Opacity(
-          opacity: isCurrent ? 1 : 0.6,
-          child: Column(
-            spacing: 4,
-            mainAxisSize: .min,
-            mainAxisAlignment: .center,
-            children: [
-              avatar,
-              Padding(
-                padding: const .symmetric(horizontal: 4),
-                child: Text(
-                  isTop ? '${item.uname}\n' : item.uname!,
-                  maxLines: 2,
-                  textAlign: .center,
-                  overflow: .ellipsis,
-                  style: TextStyle(
-                    color: currentMid == item.mid
-                        ? theme.colorScheme.primary
-                        : theme.colorScheme.outline,
-                    height: 1.1,
-                    fontSize: 12.5,
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: isTop ? 2 : 4, vertical: 2),
+      child: SizedBox(
+        height: 76,
+        width: isTop ? 66 : null,
+        child: InkWell(
+          borderRadius: const BorderRadius.all(Radius.circular(AppCorner.md)),
+          onTap: () {
+            feedBack();
+            if (isLive) {
+              PageUtils.toLiveRoom(item.roomId);
+            } else {
+              _onSelect(item);
+            }
+          },
+          // onDoubleTap: isLive ? () => _onSelect(data) : null,
+          onLongPress: !isAll ? toMemberPage : null,
+          onSecondaryTap: !isAll && !PlatformUtils.isMobile
+              ? toMemberPage
+              : null,
+          child: Opacity(
+            opacity: isCurrent ? 1 : 0.6,
+            child: Column(
+              spacing: 4,
+              mainAxisSize: .min,
+              mainAxisAlignment: .center,
+              children: [
+                avatar,
+                Padding(
+                  padding: const .symmetric(horizontal: 4),
+                  child: Text(
+                    isTop ? '${item.uname}\n' : item.uname!,
+                    maxLines: 2,
+                    textAlign: .center,
+                    overflow: .ellipsis,
+                    style: TextStyle(
+                      color: currentMid == item.mid
+                          ? theme.colorScheme.primary
+                          : theme.colorScheme.outline,
+                      height: 1.1,
+                      fontSize: 12.5,
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

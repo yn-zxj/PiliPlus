@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/constants.dart';
 import 'package:PiliPlus/common/style.dart';
+import 'package:PiliPlus/common/theme/app_design_tokens.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
@@ -102,7 +103,7 @@ Widget _replyItemLayout({
 }) {
   final colorScheme = ColorScheme.of(context);
   Widget child = Padding(
-    padding: const EdgeInsets.fromLTRB(12, 14, 8, 5),
+    padding: const EdgeInsets.fromLTRB(6, 12, 4, 5),
     child: content,
   );
 
@@ -118,11 +119,25 @@ Widget _replyItemLayout({
     );
   }
 
+  final Widget tile = Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+    child: Material(
+      type: MaterialType.transparency,
+      child: InkWell(
+        borderRadius: const BorderRadius.all(Radius.circular(AppCorner.md)),
+        onTap: onTap,
+        onLongPress: onLongPress,
+        onSecondaryTap: PlatformUtils.isMobile ? null : onLongPress,
+        child: child,
+      ),
+    ),
+  );
+
   if (needDivider) {
-    child = Column(
+    return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        child,
+        tile,
         Divider(
           indent: 55,
           endIndent: 15,
@@ -133,15 +148,7 @@ Widget _replyItemLayout({
     );
   }
 
-  return Material(
-    type: MaterialType.transparency,
-    child: InkWell(
-      onTap: onTap,
-      onLongPress: onLongPress,
-      onSecondaryTap: PlatformUtils.isMobile ? null : onLongPress,
-      child: child,
-    ),
-  );
+  return tile;
 }
 
 Widget _replyContentLayout({
